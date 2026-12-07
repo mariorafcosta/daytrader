@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/10 * * * *"   # a cada 10 minutos (o GitHub pode atrasar alguns minutos)
   workflow_dispatch:          # botão "Run workflow" para correr à mão
+    inputs:
+      pergunta:
+        description: "Pergunta para acordar o Claude já (opcional)"
+        required: false
+        default: ""
 
 permissions:
   contents: write             # para guardar o estado (carteira de teste) no repositório
@@ -32,12 +37,13 @@ jobs:
 
       # Só corre quando o bot decidiu acordar o Claude (análises fixas, eventos ou pedidos teus)
       - name: Acordar o Claude
-        if: hashFiles('.wake') != ''
+        if: hashFiles('.wake') != '' || inputs.pergunta != ''
         run: |
           npm install -g --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code
           claude --version
-          python bot.py --acordar
+          if [ -n "$PERGUNTA" ]; then python bot.py --claude "$PERGUNTA"; else python bot.py --acordar; fi
         env:
+          PERGUNTA: ${{ inputs.pergunta }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

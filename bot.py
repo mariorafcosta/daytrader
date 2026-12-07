@@ -1003,7 +1003,9 @@ def wake_claude(state):
         text = (r.stdout or "").strip()
         ok = r.returncode == 0 and text
         if not ok:
-            print("Claude falhou:", r.returncode, (r.stderr or "")[-500:])
+            print("Claude falhou:", r.returncode)
+            print("stdout:", (r.stdout or "")[-500:])
+            print("stderr:", (r.stderr or "")[-500:])
     except Exception as e:
         ok, text = False, ""
         print("Claude falhou:", e)
