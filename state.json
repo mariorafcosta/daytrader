@@ -4,7 +4,9 @@
  "alerts": {
   "BTC": {},
   "ETH": {},
-  "SOL": {},
+  "SOL": {
+   "brk_dn": 1796679870
+  },
   "XRP": {},
   "DOGE": {}
  },
@@ -28,9 +30,21 @@
   {
    "ts": 1796679709,
    "kind": "pedido"
+  },
+  {
+   "ts": 1796679884,
+   "kind": "pedido"
   }
  ],
- "claude_log": [],
+ "claude_log": [
+  {
+   "quando": "2026-12-07T21:44+00:00",
+   "motivos": [
+    "Teste manual"
+   ],
+   "texto": "Bom dia, mas o mercado já fechou: hoje foi um dia de pânico nas criptos. 📉\n\nO que se passa: o Fear & Greed cripto está em 6 (medo extremo). Em 7 dias, BTC cai 20,1%, XRP 16,2% e ETH 12,7%. Nas últimas 24h o BTC está em 43 727,70 € (+1,4%), o XRP em 0,7251 € (+1,0%) e o ETH em 1 333,82 € (−0,1%). O SOL perdeu 4,8%. As ações americanas já fecharam: TSLA −10,3%, NVDA −5,6%, AMD −4,9% e COIN +7,9%. O VIX está em 23,3.\n\nA minha leitura: o RSI está muito sobrevendido (BTC 23, XRP 27, ETH 27), por isso um ressalto é possível. Mas a tendência de fundo é negativa e a queda pode continuar. Os sinais estão mistos. Não fiz pesquisa de notícias, por isso não sei o que causou a queda.\n\nPara vigiar amanhã:\n- BTC: suporte em 42 080 € (mínimo de hoje) e resistência em 44 926 €.\n- XRP: suporte em 0,7049 € e"
+  }
+ ],
  "marks": {},
  "slots_done": {
   "21:15": "2026-12-07"
