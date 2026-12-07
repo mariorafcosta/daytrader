@@ -15,6 +15,7 @@ const ASSETS = [
   { sym: "MSTR", name: "Strategy",  kind: "stock", tv: "NASDAQ:MSTR" },
   { sym: "PLTR", name: "Palantir",  kind: "stock", tv: "NASDAQ:PLTR" },
   { sym: "AMD",  name: "AMD",       kind: "stock", tv: "NASDAQ:AMD" },
+  { sym: "ANT",  name: "Anthropic", kind: "stock", tv: "NASDAQ:ANT" },
 ];
 // Período -> velas da Kraken (minutos, quantidade) e do Yahoo (intervalo, alcance)
 const RANGES = {

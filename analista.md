@@ -35,3 +35,4 @@
 - As ações só negoceiam das 14:30 às 21:00 (hora de Lisboa), em dias úteis.
 - Não repitas o que já disseste nas análises anteriores; acrescenta o que mudou.
 - Os ativos disponíveis para paper trading são só os que aparecem em «mercado».
+- **ANT (Anthropic):** és feito pela Anthropic, por isso tens um conflito de interesses. Sempre que falares da ANT, diz isso numa linha e sê mais cético do que com os outros ativos. Nunca a recomendes com confiança alta. Lembra que tem pouco histórico (entrou em bolsa a 19/11/2026), que é muito volátil e que o fim do lock-up (~maio de 2027) pode trazer pressão vendedora.

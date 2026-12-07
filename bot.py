@@ -53,6 +53,7 @@ STOCKS = {
     "MSTR": "Strategy",
     "PLTR": "Palantir",
     "AMD": "AMD",
+    "ANT": "Anthropic",  # em bolsa desde 19/11/2026
 }
 
 # Bolsas asiáticas: só como contexto (negociam de madrugada em Lisboa)
@@ -178,7 +179,7 @@ def vol_ratio(hourly, recent_n):
     """Volatilidade das últimas recent_n horas dividida pela volatilidade normal do mês."""
     closes = [c[4] for c in hourly]
     rets = [math.log(b / a) for a, b in zip(closes, closes[1:]) if a > 0 and b > 0]
-    if len(rets) < recent_n * 3:
+    if len(rets) < max(recent_n * 3, 100):  # pouco histórico (ex.: ação acabada de entrar em bolsa)
         return None
     base = statistics.pstdev(rets[:-recent_n])
     recent = statistics.pstdev(rets[-recent_n:])
@@ -445,6 +446,10 @@ def opinion(state, sym, log=True, news_on=True):
 
     out = [f"🤔 <b>Opinião: {name} ({sym})</b>",
            f"Preço: {price_fmt(price, ccy)} | 7 dias: {pct_str(ch7)}", "", verdict, ""] + why
+    if len(closes) < 50:
+        out += ["", f"⚠️ Só {len(closes)} dias de bolsa: as médias e o RSI ainda não são fiáveis para este ativo."]
+    if sym == "ANT":
+        out.append("⚠️ Conflito de interesses: o Claude é feito pela Anthropic.")
     if a and tag == "comprar":
         p = state["paper"]
         equity = p["cash"] + sum(x["cost"] for x in p["positions"].values())
