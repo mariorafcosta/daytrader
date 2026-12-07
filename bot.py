@@ -443,9 +443,10 @@ def opinion(state, sym, log=True, news_on=True):
     return "\n".join(out)
 
 
-def claude_button(sym):
-    return {"inline_keyboard": [[{"text": f"🧠 Perguntar ao Claude sobre {sym}",
-                                  "callback_data": f"cl:{sym}"}]]}
+def opinion_buttons(text, sym):
+    rows = (trade_buttons(orders_in_text(text)) or {}).get("inline_keyboard", [])
+    rows.append([{"text": f"🧠 Perguntar ao Claude sobre {sym}", "callback_data": f"cl:{sym}"}])
+    return {"inline_keyboard": rows}
 
 
 def opinion_scorecard(state):
@@ -525,10 +526,21 @@ def send(text, chat=None, buttons=None):
     tg("sendMessage", **params)
 
 
-def send_plain(text):
+def send_reply(reply):
+    if isinstance(reply, tuple):
+        send(reply[0], buttons=reply[1])
+    elif reply:
+        send(reply)
+
+
+def send_plain(text, buttons=None):
     """Texto simples (sem HTML), partido em blocos que o Telegram aceita."""
-    for i in range(0, len(text), 4000):
-        tg("sendMessage", chat_id=CHAT_ID, text=text[i:i + 4000], disable_web_page_preview=True)
+    chunks = [text[i:i + 4000] for i in range(0, len(text), 4000)]
+    for i, chunk in enumerate(chunks):
+        params = dict(chat_id=CHAT_ID, text=chunk, disable_web_page_preview=True)
+        if buttons and i == len(chunks) - 1:
+            params["reply_markup"] = buttons
+        tg("sendMessage", **params)
 
 
 # ----------------------------------------------------------------------------
@@ -563,14 +575,15 @@ def buy(state, sym, amount, at):
     return msg
 
 
-def sell(state, sym, amount, at):
+def sell(state, sym, amount, at, frac=None):
     p = state["paper"]
     pos = p["positions"].get(sym)
     if not pos or pos["qty"] <= 0:
         return f"Não tens {sym} na carteira."
     native, eur, kind = trade_price(sym, at)
     value_all = pos["qty"] * eur
-    frac = 1.0 if amount is None or amount >= value_all * 0.999 else amount / value_all
+    if frac is None:
+        frac = 1.0 if amount is None or amount >= value_all * 0.999 else amount / value_all
     qty = pos["qty"] * frac
     cost_part = pos["cost"] * frac
     gross = qty * eur
@@ -593,6 +606,81 @@ def sell(state, sym, amount, at):
             f"Preço: {price_fmt(native, ccy)}\n"
             f"{emoji} Resultado deste trade: {money(pnl)} ({pct_str(pnl / cost_part * 100)})\n"
             f"Saldo livre: {money(p['cash'])}")
+
+
+UNDO_WINDOW = 60 * 60  # podes anular a última ordem durante 1 hora
+
+
+def do_trade(state, side, sym, amount=None, at=None, frac=None):
+    """Executa uma ordem e, se correr bem, devolve-a com o botão ↩️ Anular."""
+    import copy
+    before = copy.deepcopy(state["paper"])
+    n = len(state["paper"]["trades"])
+    if side == "b":
+        msg = buy(state, sym, amount, at)
+    else:
+        msg = sell(state, sym, amount, at, frac)
+    if len(state["paper"]["trades"]) == n:
+        return msg  # a ordem não foi feita (saldo, ativo desconhecido…)
+    state["undo"] = {"ts": int(time.time()), "n": n + 1, "paper": before}
+    return msg, {"inline_keyboard": [[{"text": "↩️ Anular esta ordem", "callback_data": "undo"}]]}
+
+
+def undo_trade(state):
+    u = state.get("undo")
+    if not u or time.time() - u["ts"] > UNDO_WINDOW:
+        return "Já não há nenhuma ordem para anular (só dá durante 1 hora após a ordem)."
+    if len(state["paper"]["trades"]) != u["n"]:
+        return "Só posso anular a última ordem, e já fizeste outra depois dessa."
+    state["paper"] = u["paper"]
+    state.pop("undo")
+    return "↩️ Ordem anulada. A carteira voltou ao que estava antes."
+
+
+def trade_buttons(orders):
+    """orders: lista de (side, sym, arg). arg = valor em €, 'all' ou 'half'."""
+    btns = []
+    for side, sym, arg in orders[:4]:
+        if side == "b":
+            label = f"🟢 Comprar {sym} {arg}€"
+        elif arg == "all":
+            label = f"🔴 Vender todo o {sym}"
+        elif arg == "half":
+            label = f"🔴 Vender metade {sym}"
+        else:
+            label = f"🔴 Vender {arg}€ de {sym}"
+        btns.append([{"text": label, "callback_data": f"tr:{side}:{sym}:{arg}"}])
+    return {"inline_keyboard": btns} if btns else None
+
+
+def orders_in_text(text):
+    """Encontra os comandos /comprar e /vender que o Claude sugeriu."""
+    import re
+    found = []
+    for verb, sym, val in re.findall(r"/(comprar|vender)\s+([A-Za-z]{2,5})(?:\s+(\d+(?:[.,]\d+)?))?", text):
+        sym = sym.upper()
+        if sym not in CRYPTO and sym not in STOCKS:
+            continue
+        if verb == "comprar" and val:
+            item = ("b", sym, num(parse_amount(val), 0).replace(" ", ""))
+        elif verb == "vender":
+            item = ("s", sym, num(parse_amount(val), 0).replace(" ", "") if val else "all")
+        else:
+            continue
+        if item not in found:
+            found.append(item)
+    return found
+
+
+def run_trade_callback(state, data):
+    _, side, sym, arg = data.split(":")
+    if side == "b":
+        return do_trade(state, "b", sym, amount=parse_amount(arg))
+    if arg == "all":
+        return do_trade(state, "s", sym)
+    if arg == "half":
+        return do_trade(state, "s", sym, frac=0.5)
+    return do_trade(state, "s", sym, amount=parse_amount(arg))
 
 
 def portfolio_value(state):
@@ -631,7 +719,10 @@ def carteira(state):
         out += ["Posições abertas:"] + lines
     else:
         out.append("Sem posições abertas.")
-    return "\n".join(out)
+        return "\n".join(out)
+    rows = [[{"text": f"🔴 Vender todo o {s}", "callback_data": f"tr:s:{s}:all"},
+             {"text": "Metade", "callback_data": f"tr:s:{s}:half"}] for s in p["positions"]]
+    return "\n".join(out), {"inline_keyboard": rows}
 
 
 def historico(state):
@@ -680,7 +771,7 @@ HELP = (
     "/comprar BTC 25 — compra simulada de 25 €\n"
     "/vender BTC — vende tudo\n"
     "/vender BTC 10 — vende 10 € dessa posição\n"
-    "/carteira — saldo e posições\n"
+    "/carteira — saldo, posições e botões para vender\n"
     "/historico — últimos trades\n"
     "/relatorio — estatísticas do teste\n"
     "/precos — preços agora\n"
@@ -705,16 +796,17 @@ def handle(state, text, at):
     if cmd in ("comprar", "compra", "buy"):
         if len(args) < 2:
             return "Usa assim: /comprar BTC 25"
-        return buy(state, args[0].upper(), parse_amount(args[1]), at)
+        return do_trade(state, "b", args[0].upper(), parse_amount(args[1]), at)
     if cmd in ("vender", "venda", "sell"):
         if not args:
             return "Usa assim: /vender BTC  (ou /vender BTC 10)"
         amount = None if len(args) < 2 or args[1].lower() == "tudo" else parse_amount(args[1])
-        return sell(state, args[0].upper(), amount, at)
+        return do_trade(state, "s", args[0].upper(), amount, at)
     if cmd in ("opiniao", "opinião"):
         if not args:
             return "Escolhe um ativo:", opinion_keyboard(list(CRYPTO) + list(STOCKS))
-        return opinion(state, args[0]), claude_button(args[0].upper())
+        text = opinion(state, args[0])
+        return text, opinion_buttons(text, args[0].upper())
     if cmd == "claude":
         question = " ".join(args) or "Análise geral: o que farias agora com a carteira de teste?"
         syms = [w.strip("?.,!").upper() for w in args
@@ -756,9 +848,14 @@ def process_commands(state, long_poll=0):
                 sym = data[3:]
                 try:
                     if data.startswith("op:"):
-                        send(opinion(state, sym), buttons=claude_button(sym))
+                        text = opinion(state, sym)
+                        send(text, buttons=opinion_buttons(text, sym))
                     elif data.startswith("cl:"):
                         send(request_claude(state, f"Devo comprar {sym} agora? Dá-me a tua leitura.", [sym]))
+                    elif data.startswith("tr:"):
+                        send_reply(run_trade_callback(state, data))
+                    elif data == "undo":
+                        send(undo_trade(state))
                 except Exception as e:
                     send(f"⚠️ Não consegui analisar: {html.escape(str(e))}")
             continue
@@ -776,10 +873,7 @@ def process_commands(state, long_poll=0):
             reply = handle(state, msg["text"], msg.get("date"))
         except Exception as e:
             reply = f"⚠️ Não consegui fazer isso: {html.escape(str(e))}"
-        if isinstance(reply, tuple):
-            send(reply[0], buttons=reply[1])
-        elif reply:
-            send(reply)
+        send_reply(reply)
 
 
 # ----------------------------------------------------------------------------
@@ -1010,7 +1104,10 @@ def wake_claude(state):
         ok, text = False, ""
         print("Claude falhou:", e)
     if ok:
-        send_plain(f"{title}\n\n{text}")
+        orders = [o for o in orders_in_text(text)
+                  if o[0] == "b" or o[1] in state["paper"]["positions"]]
+        send_plain(f"{title}\n\n{text}" + ("\n\n👇 Um toque executa a ordem (dá para anular)." if orders else ""),
+                   buttons=trade_buttons(orders))
         state["claude_log"].append({"quando": now_local().isoformat(timespec="minutes"),
                                     "motivos": ctx["motivos"], "texto": text[:800]})
         del state["claude_log"][:-5]
