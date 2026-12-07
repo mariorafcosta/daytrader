@@ -1036,6 +1036,11 @@ def main():
         print("TELEGRAM_TOKEN ainda não configurado nos Secrets — nada a fazer.")
         return
 
+    if TOKEN and not CHAT_ID:
+        print("TELEGRAM_CHAT_ID em falta: só respondo com o chat id a quem enviar /start.")
+        process_commands({"tg_offset": 0})
+        return
+
     state = load_state()
     if args.claude:
         queue_wake(state, "pedido", ["Teste manual"], args.claude)
