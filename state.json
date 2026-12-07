@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427113,
+ "tg_offset": 147427114,
  "last_summary": "2026-12-07",
  "alerts": {
   "BTC": {},
@@ -12,9 +12,34 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 250.0,
-  "positions": {},
-  "trades": [],
+  "cash": 150.0,
+  "positions": {
+   "BTC": {
+    "qty": 0.002259256486856163,
+    "cost": 100.0,
+    "kind": "crypto"
+   }
+  },
+  "trades": [
+   {
+    "t": "2026-12-07T22:52+00:00",
+    "side": "compra",
+    "sym": "BTC",
+    "qty": 0.0011296282434280814,
+    "price": 44085.3,
+    "eur": 50.0,
+    "fee": 0.2
+   },
+   {
+    "t": "2026-12-07T22:52+00:00",
+    "side": "compra",
+    "sym": "BTC",
+    "qty": 0.0011296282434280814,
+    "price": 44085.3,
+    "eur": 50.0,
+    "fee": 0.2
+   }
+  ],
   "final_sent": false
  },
  "pending_wake": [],
@@ -83,5 +108,40 @@
    "price": 54.57
   }
  ],
- "radar_marks": {}
+ "radar_marks": {},
+ "undo": {
+  "ts": 1796683965,
+  "n": 2,
+  "paper": {
+   "start": "2026-12-07T21:38+00:00",
+   "cash": 200.0,
+   "positions": {
+    "BTC": {
+     "qty": 0.0011296282434280814,
+     "cost": 50.0,
+     "kind": "crypto"
+    }
+   },
+   "trades": [
+    {
+     "t": "2026-12-07T22:52+00:00",
+     "side": "compra",
+     "sym": "BTC",
+     "qty": 0.0011296282434280814,
+     "price": 44085.3,
+     "eur": 50.0,
+     "fee": 0.2
+    }
+   ],
+   "final_sent": false
+  }
+ },
+ "queued": [
+  {
+   "side": "b",
+   "sym": "ANT",
+   "amount": 50.0,
+   "ts": 1796683964
+  }
+ ]
 }
