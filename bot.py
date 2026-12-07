@@ -689,13 +689,55 @@ def buy(state, sym, amount, at):
     p["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "compra",
                         "sym": sym, "qty": qty, "price": native, "eur": amount, "fee": fee})
     ccy = "€" if kind == "crypto" else "$"
+    if not pos.get("stop"):
+        pos["stop"] = default_stop(sym, native)
     msg = (f"🟢 <b>Compra simulada: {sym}</b>\n"
            f"Valor: {money(amount)} (comissão {money(fee)})\n"
            f"Preço: {price_fmt(native, ccy)}\nQuantidade: {num(qty, 6)}\n"
-           f"Saldo livre: {money(p['cash'])}")
+           f"Saldo livre: {money(p['cash'])}\n"
+           + stop_line(sym, pos, native))
     if amount > BIG_TRADE:
-        msg += "\n\n⚠️ Posição grande para uma conta de 250 €. Num trade real, define já o stop-loss."
+        msg += "\n\n⚠️ Posição grande para uma conta de 250 €."
     return msg
+
+
+def default_stop(sym, price):
+    """Stop a uma distância de ~1 oscilação diária normal (ATR de 14 dias), entre 3% e 15%."""
+    try:
+        a = atr(daily_candles(sym)) or price * 0.05
+    except Exception:
+        a = price * 0.05
+    dist = min(max(a / price, 0.03), 0.15)
+    return round(price * (1 - dist), 8)
+
+
+def stop_line(sym, pos, price):
+    ccy = "€" if pos.get("kind", "crypto") == "crypto" else "$"
+    if not pos.get("stop"):
+        return f"⚠️ Sem stop. Define com /stop {sym} PREÇO"
+    return (f"🛑 Stop: {price_fmt(pos['stop'], ccy)} ({pct_str(pct(pos['stop'], price))}) — "
+            f"vendo tudo sozinho se o preço lá chegar. Mudar: /stop {sym} PREÇO")
+
+
+def check_stops(state, snaps):
+    """De 10 em 10 min: põe stop nas posições sem stop e vende as que o atingiram."""
+    open_us = any(s["open"] for s in snaps if s["kind"] == "stock")
+    for sym, pos in list(state["paper"]["positions"].items()):
+        try:
+            if pos.get("kind") == "stock" and not open_us:
+                continue
+            price = current_price(sym)[0]
+            if "stop" not in pos:  # posições antigas, de antes dos stops automáticos
+                pos["stop"] = default_stop(sym, price)
+                send(f"🛑 Pus um stop automático no teu {sym}.\n" + stop_line(sym, pos, price))
+                continue
+            if pos["stop"] and price <= pos["stop"]:
+                reply = do_trade(state, "s", sym)
+                text = reply[0] if isinstance(reply, tuple) else reply
+                send(f"🛑 <b>Stop atingido em {sym}</b> ({price_fmt(price, '€' if pos.get('kind') == 'crypto' else '$')})."
+                     " Vendi a posição toda, como combinado.\n\n" + text)
+        except Exception as e:
+            print("Stop falhou:", sym, e)
 
 
 def sell(state, sym, amount, at, frac=None):
@@ -813,7 +855,9 @@ def portfolio_value(state):
         except Exception:
             val = pos["cost"]
         total += val
-        lines.append(f"• {sym}: {money(val)} ({pct_str(pct(val, pos['cost']))})")
+        stop = (f" · 🛑 {price_fmt(pos['stop'], '€' if pos.get('kind') == 'crypto' else '$')}"
+                if pos.get("stop") else " · ⚠️ sem stop")
+        lines.append(f"• {sym}: {money(val)} ({pct_str(pct(val, pos['cost']))}){stop}")
     return total, lines
 
 
@@ -896,6 +940,7 @@ HELP = (
     "/vender BTC 10 — vende 10 € dessa posição\n"
     "/carteira — saldo, posições e botões para vender\n"
     "/cancelar — cancela ordens de ações à espera da abertura\n"
+    "/stop — vê os stops · /stop BTC 42000 — muda o stop\n"
     "/historico — últimos trades\n"
     "/relatorio — estatísticas do teste\n"
     "/precos — preços agora\n"
@@ -933,6 +978,27 @@ def handle(state, text, at):
                     "assim que abrir (14:30), ao preço desse momento.\n"
                     "Atenção: os primeiros minutos da sessão são os mais agitados.\n"
                     "Para desistir: /cancelar")
+    if cmd == "stop":
+        pos_all = state["paper"]["positions"]
+        if not args:
+            if not pos_all:
+                return "Não tens posições abertas."
+            return "🛑 <b>Os teus stops</b>\n" + "\n".join(
+                f"• {s}: {stop_line(s, p, current_price(s)[0])}" for s, p in pos_all.items())
+        sym = args[0].upper()
+        pos = pos_all.get(sym)
+        if not pos:
+            return f"Não tens {sym} na carteira."
+        if len(args) < 2:
+            return f"Usa assim: /stop {sym} PREÇO  (ou /stop {sym} 0 para tirar o stop)"
+        new = parse_amount(args[1].replace(" ", ""))
+        price = current_price(sym)[0]
+        if new and new >= price:
+            return f"O stop tem de ficar abaixo do preço atual ({price_fmt(price)})."
+        pos["stop"] = new or None
+        if not new:
+            return f"⚠️ Tiraste o stop do {sym}. A posição fica sem proteção."
+        return "✅ " + stop_line(sym, pos, price)
     if cmd == "cancelar":
         q = state.get("queued") or []
         if not q:
@@ -1100,6 +1166,7 @@ def market_pass(state, force_summary=False):
     for e in errors:
         print("Erro de dados:", e)
     run_queued_orders(state, snaps)
+    check_stops(state, snaps)
     check_alerts(state, snaps)
     t = now_local()
     today = t.date().isoformat()
@@ -1284,7 +1351,7 @@ def build_context(state, pending):
             "capital_inicial": START_CASH, "valor_total": round(total, 2),
             "saldo_livre": round(p["cash"], 2),
             "dia_do_teste": f"{min(test_day(state), TEST_DAYS)} de {TEST_DAYS}",
-            "posicoes": {k: {"quantidade": v["qty"], "custo_eur": round(v["cost"], 2)}
+            "posicoes": {k: {"quantidade": v["qty"], "custo_eur": round(v["cost"], 2), "stop": v.get("stop")}
                          for k, v in p["positions"].items()},
             "ultimos_trades": p["trades"][-10:],
             "trades_fechados": len(sells), "ganhos": len(wins), "perdas": len(losses),
