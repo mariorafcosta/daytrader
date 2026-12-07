@@ -1,0 +1,35 @@
+{
+ "tg_offset": 147427106,
+ "last_summary": "2026-12-07",
+ "alerts": {
+  "BTC": {},
+  "ETH": {},
+  "SOL": {},
+  "XRP": {},
+  "DOGE": {}
+ },
+ "paper": {
+  "start": "2026-12-07T21:38+00:00",
+  "cash": 250.0,
+  "positions": {},
+  "trades": [],
+  "final_sent": false
+ },
+ "pending_wake": [],
+ "wakes": [
+  {
+   "ts": 1796679534,
+   "kind": "agendado"
+  }
+ ],
+ "claude_log": [],
+ "marks": {},
+ "slots_done": {
+  "21:15": "2026-12-07"
+ },
+ "day_start": {
+  "date": "2026-12-07",
+  "equity": 250.0
+ },
+ "opinions": []
+}
