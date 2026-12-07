@@ -836,6 +836,8 @@ def carteira(state):
     out = [f"💼 <b>Carteira de teste</b> (dia {min(test_day(state), TEST_DAYS)} de {TEST_DAYS})",
            f"Valor total: <b>{money(total)}</b> ({pct_str(pct(total, START_CASH))})",
            f"Saldo livre: {money(p['cash'])}"]
+    for q in state.get("queued") or []:
+        out.append(f"⏰ À espera da abertura: comprar {money(q['amount'])} de {q['sym']} (/cancelar)")
     if lines:
         out += ["Posições abertas:"] + lines
     else:
@@ -893,6 +895,7 @@ HELP = (
     "/vender BTC — vende tudo\n"
     "/vender BTC 10 — vende 10 € dessa posição\n"
     "/carteira — saldo, posições e botões para vender\n"
+    "/cancelar — cancela ordens de ações à espera da abertura\n"
     "/historico — últimos trades\n"
     "/relatorio — estatísticas do teste\n"
     "/precos — preços agora\n"
@@ -917,7 +920,25 @@ def handle(state, text, at):
     if cmd in ("comprar", "compra", "buy"):
         if len(args) < 2:
             return "Usa assim: /comprar BTC 25"
-        return do_trade(state, "b", args[0].upper(), parse_amount(args[1]), at)
+        sym, amount = args[0].upper(), parse_amount(args[1])
+        try:
+            return do_trade(state, "b", sym, amount, at)
+        except RuntimeError as e:
+            if "fechada" not in str(e):
+                raise
+            if amount > state["paper"]["cash"] - sum(q["amount"] for q in state.setdefault("queued", [])):
+                return f"Não tens saldo livre suficiente para guardar esta ordem de {money(amount)}."
+            state["queued"].append({"side": "b", "sym": sym, "amount": amount, "ts": int(time.time())})
+            return (f"⏰ A bolsa americana está fechada. Guardei a ordem: <b>comprar {money(amount)} de {sym}</b> "
+                    "assim que abrir (14:30), ao preço desse momento.\n"
+                    "Atenção: os primeiros minutos da sessão são os mais agitados.\n"
+                    "Para desistir: /cancelar")
+    if cmd == "cancelar":
+        q = state.get("queued") or []
+        if not q:
+            return "Não tens ordens à espera."
+        state["queued"] = []
+        return "❌ Ordens canceladas: " + ", ".join(f"{o['sym']} {money(o['amount'])}" for o in q)
     if cmd in ("vender", "venda", "sell"):
         if not args:
             return "Usa assim: /vender BTC  (ou /vender BTC 10)"
@@ -1078,6 +1099,7 @@ def market_pass(state, force_summary=False):
     snaps, errors = collect()
     for e in errors:
         print("Erro de dados:", e)
+    run_queued_orders(state, snaps)
     check_alerts(state, snaps)
     t = now_local()
     today = t.date().isoformat()
@@ -1162,6 +1184,23 @@ def check_wake_events(state, snaps):
             syms += list(state["paper"]["positions"])
 
     queue_event(state, reasons, syms)
+
+
+def run_queued_orders(state, snaps):
+    """Executa as ordens de ações guardadas quando a bolsa abre."""
+    queued = state.get("queued") or []
+    if not queued or not any(s["open"] for s in snaps if s["kind"] == "stock"):
+        return
+    state["queued"] = []
+    for q in queued:
+        try:
+            reply = do_trade(state, q["side"], q["sym"], q["amount"])
+            if isinstance(reply, tuple):
+                send("⏰ <b>Ordem guardada executada na abertura</b>\n\n" + reply[0], buttons=reply[1])
+            else:
+                send("⏰ Ordem guardada não executada: " + reply)
+        except Exception as e:
+            send(f"⚠️ Não consegui executar a ordem guardada de {q['sym']}: {html.escape(str(e))}")
 
 
 def check_radar(state, snaps):
@@ -1312,6 +1351,7 @@ def main():
     ap.add_argument("--resumo", action="store_true", help="envia o resumo agora")
     ap.add_argument("--acordar", action="store_true", help="só corre a análise do Claude pendente")
     ap.add_argument("--claude", metavar="PERGUNTA", help="acorda o Claude já com esta pergunta (teste)")
+    ap.add_argument("--ordem", metavar="COMANDOS", help="executa comandos, separados por ';' (ex.: '/comprar BTC 50')")
     args = ap.parse_args()
 
     if os.environ.get("GITHUB_ACTIONS") and not TOKEN:
@@ -1337,6 +1377,12 @@ def main():
         wake_claude(state)
         save_state(state)
         return
+    if args.ordem:
+        for cmd in filter(None, (c.strip() for c in args.ordem.split(";"))):
+            try:
+                send_reply(handle(state, cmd, None))
+            except Exception as e:
+                send(f"⚠️ Não consegui fazer «{html.escape(cmd)}»: {html.escape(str(e))}")
     if not args.loop:
         process_commands(state)
         market_pass(state, force_summary=args.resumo)
