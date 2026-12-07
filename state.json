@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427106,
+ "tg_offset": 147427107,
  "last_summary": "2026-12-07",
  "alerts": {
   "BTC": {},
@@ -20,6 +20,10 @@
   {
    "ts": 1796679534,
    "kind": "agendado"
+  },
+  {
+   "ts": 1796679651,
+   "kind": "pedido"
   }
  ],
  "claude_log": [],
