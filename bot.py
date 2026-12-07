@@ -56,6 +56,15 @@ STOCKS = {
     "ANT": "Anthropic",  # em bolsa desde 19/11/2026
 }
 
+# Radar: grandes movimentos FORA da tua lista
+RADAR_STOCK_PCT = 10.0         # ação americana a mexer >= 10% no dia
+RADAR_STOCK_MIN_CAP = 5e9      # só empresas com >= 5 mil milhões $ (evita "pump" de micro-empresas)
+RADAR_CRYPTO_PCT = 15.0        # moeda na Kraken a mexer >= 15% desde a meia-noite (UTC)
+RADAR_CRYPTO_MIN_VOL = 2e6     # com >= 2 milhões € negociados em 24h
+RADAR_WAKE_PCT = 15.0          # acorda o Claude se uma gigante (>= 50 mil milhões $) mexer >= 15%
+RADAR_WAKE_CAP = 50e9
+STABLES = {"USDT", "USDC", "DAI", "EURT", "EURC", "PYUSD", "TUSD", "USDG", "RLUSD", "EUROP", "USDS"}
+
 # Bolsas asiáticas: só como contexto (negociam de madrugada em Lisboa)
 ASIA = {"^HSI": "Hang Seng", "000001.SS": "Xangai", "^N225": "Nikkei"}
 
@@ -257,6 +266,59 @@ def collect():
     return snaps, errors
 
 
+def stock_movers():
+    """Maiores subidas e descidas do dia nos EUA (só empresas grandes, fora da tua lista)."""
+    out = []
+    for scr in ("day_gainers", "day_losers"):
+        try:
+            d = get_json("https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved",
+                         {"scrIds": scr, "count": 25})
+            for q in d["finance"]["result"][0]["quotes"]:
+                cap, price = q.get("marketCap") or 0, q.get("regularMarketPrice") or 0
+                if (q.get("quoteType") == "EQUITY" and cap >= RADAR_STOCK_MIN_CAP and price >= 5
+                        and q["symbol"] not in STOCKS and "." not in q["symbol"]):
+                    out.append({"sym": q["symbol"], "name": q.get("shortName") or q["symbol"],
+                                "chg": round(q.get("regularMarketChangePercent") or 0, 2),
+                                "cap": cap, "price": price})
+        except Exception as e:
+            print("Radar ações sem dados:", scr, e)
+    return sorted(out, key=lambda m: -abs(m["chg"]))
+
+
+_PAIRS = {}
+
+
+def crypto_movers():
+    """Moedas da Kraken (em €) que mais mexem desde a meia-noite UTC, com volume a sério."""
+    try:
+        if not _PAIRS:
+            ap = get_json("https://api.kraken.com/0/public/AssetPairs")["result"]
+            for k, v in ap.items():
+                ws = v.get("wsname", "")
+                if ws.endswith("/EUR"):
+                    base = ws.split("/")[0]
+                    _PAIRS[k] = {"XBT": "BTC", "XDG": "DOGE"}.get(base, base)
+        tick = get_json("https://api.kraken.com/0/public/Ticker")["result"]
+    except Exception as e:
+        print("Radar cripto sem dados:", e)
+        return []
+    own = {v[0] for v in CRYPTO.values()}
+    out = []
+    for k, t in tick.items():
+        base = _PAIRS.get(k)
+        if not base or base in STABLES or base in CRYPTO or k in own:
+            continue
+        last, opn = float(t["c"][0]), float(t["o"])
+        vol = float(t["v"][1]) * last
+        if opn > 0 and vol >= RADAR_CRYPTO_MIN_VOL:
+            out.append({"sym": base, "chg": round((last / opn - 1) * 100, 2), "price": last, "vol_eur": round(vol)})
+    return sorted(out, key=lambda m: -abs(m["chg"]))
+
+
+def cap_str(cap):
+    return f"{num(cap / 1e9, 0)} mil M$"
+
+
 def asia_snapshot():
     """Variação da última sessão dos índices asiáticos."""
     out = []
@@ -285,36 +347,68 @@ def eurusd():
     return float(meta["regularMarketPrice"])
 
 
+_RESOLVED = {}
+
+
+def resolve(sym):
+    """Qualquer ativo -> (tipo, código para os dados, nome).
+    Ordem: a tua lista, depois moedas da Kraken em euros, depois ações americanas."""
+    sym = sym.upper().strip()
+    if sym in CRYPTO:
+        return "crypto", CRYPTO[sym][0], CRYPTO[sym][1]
+    if sym in STOCKS:
+        return "stock", sym, STOCKS[sym]
+    if sym in _RESOLVED:
+        return _RESOLVED[sym]
+    res = None
+    try:
+        d = get_json("https://api.kraken.com/0/public/Ticker", {"pair": f"{sym}EUR"})
+        if not d.get("error") and d.get("result"):
+            res = ("crypto", f"{sym}EUR", sym)
+    except Exception:
+        pass
+    if not res:
+        try:
+            _, meta = yahoo(sym, "1d", "5d")
+            if meta.get("currency") == "USD" and meta.get("instrumentType") == "EQUITY":
+                res = ("stock", sym, meta.get("shortName") or meta.get("longName") or sym)
+        except Exception:
+            pass
+    if not res:
+        raise RuntimeError(f"não encontrei {sym} nem como moeda na Kraken (em €) nem como ação americana.")
+    _RESOLVED[sym] = res
+    return res
+
+
 def trade_price(sym, at=None):
     """Preço de execução (nativo, em €) no momento em que enviaste a ordem."""
-    sym = sym.upper()
+    kind, code, _ = resolve(sym)
     now = time.time()
     at = at or now
-    if sym in CRYPTO:
+    if kind == "crypto":
         if now - at < 11 * 3600:
-            c1 = kraken(CRYPTO[sym][0], 1)
+            c1 = kraken(code, 1)
             c = close_at(c1, at)
             price = c[1] if c else c1[-1][4]  # abertura do minuto em que enviaste
         else:
-            price = kraken(CRYPTO[sym][0], 1)[-1][4]
+            price = kraken(code, 1)[-1][4]
         return price, price, "crypto"
-    if sym in STOCKS:
-        c1, meta = yahoo(sym, "1m", "1d")
-        if not (stock_is_open(meta, at) or stock_is_open(meta)):
-            raise RuntimeError(f"a bolsa americana está fechada. {sym} só negoceia "
-                               "das 14:30 às 21:00 (hora de Lisboa), dias úteis.")
-        c = close_at(c1, at) if c1 else None
-        price = c[1] if c else float(meta["regularMarketPrice"])
-        return price, price / eurusd(), "stock"
-    raise RuntimeError(f"não conheço {sym}. Disponíveis: {', '.join(list(CRYPTO) + list(STOCKS))}")
+    c1, meta = yahoo(code, "1m", "1d")
+    if not (stock_is_open(meta, at) or stock_is_open(meta)):
+        raise RuntimeError(f"a bolsa americana está fechada. {sym} só negoceia "
+                           "das 14:30 às 21:00 (hora de Lisboa), dias úteis.")
+    c = close_at(c1, at) if c1 else None
+    price = c[1] if c else float(meta["regularMarketPrice"])
+    return price, price / eurusd(), "stock"
 
 
 def current_price(sym):
     """Último preço nativo (€ para cripto, $ para ações) e em €."""
-    if sym in CRYPTO:
-        p = kraken(CRYPTO[sym][0], 5)[-1][4]
+    kind, code, _ = resolve(sym)
+    if kind == "crypto":
+        p = kraken(code, 5)[-1][4]
         return p, p
-    _, meta = yahoo(sym, "5m", "1d")
+    _, meta = yahoo(code, "5m", "1d")
     p = float(meta["regularMarketPrice"])
     return p, p / eurusd()
 
@@ -327,9 +421,10 @@ FG_PT = {"extreme fear": "medo extremo", "fear": "medo", "neutral": "neutro",
 
 
 def daily_candles(sym):
-    if sym in CRYPTO:
-        return kraken(CRYPTO[sym][0], 1440)
-    c, _ = yahoo(sym, "1d", "1y")
+    kind, code, _ = resolve(sym)
+    if kind == "crypto":
+        return kraken(code, 1440)
+    c, _ = yahoo(code, "1d", "1y")
     return c
 
 
@@ -390,11 +485,8 @@ def headlines(query, n=3):
 
 def opinion(state, sym, log=True, news_on=True):
     sym = sym.upper()
-    if sym not in CRYPTO and sym not in STOCKS:
-        raise RuntimeError(f"não conheço {sym}. Disponíveis: {', '.join(list(CRYPTO) + list(STOCKS))}")
-    kind = "crypto" if sym in CRYPTO else "stock"
+    kind, _, name = resolve(sym)
     ccy = "€" if kind == "crypto" else "$"
-    name = CRYPTO[sym][1] if kind == "crypto" else STOCKS[sym]
     c = daily_candles(sym)
     closes = [x[4] for x in c]
     price = closes[-1]
@@ -690,8 +782,6 @@ def orders_in_text(text):
     found = []
     for verb, sym, val in re.findall(r"/(comprar|vender)\s+([A-Za-z]{2,5})(?:\s+(\d+(?:[.,]\d+)?))?", text):
         sym = sym.upper()
-        if sym not in CRYPTO and sym not in STOCKS:
-            continue
         if verb == "comprar" and val:
             item = ("b", sym, num(parse_amount(val), 0).replace(" ", ""))
         elif verb == "vender":
@@ -962,6 +1052,16 @@ def summary(state, snaps, errors):
     al = asia_line(asia_snapshot())
     if al:
         out += [al, "<i>Como isto pode mexer com os teus ativos: na análise do Claude, a seguir.</i>", ""]
+    sm, cm = stock_movers(), crypto_movers()
+    if sm or cm:
+        out.append("📡 <b>Radar: fora da tua lista</b>")
+        if sm:
+            ups = [m for m in sm if m["chg"] > 0][:3]
+            downs = [m for m in sm if m["chg"] < 0][:2]
+            out.append("Ações (último dia): " + " · ".join(f"{m['sym']} {pct_str(m['chg'])}" for m in ups + downs))
+        if cm:
+            out.append("Cripto (desde a meia-noite): " + " · ".join(f"{m['sym']} {pct_str(m['chg'])}" for m in cm[:4]))
+        out.append("")
     if hot:
         out.append("🔥 Mais agitados: " + ", ".join(s["sym"] for s in hot))
     out.append(f"💼 Carteira de teste: {money(total)} ({pct_str(pct(total, START_CASH))}) "
@@ -986,6 +1086,10 @@ def market_pass(state, force_summary=False):
         state["last_summary"] = today
     check_claude_slots(state)
     check_wake_events(state, snaps)
+    try:
+        check_radar(state, snaps)
+    except Exception as e:
+        print("Radar falhou:", e)
     if test_day(state) > TEST_DAYS and not state["paper"].get("final_sent"):
         send(relatorio(state, final=True))
         state["paper"]["final_sent"] = True
@@ -1057,8 +1161,50 @@ def check_wake_events(state, snaps):
             reasons.append(f"A carteira de teste caiu {pct_str(dd)} hoje")
             syms += list(state["paper"]["positions"])
 
+    queue_event(state, reasons, syms)
+
+
+def check_radar(state, snaps):
+    """Alerta quando algo FORA da tua lista dá um salto grande."""
+    today = now_local().date().isoformat()
+    marks = state.setdefault("radar_marks", {})
+    for k in [k for k, v in marks.items() if v != today]:
+        del marks[k]
+    msgs, syms, wake, wake_syms = [], [], [], []
+    us_open = any(s["open"] for s in snaps if s["kind"] == "stock")
+    if us_open:
+        new = [m for m in stock_movers()
+               if abs(m["chg"]) >= RADAR_STOCK_PCT and marks.get(m["sym"]) != today][:4]
+        for m in new:
+            marks[m["sym"]] = today
+            arrow = "🚀" if m["chg"] > 0 else "💥"
+            msgs.append(f"{arrow} <b>{m['sym']}</b> ({html.escape(m['name'])}) {pct_str(m['chg'])} hoje "
+                        f"→ {price_fmt(m['price'], '$')} · {cap_str(m['cap'])}")
+            syms.append(m["sym"])
+            if abs(m["chg"]) >= RADAR_WAKE_PCT and m["cap"] >= RADAR_WAKE_CAP:
+                wake.append(f"Radar: {m['sym']} ({m['name']}, {cap_str(m['cap'])}) mexeu {pct_str(m['chg'])} hoje")
+                wake_syms.append(m["sym"])
+    new = [m for m in crypto_movers()
+           if abs(m["chg"]) >= RADAR_CRYPTO_PCT and marks.get(m["sym"]) != today][:3]
+    for m in new:
+        marks[m["sym"]] = today
+        arrow = "🚀" if m["chg"] > 0 else "💥"
+        msgs.append(f"{arrow} <b>{m['sym']}</b> (cripto) {pct_str(m['chg'])} desde a meia-noite "
+                    f"→ {price_fmt(m['price'])} · {num(m['vol_eur'] / 1e6, 1)} M€ negociados em 24h")
+        syms.append(m["sym"])
+    if msgs:
+        send("📡 <b>Radar: fora da tua lista</b>\n" + "\n".join(msgs)
+             + "\n\n<i>Saltos destes muitas vezes já aconteceram quando os vês. Perceber o porquê "
+               "vale mais do que correr atrás. Carrega para a leitura automática:</i>",
+             buttons=opinion_keyboard(syms))
+    if wake:
+        queue_event(state, wake, wake_syms)
+
+
+def queue_event(state, reasons, syms):
     if not reasons:
         return
+    now = int(time.time())
     last_event = max([w["ts"] for w in state["wakes"] + state["pending_wake"]
                       if w["kind"] == "evento"] or [0])
     if wakes_today(state, "evento") >= MAX_EVENT_WAKES or now - last_event < EVENT_WAKE_GAP:
@@ -1092,6 +1238,7 @@ def build_context(state, pending):
         "dados_em_falta": errors,
         "sentimento": {"cripto": sentiment("crypto"), "acoes": sentiment("stock")},
         "asia_ultima_sessao": asia_snapshot(),
+        "radar_fora_da_lista": {"acoes_eua": stock_movers()[:8], "cripto_kraken_eur": crypto_movers()[:6]},
         "noticias_china_24h": headlines("China bolsa economia") + headlines("China stocks Hang Seng"),
         "regras_automaticas": rules,
         "carteira_teste": {
