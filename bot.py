@@ -1,0 +1,1074 @@
+#!/usr/bin/env python3
+"""
+Daytrader bot — alertas de mercado e paper trading via Telegram.
+
+- Resumo diário às 07:00 (hora de Lisboa) com cripto e ações voláteis.
+- Alertas durante o dia: movimentos bruscos, volatilidade anormal, rompimentos.
+- Paper trading com 250 € virtuais: /comprar, /vender, /carteira, /historico, /relatorio.
+
+Corre de duas formas:
+  python bot.py            -> uma passagem (é o que o GitHub Actions faz a cada 10 min)
+  python bot.py --loop     -> fica a correr no teu PC, responde aos comandos na hora
+  python bot.py --resumo   -> força o envio do resumo agora (útil para testar)
+Sem TELEGRAM_TOKEN definido, corre em modo de teste e só imprime as mensagens.
+"""
+import argparse
+import html
+import json
+import math
+import os
+import shutil
+import statistics
+import subprocess
+import time
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import requests
+
+# ----------------------------------------------------------------------------
+# Configuração
+# ----------------------------------------------------------------------------
+TZ = ZoneInfo("Europe/Lisbon")
+NY = ZoneInfo("America/New_York")
+HERE = os.path.dirname(os.path.abspath(__file__))
+STATE_FILE = os.path.join(HERE, "state.json")
+
+TOKEN = os.environ.get("TELEGRAM_TOKEN", "").strip()
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+# símbolo -> (par na Kraken, nome)
+CRYPTO = {
+    "BTC": ("XBTEUR", "Bitcoin"),
+    "ETH": ("ETHEUR", "Ethereum"),
+    "SOL": ("SOLEUR", "Solana"),
+    "XRP": ("XRPEUR", "XRP"),
+    "DOGE": ("XDGEUR", "Dogecoin"),
+}
+# Ações conhecidas pela volatilidade (cotadas em USD)
+STOCKS = {
+    "TSLA": "Tesla",
+    "NVDA": "Nvidia",
+    "COIN": "Coinbase",
+    "MSTR": "Strategy",
+    "PLTR": "Palantir",
+    "AMD": "AMD",
+}
+
+SUMMARY_HOUR = 7            # resumo diário às 7h (Lisboa)
+MOVE_PCT = 3.0              # alerta se mexer >= 3% numa hora
+MOVE_COOLDOWN = 2 * 3600    # não repetir o mesmo alerta durante 2h
+VOL_RATIO_ALERT = 2.0       # alerta se a volatilidade recente for >= 2x o normal
+VOL_COOLDOWN = 6 * 3600
+BREAKOUT_COOLDOWN = 6 * 3600
+
+START_CASH = 250.0
+TEST_DAYS = 7
+FEE = {"crypto": 0.004, "stock": 0.0015}  # 0,4% cripto (taker típico); 0,15% ações (câmbio)
+MIN_TRADE = 5.0
+BIG_TRADE = 100.0           # aviso se uma posição for grande demais para 250 €
+
+# --- Acordar o Claude --------------------------------------------------------
+# Análises fixas (hora de Lisboa)
+CLAUDE_SLOTS = [
+    ("07:00", "Análise da manhã: como está o mercado e o que farias hoje"),
+    ("14:45", "Abertura de Wall Street: primeira leitura da sessão americana"),
+    ("21:15", "Fecho do dia: balanço do mercado e dos trades simulados de hoje"),
+]
+# Momentos importantes que acordam o Claude fora de horas (mais raros que os alertas)
+WAKE_MOVE_PCT = {"crypto": 5.0, "stock": 4.0}    # numa hora
+WAKE_DAY_PCT = {"crypto": 10.0, "stock": 8.0}    # em 24h / no dia
+WAKE_VOL_RATIO = 3.0                             # volatilidade 3x o normal
+WAKE_DRAWDOWN_PCT = 5.0                          # carteira cai 5% num dia
+WAKE_MARK_COOLDOWN = 6 * 3600                    # mesmo motivo, no máximo de 6 em 6h
+MAX_EVENT_WAKES = 4                              # por dia (protege o teu limite do plano)
+EVENT_WAKE_GAP = 90 * 60                         # pelo menos 90 min entre eventos
+MAX_USER_WAKES = 5                               # pedidos teus por dia (/claude e botão 🧠)
+CLAUDE_TIMEOUT = 480
+WAKE_FLAG = os.path.join(HERE, ".wake")
+PROMPT_FILE = os.path.join(HERE, "analista.md")
+
+HTTP = requests.Session()
+HTTP.headers["User-Agent"] = "Mozilla/5.0 (daytrader-bot)"
+
+# ----------------------------------------------------------------------------
+# Formatação (estilo português)
+# ----------------------------------------------------------------------------
+WEEKDAYS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
+
+
+def num(x, d=2):
+    s = f"{x:,.{d}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", " ")
+
+
+def money(x, ccy="€"):
+    return f"{'−' if x < 0 else ''}{num(abs(x), 2)} {ccy}"
+
+
+def price_fmt(x, ccy="€"):
+    return f"{num(x, 2 if abs(x) >= 1 else 4)} {ccy}"
+
+
+def pct_str(x):
+    if x is None:
+        return "—"
+    return f"{'+' if x >= 0 else '−'}{num(abs(x), 1)}%"
+
+
+def pct(a, b):
+    if a is None or not b:
+        return None
+    return (a / b - 1) * 100
+
+
+def now_local():
+    return datetime.now(TZ)
+
+
+# ----------------------------------------------------------------------------
+# Dados de mercado
+# ----------------------------------------------------------------------------
+def get_json(url, params=None):
+    r = HTTP.get(url, params=params, timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+def kraken(pair, interval):
+    """Velas (t, open, high, low, close) da Kraken. interval em minutos."""
+    d = get_json("https://api.kraken.com/0/public/OHLC", {"pair": pair, "interval": interval})
+    if d.get("error"):
+        raise RuntimeError(", ".join(d["error"]))
+    res = d["result"]
+    key = next(k for k in res if k != "last")
+    return [(int(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4])) for r in res[key]]
+
+
+def yahoo(sym, interval, rng):
+    d = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}",
+                 {"interval": interval, "range": rng})
+    res = d["chart"]["result"][0]
+    meta = res["meta"]
+    q = res["indicators"]["quote"][0]
+    out = []
+    for i, t in enumerate(res.get("timestamp") or []):
+        o, h, l, c = q["open"][i], q["high"][i], q["low"][i], q["close"][i]
+        if None in (o, h, l, c):
+            continue
+        out.append((int(t), o, h, l, c))
+    return out, meta
+
+
+def close_at(candles, ts):
+    """Fecho da última vela que começou antes de ts."""
+    best = None
+    for c in candles:
+        if c[0] <= ts:
+            best = c
+        else:
+            break
+    return best
+
+
+def vol_ratio(hourly, recent_n):
+    """Volatilidade das últimas recent_n horas dividida pela volatilidade normal do mês."""
+    closes = [c[4] for c in hourly]
+    rets = [math.log(b / a) for a, b in zip(closes, closes[1:]) if a > 0 and b > 0]
+    if len(rets) < recent_n * 3:
+        return None
+    base = statistics.pstdev(rets[:-recent_n])
+    recent = statistics.pstdev(rets[-recent_n:])
+    return recent / base if base > 0 else None
+
+
+def stock_is_open(meta, ts=None):
+    reg = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+    ts = ts or time.time()
+    return reg.get("start", 0) <= ts < reg.get("end", 0)
+
+
+def snap_crypto(sym):
+    pair, name = CRYPTO[sym]
+    c5 = kraken(pair, 5)
+    h1 = kraken(pair, 60)
+    now = time.time()
+    price = c5[-1][4]
+    ref1h = close_at(c5, now - 3600)
+    ref24 = close_at(c5, now - 86400)
+    win = [c for c in c5 if c[0] > now - 86400]
+    prev = win[:-3]  # últimas 24h sem os últimos 15 min (para detetar rompimentos)
+    return {
+        "sym": sym, "name": name, "kind": "crypto", "ccy": "€", "open": True,
+        "price": price,
+        "ch1h": pct(price, ref1h[4] if ref1h else None),
+        "ch24h": pct(price, ref24[4] if ref24 else None),
+        "hi": max(c[2] for c in win), "lo": min(c[3] for c in win),
+        "prev_hi": max(c[2] for c in prev) if prev else None,
+        "prev_lo": min(c[3] for c in prev) if prev else None,
+        "vol": vol_ratio(h1, 24),
+    }
+
+
+def snap_stock(sym):
+    c5, meta = yahoo(sym, "5m", "5d")
+    h1, _ = yahoo(sym, "60m", "1mo")
+    now = time.time()
+    price = meta.get("regularMarketPrice") or c5[-1][4]
+    is_open = stock_is_open(meta)
+
+    def day(t):
+        return datetime.fromtimestamp(t, NY).date()
+
+    last_day = day(c5[-1][0])
+    session = [c for c in c5 if day(c[0]) == last_day]
+    before = [c for c in c5 if day(c[0]) < last_day]
+    prev_close = before[-1][4] if before else meta.get("chartPreviousClose")
+    ch1h = None
+    if is_open:
+        ref = close_at(c5, now - 3600)
+        if ref and day(ref[0]) == last_day:  # ignora o salto da abertura
+            ch1h = pct(price, ref[4])
+    return {
+        "sym": sym, "name": STOCKS[sym], "kind": "stock", "ccy": "$", "open": is_open,
+        "price": price, "ch1h": ch1h, "ch24h": pct(price, prev_close),
+        "hi": max(c[2] for c in session), "lo": min(c[3] for c in session),
+        "prev_hi": None, "prev_lo": None,
+        "vol": vol_ratio(h1, 7),
+    }
+
+
+def collect():
+    snaps, errors = [], []
+    for sym in CRYPTO:
+        try:
+            snaps.append(snap_crypto(sym))
+        except Exception as e:
+            errors.append(f"{sym}: {e}")
+    for sym in STOCKS:
+        try:
+            snaps.append(snap_stock(sym))
+        except Exception as e:
+            errors.append(f"{sym}: {e}")
+    return snaps, errors
+
+
+def eurusd():
+    _, meta = yahoo("EURUSD=X", "5m", "1d")
+    return float(meta["regularMarketPrice"])
+
+
+def trade_price(sym, at=None):
+    """Preço de execução (nativo, em €) no momento em que enviaste a ordem."""
+    sym = sym.upper()
+    now = time.time()
+    at = at or now
+    if sym in CRYPTO:
+        if now - at < 11 * 3600:
+            c1 = kraken(CRYPTO[sym][0], 1)
+            c = close_at(c1, at)
+            price = c[1] if c else c1[-1][4]  # abertura do minuto em que enviaste
+        else:
+            price = kraken(CRYPTO[sym][0], 1)[-1][4]
+        return price, price, "crypto"
+    if sym in STOCKS:
+        c1, meta = yahoo(sym, "1m", "1d")
+        if not (stock_is_open(meta, at) or stock_is_open(meta)):
+            raise RuntimeError(f"a bolsa americana está fechada. {sym} só negoceia "
+                               "das 14:30 às 21:00 (hora de Lisboa), dias úteis.")
+        c = close_at(c1, at) if c1 else None
+        price = c[1] if c else float(meta["regularMarketPrice"])
+        return price, price / eurusd(), "stock"
+    raise RuntimeError(f"não conheço {sym}. Disponíveis: {', '.join(list(CRYPTO) + list(STOCKS))}")
+
+
+def current_price(sym):
+    """Último preço nativo (€ para cripto, $ para ações) e em €."""
+    if sym in CRYPTO:
+        p = kraken(CRYPTO[sym][0], 5)[-1][4]
+        return p, p
+    _, meta = yahoo(sym, "5m", "1d")
+    p = float(meta["regularMarketPrice"])
+    return p, p / eurusd()
+
+
+# ----------------------------------------------------------------------------
+# Opinião: tendência + RSI + sentimento + notícias
+# ----------------------------------------------------------------------------
+FG_PT = {"extreme fear": "medo extremo", "fear": "medo", "neutral": "neutro",
+         "greed": "ganância", "extreme greed": "ganância extrema"}
+
+
+def daily_candles(sym):
+    if sym in CRYPTO:
+        return kraken(CRYPTO[sym][0], 1440)
+    c, _ = yahoo(sym, "1d", "1y")
+    return c
+
+
+def sma(xs, n):
+    return sum(xs[-n:]) / n if len(xs) >= n else None
+
+
+def rsi(closes, n=14):
+    if len(closes) < n + 1:
+        return None
+    gains = losses = 0.0
+    for a, b in zip(closes[-n - 1:-1], closes[-n:]):
+        gains += max(b - a, 0)
+        losses += max(a - b, 0)
+    if losses == 0:
+        return 100.0
+    return 100 - 100 / (1 + gains / losses)
+
+
+def atr(c, n=14):
+    trs = [max(h - l, abs(h - pc), abs(l - pc))
+           for (_, _, h, l, _), (_, _, _, _, pc) in zip(c[1:], c[:-1])]
+    return sum(trs[-n:]) / min(n, len(trs)) if trs else None
+
+
+def sentiment(kind):
+    """(valor 0-100 onde baixo = medo, rótulo, fonte) ou None."""
+    try:
+        if kind == "crypto":
+            d = get_json("https://api.alternative.me/fng/", {"limit": 1})["data"][0]
+            v = int(d["value"])
+            return v, FG_PT.get(d["value_classification"].lower(), d["value_classification"]), "Fear & Greed cripto"
+        # Ações: VIX (índice do medo). VIX 12 ≈ calma total, VIX 40 ≈ pânico.
+        _, meta = yahoo("^VIX", "1d", "5d")
+        vix = float(meta["regularMarketPrice"])
+        v = max(0, min(100, round(100 - (vix - 12) / 28 * 100)))
+        label = ("medo extremo" if vix >= 30 else "medo" if vix >= 22 else
+                 "neutro" if vix >= 16 else "ganância" if vix >= 13 else "ganância extrema")
+        return v, label, f"VIX {num(vix, 1)}"
+    except Exception:
+        return None
+
+
+def headlines(query, n=3):
+    import xml.etree.ElementTree as ET
+    for hl, gl, ceid, q in (("pt-PT", "PT", "PT:pt-150", query), ("en-US", "US", "US:en", query)):
+        try:
+            r = HTTP.get("https://news.google.com/rss/search",
+                         params={"q": f"{q} when:1d", "hl": hl, "gl": gl, "ceid": ceid}, timeout=15)
+            items = ET.fromstring(r.content).findall("./channel/item")
+            titles = [i.findtext("title") for i in items[:n] if i.findtext("title")]
+            if len(titles) >= 2:
+                return titles
+        except Exception:
+            pass
+    return []
+
+
+def opinion(state, sym, log=True, news_on=True):
+    sym = sym.upper()
+    if sym not in CRYPTO and sym not in STOCKS:
+        raise RuntimeError(f"não conheço {sym}. Disponíveis: {', '.join(list(CRYPTO) + list(STOCKS))}")
+    kind = "crypto" if sym in CRYPTO else "stock"
+    ccy = "€" if kind == "crypto" else "$"
+    name = CRYPTO[sym][1] if kind == "crypto" else STOCKS[sym]
+    c = daily_candles(sym)
+    closes = [x[4] for x in c]
+    price = closes[-1]
+    s20, s50, r, a = sma(closes, 20), sma(closes, 50), rsi(closes), atr(c)
+    ch7 = pct(price, closes[-8]) if len(closes) >= 8 else None
+
+    score, why = 0, []
+    if s20:
+        if price > s20:
+            score += 1
+            why.append("✅ Preço acima da média de 20 dias: tendência curta a subir")
+        else:
+            score -= 1
+            why.append("❌ Preço abaixo da média de 20 dias: tendência curta a descer")
+    if s20 and s50:
+        if s20 > s50:
+            score += 1
+            why.append("✅ Média de 20 dias acima da de 50: tendência de fundo positiva")
+        else:
+            score -= 1
+            why.append("❌ Média de 20 dias abaixo da de 50: tendência de fundo negativa")
+    if r is not None:
+        if r >= 70:
+            score -= 1
+            why.append(f"⚠️ RSI {num(r, 0)}: sobrecomprado, subiu depressa demais")
+        elif r <= 30:
+            score += 1
+            why.append(f"✅ RSI {num(r, 0)}: sobrevendido, pode haver ressalto")
+        else:
+            why.append(f"➖ RSI {num(r, 0)}: neutro")
+    sent = sentiment(kind)
+    if sent:
+        v, label, src = sent
+        if v <= 25:
+            score += 1
+            why.append(f"✅ Sentimento: {label} ({src}). O pânico costuma dar melhores preços de entrada")
+        elif v >= 75:
+            score -= 1
+            why.append(f"⚠️ Sentimento: {label} ({src}). A euforia costuma anteceder correções")
+        else:
+            why.append(f"➖ Sentimento: {label} ({src})")
+
+    if score >= 2:
+        verdict, tag = "🟢 <b>Inclino-me para COMPRAR</b> (posição pequena)", "comprar"
+    elif score <= -2:
+        verdict, tag = "🔴 <b>Eu NÃO compraria agora</b>", "evitar"
+    else:
+        verdict, tag = "🟡 <b>ESPERAR</b>: os sinais estão mistos", "esperar"
+
+    out = [f"🤔 <b>Opinião: {name} ({sym})</b>",
+           f"Preço: {price_fmt(price, ccy)} | 7 dias: {pct_str(ch7)}", "", verdict, ""] + why
+    if a and tag == "comprar":
+        p = state["paper"]
+        equity = p["cash"] + sum(x["cost"] for x in p["positions"].values())
+        stop_pct = a / price * 100
+        risk = equity * 0.02
+        size = max(MIN_TRADE, min(risk / (stop_pct / 100), equity * 0.25, p["cash"]))
+        out += ["", f"📐 Para paper trade: cerca de {money(size)}, com stop em "
+                    f"{price_fmt(price - a, ccy)} (−{num(stop_pct, 1)}%). "
+                    f"Assim arriscas no máximo {money(risk)} (2% da carteira).",
+                f"→ /comprar {sym} {num(size, 0)}"]
+    news = headlines(name if kind == "crypto" else f"{name} stock") if news_on else []
+    if news:
+        out += ["", "📰 <b>Notícias das últimas 24h</b>"] + [f"• {html.escape(t)}" for t in news]
+    out += ["", "<i>Regras automáticas (tendência, RSI, sentimento), não uma previsão. "
+                "O relatório final mostra se estas opiniões acertaram.</i>"]
+
+    hist = state.setdefault("opinions", [])
+    now = int(time.time())
+    if log and not any(o["sym"] == sym and now - o["ts"] < 3600 for o in hist):
+        hist.append({"ts": now, "sym": sym, "v": tag, "price": price})
+        del hist[:-300]
+    return "\n".join(out)
+
+
+def claude_button(sym):
+    return {"inline_keyboard": [[{"text": f"🧠 Perguntar ao Claude sobre {sym}",
+                                  "callback_data": f"cl:{sym}"}]]}
+
+
+def opinion_scorecard(state):
+    """Desde cada opinião, quanto variou o preço? Agrupado por veredicto."""
+    log = [o for o in state.get("opinions", []) if time.time() - o["ts"] >= 6 * 3600]
+    if not log:
+        return []
+    prices = {}
+    groups = {"comprar": [], "esperar": [], "evitar": []}
+    for o in log:
+        try:
+            if o["sym"] not in prices:
+                prices[o["sym"]] = current_price(o["sym"])[0]
+            groups[o["v"]].append(pct(prices[o["sym"]], o["price"]))
+        except Exception:
+            pass
+    out = ["", "🤔 <b>As minhas opiniões acertaram?</b> (variação desde que as pediste)"]
+    names = {"comprar": "🟢 Comprar", "esperar": "🟡 Esperar", "evitar": "🔴 Não comprar"}
+    for k, xs in groups.items():
+        if xs:
+            up = sum(1 for x in xs if x > 0)
+            out.append(f"{names[k]}: {len(xs)}x, média {pct_str(sum(xs) / len(xs))}, subiu em {up} de {len(xs)}")
+    out.append("<i>Se as de «Comprar» não subirem mais do que as de «Não comprar», as regras não têm valor.</i>")
+    return out
+
+
+def opinion_keyboard(syms):
+    btns = [{"text": f"🤔 {s}", "callback_data": f"op:{s}"} for s in syms]
+    return {"inline_keyboard": [btns[i:i + 4] for i in range(0, len(btns), 4)]}
+
+
+# ----------------------------------------------------------------------------
+# Estado
+# ----------------------------------------------------------------------------
+def new_paper():
+    return {"start": now_local().isoformat(timespec="minutes"), "cash": START_CASH,
+            "positions": {}, "trades": [], "final_sent": False}
+
+
+def load_state():
+    state = {"tg_offset": 0, "last_summary": "", "alerts": {}, "paper": new_paper()}
+    if os.path.exists(STATE_FILE):
+        with open(STATE_FILE, encoding="utf-8") as f:
+            state = json.load(f)
+    for k, v in (("pending_wake", []), ("wakes", []), ("claude_log", []), ("marks", {}),
+                 ("slots_done", {}), ("day_start", {})):
+        state.setdefault(k, v)
+    return state
+
+
+def save_state(state):
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+
+
+# ----------------------------------------------------------------------------
+# Telegram
+# ----------------------------------------------------------------------------
+def tg(method, **params):
+    if not TOKEN:
+        if method == "sendMessage":
+            print("\n[TESTE — mensagem que seria enviada]\n" + params.get("text", ""))
+        kb = params.get("reply_markup")
+        if kb:
+            print("[botões] " + " ".join(b["text"] for row in kb["inline_keyboard"] for b in row))
+        return {}
+    r = HTTP.post(f"https://api.telegram.org/bot{TOKEN}/{method}", json=params,
+                  timeout=params.get("timeout", 0) + 20)
+    return r.json()
+
+
+def send(text, chat=None, buttons=None):
+    params = dict(chat_id=chat or CHAT_ID, text=text, parse_mode="HTML",
+                  disable_web_page_preview=True)
+    if buttons:
+        params["reply_markup"] = buttons
+    tg("sendMessage", **params)
+
+
+def send_plain(text):
+    """Texto simples (sem HTML), partido em blocos que o Telegram aceita."""
+    for i in range(0, len(text), 4000):
+        tg("sendMessage", chat_id=CHAT_ID, text=text[i:i + 4000], disable_web_page_preview=True)
+
+
+# ----------------------------------------------------------------------------
+# Paper trading
+# ----------------------------------------------------------------------------
+def parse_amount(s):
+    return float(s.replace("€", "").replace(",", "."))
+
+
+def buy(state, sym, amount, at):
+    p = state["paper"]
+    if amount < MIN_TRADE:
+        return f"O mínimo por ordem é {money(MIN_TRADE)}."
+    if amount > p["cash"] + 1e-9:
+        return f"Não tens saldo suficiente. Disponível: {money(p['cash'])}."
+    native, eur, kind = trade_price(sym, at)
+    fee = amount * FEE[kind]
+    qty = (amount - fee) / eur
+    pos = p["positions"].setdefault(sym, {"qty": 0.0, "cost": 0.0, "kind": kind})
+    pos["qty"] += qty
+    pos["cost"] += amount
+    p["cash"] -= amount
+    p["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "compra",
+                        "sym": sym, "qty": qty, "price": native, "eur": amount, "fee": fee})
+    ccy = "€" if kind == "crypto" else "$"
+    msg = (f"🟢 <b>Compra simulada: {sym}</b>\n"
+           f"Valor: {money(amount)} (comissão {money(fee)})\n"
+           f"Preço: {price_fmt(native, ccy)}\nQuantidade: {num(qty, 6)}\n"
+           f"Saldo livre: {money(p['cash'])}")
+    if amount > BIG_TRADE:
+        msg += "\n\n⚠️ Posição grande para uma conta de 250 €. Num trade real, define já o stop-loss."
+    return msg
+
+
+def sell(state, sym, amount, at):
+    p = state["paper"]
+    pos = p["positions"].get(sym)
+    if not pos or pos["qty"] <= 0:
+        return f"Não tens {sym} na carteira."
+    native, eur, kind = trade_price(sym, at)
+    value_all = pos["qty"] * eur
+    frac = 1.0 if amount is None or amount >= value_all * 0.999 else amount / value_all
+    qty = pos["qty"] * frac
+    cost_part = pos["cost"] * frac
+    gross = qty * eur
+    fee = gross * FEE[kind]
+    net = gross - fee
+    pnl = net - cost_part
+    p["cash"] += net
+    if frac >= 1.0:
+        del p["positions"][sym]
+    else:
+        pos["qty"] -= qty
+        pos["cost"] -= cost_part
+    p["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "venda",
+                        "sym": sym, "qty": qty, "price": native, "eur": gross, "fee": fee,
+                        "pnl": pnl})
+    ccy = "€" if kind == "crypto" else "$"
+    emoji = "✅" if pnl >= 0 else "🔻"
+    return (f"🔴 <b>Venda simulada: {sym}</b>\n"
+            f"Recebido: {money(net)} (comissão {money(fee)})\n"
+            f"Preço: {price_fmt(native, ccy)}\n"
+            f"{emoji} Resultado deste trade: {money(pnl)} ({pct_str(pnl / cost_part * 100)})\n"
+            f"Saldo livre: {money(p['cash'])}")
+
+
+def portfolio_value(state):
+    p = state["paper"]
+    lines, total = [], p["cash"]
+    for sym, pos in p["positions"].items():
+        try:
+            val = pos["qty"] * current_price(sym)[1]
+        except Exception:
+            val = pos["cost"]
+        total += val
+        lines.append(f"• {sym}: {money(val)} ({pct_str(pct(val, pos['cost']))})")
+    return total, lines
+
+
+def stats(state):
+    sells = [t for t in state["paper"]["trades"] if t["side"] == "venda"]
+    wins = [t["pnl"] for t in sells if t["pnl"] > 0]
+    losses = [t["pnl"] for t in sells if t["pnl"] <= 0]
+    fees = sum(t["fee"] for t in state["paper"]["trades"])
+    return sells, wins, losses, fees
+
+
+def test_day(state):
+    start = datetime.fromisoformat(state["paper"]["start"])
+    return (now_local() - start).days + 1
+
+
+def carteira(state):
+    p = state["paper"]
+    total, lines = portfolio_value(state)
+    out = [f"💼 <b>Carteira de teste</b> (dia {min(test_day(state), TEST_DAYS)} de {TEST_DAYS})",
+           f"Valor total: <b>{money(total)}</b> ({pct_str(pct(total, START_CASH))})",
+           f"Saldo livre: {money(p['cash'])}"]
+    if lines:
+        out += ["Posições abertas:"] + lines
+    else:
+        out.append("Sem posições abertas.")
+    return "\n".join(out)
+
+
+def historico(state):
+    trades = state["paper"]["trades"][-15:]
+    if not trades:
+        return "Ainda não fizeste nenhum trade. Experimenta: /comprar BTC 25"
+    out = ["📜 <b>Últimos trades</b>"]
+    for t in trades:
+        when = t["t"][5:16].replace("T", " ")
+        extra = f" → {money(t['pnl'])}" if "pnl" in t else ""
+        out.append(f"{when} {t['side']} {t['sym']} {money(t['eur'])}{extra}")
+    return "\n".join(out)
+
+
+def relatorio(state, final=False):
+    total, _ = portfolio_value(state)
+    sells, wins, losses, fees = stats(state)
+    n = len(sells)
+    out = [("🏁 <b>Relatório final da semana de teste</b>" if final
+            else f"📊 <b>Relatório</b> (dia {min(test_day(state), TEST_DAYS)} de {TEST_DAYS})"),
+           f"Valor: {money(total)} → {pct_str(pct(total, START_CASH))} ({money(total - START_CASH)})",
+           f"Trades fechados: {n}"]
+    if n:
+        out.append(f"Acertos: {len(wins)} de {n} ({num(len(wins) / n * 100, 0)}%)")
+        if wins:
+            out.append(f"Ganho médio: {money(sum(wins) / len(wins))}")
+        if losses:
+            out.append(f"Perda média: {money(sum(losses) / len(losses))}")
+    out.append(f"Comissões pagas: {money(fees)}")
+    out += opinion_scorecard(state)
+    if final:
+        out.append("")
+        if n < 5:
+            out.append("Poucos trades para tirar conclusões. Faz mais uma semana de teste (/reiniciar sim).")
+        elif total > START_CASH:
+            out.append("Semana positiva 👏 Mas uma semana é pouco: repete 2–3 semanas antes de usar "
+                       "dinheiro real, para veres se não foi sorte.")
+        else:
+            out.append("Semana negativa. É exatamente para isto que serve o teste: perdeste 0 € reais. "
+                       "Vamos analisar os trades e ajustar antes de tentar outra semana.")
+    return "\n".join(out)
+
+
+HELP = (
+    "🤖 <b>Comandos</b>\n"
+    "/comprar BTC 25 — compra simulada de 25 €\n"
+    "/vender BTC — vende tudo\n"
+    "/vender BTC 10 — vende 10 € dessa posição\n"
+    "/carteira — saldo e posições\n"
+    "/historico — últimos trades\n"
+    "/relatorio — estatísticas do teste\n"
+    "/precos — preços agora\n"
+    "/opiniao BTC — leitura automática por regras (imediata)\n"
+    f"/claude pergunta — acorda o Claude para analisar (até {MAX_USER_WAKES}x por dia)\n"
+    "/reiniciar sim — recomeça com 250 €\n\n"
+    f"Ativos: {', '.join(CRYPTO)} (cripto, 24h) e {', '.join(STOCKS)} "
+    "(ações, 14:30–21:00 em Lisboa).\n"
+    "As ordens são executadas ao preço do minuto em que as envias, com comissões realistas.\n"
+    "Tudo é simulado: não há dinheiro real envolvido."
+)
+
+
+def handle(state, text, at):
+    parts = text.strip().split()
+    if not parts:
+        return None
+    cmd = parts[0].lower().lstrip("/").split("@")[0]
+    args = parts[1:]
+    if cmd in ("start", "ajuda", "help"):
+        return HELP
+    if cmd in ("comprar", "compra", "buy"):
+        if len(args) < 2:
+            return "Usa assim: /comprar BTC 25"
+        return buy(state, args[0].upper(), parse_amount(args[1]), at)
+    if cmd in ("vender", "venda", "sell"):
+        if not args:
+            return "Usa assim: /vender BTC  (ou /vender BTC 10)"
+        amount = None if len(args) < 2 or args[1].lower() == "tudo" else parse_amount(args[1])
+        return sell(state, args[0].upper(), amount, at)
+    if cmd in ("opiniao", "opinião"):
+        if not args:
+            return "Escolhe um ativo:", opinion_keyboard(list(CRYPTO) + list(STOCKS))
+        return opinion(state, args[0]), claude_button(args[0].upper())
+    if cmd == "claude":
+        question = " ".join(args) or "Análise geral: o que farias agora com a carteira de teste?"
+        syms = [w.strip("?.,!").upper() for w in args
+                if w.strip("?.,!").upper() in CRYPTO or w.strip("?.,!").upper() in STOCKS]
+        return request_claude(state, question, syms)
+    if cmd == "carteira":
+        return carteira(state)
+    if cmd in ("historico", "histórico"):
+        return historico(state)
+    if cmd in ("relatorio", "relatório"):
+        return relatorio(state)
+    if cmd in ("precos", "preços"):
+        snaps, _ = collect()
+        return "💹 <b>Preços agora</b>\n" + "\n".join(line(s) for s in snaps)
+    if cmd == "reiniciar":
+        if args and args[0].lower() == "sim":
+            state["paper"] = new_paper()
+            return f"🔄 Nova semana de teste iniciada com {money(START_CASH)}."
+        return "Isto apaga a carteira de teste. Para confirmar: /reiniciar sim"
+    return "Não percebi. Escreve /ajuda para ver os comandos."
+
+
+def process_commands(state, long_poll=0):
+    if not TOKEN:
+        return
+    res = tg("getUpdates", offset=state.get("tg_offset", 0), timeout=long_poll,
+             allowed_updates=["message", "callback_query"])
+    for u in res.get("result", []):
+        state["tg_offset"] = u["update_id"] + 1
+        cq = u.get("callback_query")
+        if cq:  # carregaste num botão
+            try:
+                tg("answerCallbackQuery", callback_query_id=cq["id"], text="A analisar…")
+            except Exception:
+                pass  # se o bot demorou, o Telegram já não aceita a resposta — não faz mal
+            chat = str((cq.get("message") or {}).get("chat", {}).get("id", ""))
+            data = cq.get("data", "")
+            if CHAT_ID and chat == CHAT_ID:
+                sym = data[3:]
+                try:
+                    if data.startswith("op:"):
+                        send(opinion(state, sym), buttons=claude_button(sym))
+                    elif data.startswith("cl:"):
+                        send(request_claude(state, f"Devo comprar {sym} agora? Dá-me a tua leitura.", [sym]))
+                except Exception as e:
+                    send(f"⚠️ Não consegui analisar: {html.escape(str(e))}")
+            continue
+        msg = u.get("message") or {}
+        if "text" not in msg:
+            continue
+        chat = str(msg["chat"]["id"])
+        if not CHAT_ID:
+            send(f"Olá! O teu TELEGRAM_CHAT_ID é: <code>{chat}</code>\n"
+                 "Guarda-o nos Secrets do GitHub para ativar o bot.", chat)
+            continue
+        if chat != CHAT_ID:
+            continue  # ignora mensagens de outras pessoas
+        try:
+            reply = handle(state, msg["text"], msg.get("date"))
+        except Exception as e:
+            reply = f"⚠️ Não consegui fazer isso: {html.escape(str(e))}"
+        if isinstance(reply, tuple):
+            send(reply[0], buttons=reply[1])
+        elif reply:
+            send(reply)
+
+
+# ----------------------------------------------------------------------------
+# Alertas e resumo
+# ----------------------------------------------------------------------------
+def line(s):
+    rng = pct(s["hi"], s["lo"])
+    vol = f" | vol {num(s['vol'], 1)}x" if s.get("vol") else ""
+    closed = "" if s["open"] else " (fechado)"
+    return (f"• <b>{s['sym']}</b> {price_fmt(s['price'], s['ccy'])} {pct_str(s['ch24h'])}"
+            f" | amplitude {pct_str(rng).lstrip('+')}{vol}{closed}")
+
+
+def check_alerts(state, snaps):
+    now = int(time.time())
+    msgs, alerted = [], []
+    for s in snaps:
+        if not s["open"]:
+            continue
+        n_before = len(msgs)
+        a = state["alerts"].setdefault(s["sym"], {})
+        sym, price = s["sym"], price_fmt(s["price"], s["ccy"])
+        if s["ch1h"] is not None and abs(s["ch1h"]) >= MOVE_PCT and now - a.get("move", 0) >= MOVE_COOLDOWN:
+            verb = "subiu" if s["ch1h"] > 0 else "caiu"
+            msgs.append(f"⚡ <b>{sym}</b> {verb} {pct_str(abs(s['ch1h'])).lstrip('+')} na última hora → {price}")
+            a["move"] = now
+        if s["vol"] and s["vol"] >= VOL_RATIO_ALERT and now - a.get("vol", 0) >= VOL_COOLDOWN:
+            msgs.append(f"📊 <b>{sym}</b> está {num(s['vol'], 1)}x mais volátil do que o normal ({price})")
+            a["vol"] = now
+        if s["prev_hi"] and s["price"] > s["prev_hi"] and now - a.get("brk_up", 0) >= BREAKOUT_COOLDOWN:
+            msgs.append(f"🎯 Sinal de estudo: <b>{sym}</b> rompeu o máximo das últimas 24h ({price})")
+            a["brk_up"] = now
+        if s["prev_lo"] and s["price"] < s["prev_lo"] and now - a.get("brk_dn", 0) >= BREAKOUT_COOLDOWN:
+            msgs.append(f"🎯 Sinal de estudo: <b>{sym}</b> rompeu o mínimo das últimas 24h ({price})")
+            a["brk_dn"] = now
+        if len(msgs) > n_before:
+            alerted.append(sym)
+    if msgs:
+        send("\n".join(msgs) + "\n\n<i>Queres a minha leitura? Carrega no botão.</i>",
+             buttons=opinion_keyboard(alerted))
+
+
+def summary(state, snaps, errors):
+    t = now_local()
+    crypto = [s for s in snaps if s["kind"] == "crypto"]
+    stocks = [s for s in snaps if s["kind"] == "stock"]
+    hot = sorted(snaps, key=lambda s: (s["vol"] or 0) * (pct(s["hi"], s["lo"]) or 0), reverse=True)[:3]
+    total, _ = portfolio_value(state)
+    state["day_start"] = {"date": t.date().isoformat(), "equity": total}
+    out = [f"☀️ <b>Resumo das {SUMMARY_HOUR}h</b> — {WEEKDAYS[t.weekday()]} {t:%d/%m}", ""]
+    if crypto:
+        out += ["<b>Cripto</b> (últimas 24h)"] + [line(s) for s in crypto] + [""]
+    if stocks:
+        out += ["<b>Ações</b> (último dia de bolsa)"] + [line(s) for s in stocks] + [""]
+    if hot:
+        out.append("🔥 Mais agitados: " + ", ".join(s["sym"] for s in hot))
+    out.append(f"💼 Carteira de teste: {money(total)} ({pct_str(pct(total, START_CASH))}) "
+               f"— dia {min(test_day(state), TEST_DAYS)} de {TEST_DAYS}")
+    if errors:
+        out.append("⚠️ Sem dados: " + ", ".join(e.split(":")[0] for e in errors))
+    out += ["", "<i>vol = volatilidade das últimas horas face ao normal do mês. "
+                "Amplitude = distância entre máximo e mínimo.</i>",
+            "", "👇 <b>Devo comprar?</b> Carrega num ativo para a minha leitura."]
+    send("\n".join(out), buttons=opinion_keyboard([s["sym"] for s in snaps]))
+
+
+def market_pass(state, force_summary=False):
+    snaps, errors = collect()
+    for e in errors:
+        print("Erro de dados:", e)
+    check_alerts(state, snaps)
+    t = now_local()
+    today = t.date().isoformat()
+    if force_summary or (t.hour >= SUMMARY_HOUR and state.get("last_summary") != today):
+        summary(state, snaps, errors)
+        state["last_summary"] = today
+    check_claude_slots(state)
+    check_wake_events(state, snaps)
+    if test_day(state) > TEST_DAYS and not state["paper"].get("final_sent"):
+        send(relatorio(state, final=True))
+        state["paper"]["final_sent"] = True
+
+
+# ----------------------------------------------------------------------------
+# Acordar o Claude
+# ----------------------------------------------------------------------------
+def wakes_today(state, kind):
+    today = now_local().date()
+    done = sum(1 for w in state["wakes"]
+               if w["kind"] == kind and datetime.fromtimestamp(w["ts"], TZ).date() == today)
+    return done + sum(1 for w in state["pending_wake"] if w["kind"] == kind)
+
+
+def queue_wake(state, kind, reasons, question=None, syms=()):
+    state["pending_wake"].append({"ts": int(time.time()), "kind": kind, "reasons": reasons,
+                                  "question": question, "syms": list(syms)})
+
+
+def request_claude(state, question, syms):
+    if wakes_today(state, "pedido") >= MAX_USER_WAKES:
+        return (f"Já usaste os {MAX_USER_WAKES} pedidos ao Claude de hoje (é para proteger o "
+                "limite do teu plano). Usa /opiniao para a leitura automática.")
+    queue_wake(state, "pedido", ["Pedido do utilizador"], question, syms)
+    return "🧠 Pedido registado. O Claude responde nos próximos minutos."
+
+
+def check_claude_slots(state):
+    t = now_local()
+    today = t.date().isoformat()
+    for hhmm, label in CLAUDE_SLOTS:
+        h, m = map(int, hhmm.split(":"))
+        start = t.replace(hour=h, minute=m, second=0, microsecond=0)
+        if start <= t < start + timedelta(hours=2) and state["slots_done"].get(hhmm) != today:
+            state["slots_done"][hhmm] = today
+            queue_wake(state, "agendado", [label])
+
+
+def check_wake_events(state, snaps):
+    now = int(time.time())
+    reasons, syms = [], []
+
+    def mark(key):
+        if now - state["marks"].get(key, 0) < WAKE_MARK_COOLDOWN:
+            return False
+        state["marks"][key] = now
+        return True
+
+    for s in snaps:
+        if not s["open"]:
+            continue
+        sym, k = s["sym"], s["kind"]
+        if s["ch1h"] is not None and abs(s["ch1h"]) >= WAKE_MOVE_PCT[k] and mark(f"{sym}:1h"):
+            reasons.append(f"{sym} mexeu {pct_str(s['ch1h'])} numa hora")
+            syms.append(sym)
+        if s["ch24h"] is not None and abs(s["ch24h"]) >= WAKE_DAY_PCT[k] and mark(f"{sym}:24h"):
+            reasons.append(f"{sym} mexeu {pct_str(s['ch24h'])} em 24h")
+            syms.append(sym)
+        if s["vol"] and s["vol"] >= WAKE_VOL_RATIO and mark(f"{sym}:vol"):
+            reasons.append(f"{sym} está {num(s['vol'], 1)}x mais volátil do que o normal")
+            syms.append(sym)
+
+    ds = state.get("day_start") or {}
+    if state["paper"]["positions"] and ds.get("date") == now_local().date().isoformat():
+        total, _ = portfolio_value(state)
+        dd = pct(total, ds["equity"])
+        if dd is not None and dd <= -WAKE_DRAWDOWN_PCT and mark("carteira:dd"):
+            reasons.append(f"A carteira de teste caiu {pct_str(dd)} hoje")
+            syms += list(state["paper"]["positions"])
+
+    if not reasons:
+        return
+    last_event = max([w["ts"] for w in state["wakes"] + state["pending_wake"]
+                      if w["kind"] == "evento"] or [0])
+    if wakes_today(state, "evento") >= MAX_EVENT_WAKES or now - last_event < EVENT_WAKE_GAP:
+        print("Evento importante, mas o limite de despertares foi atingido:", reasons)
+        return
+    queue_wake(state, "evento", reasons, syms=dict.fromkeys(syms))
+
+
+def build_context(state, pending):
+    snaps, errors = collect()
+    p = state["paper"]
+    total, _ = portfolio_value(state)
+    hot = sorted(snaps, key=lambda s: (s["vol"] or 0) * (pct(s["hi"], s["lo"]) or 0), reverse=True)[:3]
+    focus = list(dict.fromkeys([s for w in pending for s in w["syms"]] + list(p["positions"])
+                               + [s["sym"] for s in hot]))[:6]
+    rules = {}
+    for sym in focus:
+        try:
+            rules[sym] = opinion(state, sym, log=False, news_on=False)
+        except Exception as e:
+            rules[sym] = f"erro: {e}"
+    sells, wins, losses, fees = stats(state)
+    return {
+        "agora_lisboa": now_local().strftime("%A %d/%m/%Y %H:%M"),
+        "tipo": sorted({w["kind"] for w in pending}),
+        "motivos": [r for w in pending for r in w["reasons"]],
+        "perguntas_do_utilizador": [w["question"] for w in pending if w.get("question")],
+        "ativos_em_foco": focus,
+        "mercado": [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in s.items()
+                     if k not in ("prev_hi", "prev_lo")} for s in snaps],
+        "dados_em_falta": errors,
+        "sentimento": {"cripto": sentiment("crypto"), "acoes": sentiment("stock")},
+        "regras_automaticas": rules,
+        "carteira_teste": {
+            "capital_inicial": START_CASH, "valor_total": round(total, 2),
+            "saldo_livre": round(p["cash"], 2),
+            "dia_do_teste": f"{min(test_day(state), TEST_DAYS)} de {TEST_DAYS}",
+            "posicoes": {k: {"quantidade": v["qty"], "custo_eur": round(v["cost"], 2)}
+                         for k, v in p["positions"].items()},
+            "ultimos_trades": p["trades"][-10:],
+            "trades_fechados": len(sells), "ganhos": len(wins), "perdas": len(losses),
+            "comissoes_pagas": round(fees, 2),
+        },
+        "analises_anteriores": state["claude_log"][-2:],
+    }
+
+
+def wake_claude(state):
+    pending = state["pending_wake"]
+    if not pending:
+        return
+    exe = shutil.which("claude")
+    if not exe:
+        # No GitHub Actions o Claude só é instalado quando é preciso: deixamos um sinal.
+        open(WAKE_FLAG, "w").close()
+        print("Há uma análise pendente; à espera do Claude.")
+        return
+    with open(PROMPT_FILE, encoding="utf-8") as f:
+        prompt = f.read()
+    ctx = build_context(state, pending)
+    prompt += "\n\n## Contexto\n```json\n" + json.dumps(ctx, ensure_ascii=False, indent=1, default=str) + "\n```\n"
+    kinds = {w["kind"] for w in pending}
+    title = ("🧠 Resposta do Claude" if kinds == {"pedido"} else
+             "🧠 Análise do Claude — " + pending[0]["reasons"][0] if kinds == {"agendado"} else
+             "🚨 Momento importante — análise do Claude")
+    try:
+        r = subprocess.run([exe, "-p", "--allowedTools", "WebSearch", "WebFetch"], input=prompt,
+                           capture_output=True, text=True, encoding="utf-8",
+                           timeout=CLAUDE_TIMEOUT, cwd=HERE)
+        text = (r.stdout or "").strip()
+        ok = r.returncode == 0 and text
+        if not ok:
+            print("Claude falhou:", r.returncode, (r.stderr or "")[-500:])
+    except Exception as e:
+        ok, text = False, ""
+        print("Claude falhou:", e)
+    if ok:
+        send_plain(f"{title}\n\n{text}")
+        state["claude_log"].append({"quando": now_local().isoformat(timespec="minutes"),
+                                    "motivos": ctx["motivos"], "texto": text[:800]})
+        del state["claude_log"][:-5]
+    else:
+        send_plain("⚠️ Tentei acordar o Claude mas não consegui (limite do plano atingido ou "
+                   "CLAUDE_CODE_OAUTH_TOKEN em falta). Os alertas automáticos continuam a funcionar.")
+    now = int(time.time())
+    state["wakes"] += [{"ts": now, "kind": k} for k in kinds]
+    state["wakes"] = [w for w in state["wakes"] if now - w["ts"] < 3 * 86400]
+    state["pending_wake"] = []
+    if os.path.exists(WAKE_FLAG):
+        os.remove(WAKE_FLAG)
+
+
+# ----------------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--loop", action="store_true", help="corre continuamente (no teu PC)")
+    ap.add_argument("--resumo", action="store_true", help="envia o resumo agora")
+    ap.add_argument("--acordar", action="store_true", help="só corre a análise do Claude pendente")
+    ap.add_argument("--claude", metavar="PERGUNTA", help="acorda o Claude já com esta pergunta (teste)")
+    args = ap.parse_args()
+
+    state = load_state()
+    if args.claude:
+        queue_wake(state, "pedido", ["Teste manual"], args.claude)
+        wake_claude(state)
+        save_state(state)
+        return
+    if args.acordar:
+        wake_claude(state)
+        save_state(state)
+        return
+    if not args.loop:
+        process_commands(state)
+        market_pass(state, force_summary=args.resumo)
+        wake_claude(state)
+        save_state(state)
+        return
+
+    print("A correr em modo contínuo. Ctrl+C para parar.")
+    last_market = 0
+    while True:
+        try:
+            if time.time() - last_market >= 300:
+                market_pass(state, force_summary=args.resumo)
+                args.resumo = False
+                last_market = time.time()
+            process_commands(state, long_poll=25 if TOKEN else 0)
+            wake_claude(state)
+            save_state(state)
+            if not TOKEN:
+                time.sleep(30)
+        except KeyboardInterrupt:
+            save_state(state)
+            break
+        except Exception as e:
+            print("Erro:", e)
+            time.sleep(10)
+
+
+if __name__ == "__main__":
+    main()
