@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Mercados</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div class="clock">
+      <div id="time" class="time">--:--</div>
+      <div id="date" class="date"></div>
+    </div>
+    <form class="search" action="https://search.brave.com/search" method="get">
+      <input name="q" type="search" placeholder="Pesquisar com o Brave…" aria-label="Pesquisar" autofocus>
+    </form>
+    <div class="chips">
+      <div class="chip" id="chip-fg" title="Índice Fear &amp; Greed das cripto (0 = medo extremo, 100 = ganância extrema)">
+        <span class="chip-label">Sentimento cripto</span><span class="chip-value">—</span>
+      </div>
+      <div class="chip" id="chip-vix" title="VIX: o «índice do medo» de Wall Street. Acima de 30 = medo forte">
+        <span class="chip-label">VIX</span><span class="chip-value">—</span>
+      </div>
+      <div class="chip" id="chip-us" title="Bolsa americana: 14:30–21:00 em Lisboa, dias úteis">
+        <span class="chip-label">Wall Street</span><span class="chip-value">—</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters" role="toolbar" aria-label="Período dos gráficos">
+    <span class="filters-label">Período</span>
+    <div class="seg" id="ranges">
+      <button data-range="1D" class="on">1 dia</button>
+      <button data-range="1S">1 semana</button>
+      <button data-range="1M">1 mês</button>
+      <button data-range="1A">1 ano</button>
+    </div>
+    <button class="ghost" id="toggle-table" aria-pressed="false">Ver tabela</button>
+    <span class="updated" id="updated"></span>
+  </div>
+
+  <main class="layout">
+    <section class="card feature" aria-live="polite">
+      <div class="feature-head">
+        <div>
+          <div class="feature-name" id="f-name">—</div>
+          <div class="feature-price"><span id="f-price">—</span> <span id="f-delta" class="delta"></span></div>
+        </div>
+        <a id="f-tv" class="ghost link" target="_blank" rel="noopener">Abrir no TradingView ↗</a>
+      </div>
+      <div class="chart-wrap" id="f-chart"></div>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2>💼 Carteira de teste</h2>
+        <div class="hero" id="p-total">—</div>
+        <div class="sub"><span id="p-delta" class="delta"></span> <span id="p-day"></span></div>
+        <ul class="positions" id="p-pos"></ul>
+        <div class="sub" id="p-cash"></div>
+      </section>
+      <section class="card claude">
+        <h2>🧠 Última análise do Claude</h2>
+        <div class="sub" id="c-when"></div>
+        <div class="claude-text" id="c-text">—</div>
+        <div class="links">
+          <a href="https://t.me/mariorfcostatraderbot" target="_blank" rel="noopener">Abrir o bot no Telegram ↗</a>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="group">
+    <h2>Cripto <span class="hint">24h por dia · preços em €</span></h2>
+    <div class="tiles" id="tiles-crypto"></div>
+  </section>
+  <section class="group">
+    <h2>Ações <span class="hint">14:30–21:00 em Lisboa · preços em $</span></h2>
+    <div class="tiles" id="tiles-stock"></div>
+  </section>
+  <section class="group" id="table-view" hidden>
+    <h2>Tabela</h2>
+    <table class="data">
+      <thead><tr><th>Ativo</th><th>Preço</th><th>Variação no período</th><th>Mínimo</th><th>Máximo</th></tr></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </section>
+
+  <footer class="foot">Dados: Kraken, Yahoo Finance, alternative.me. Atualiza a cada minuto. Não é aconselhamento financeiro.</footer>
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+</div>
+<script src="newtab.js"></script>
+</body>
+</html>

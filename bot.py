@@ -1109,7 +1109,7 @@ def wake_claude(state):
         send_plain(f"{title}\n\n{text}" + ("\n\n👇 Um toque executa a ordem (dá para anular)." if orders else ""),
                    buttons=trade_buttons(orders))
         state["claude_log"].append({"quando": now_local().isoformat(timespec="minutes"),
-                                    "motivos": ctx["motivos"], "texto": text[:800]})
+                                    "motivos": ctx["motivos"], "texto": text[:2500]})
         del state["claude_log"][:-5]
     else:
         send_plain("⚠️ Tentei acordar o Claude mas não consegui (limite do plano atingido ou "

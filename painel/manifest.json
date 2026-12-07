@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Painel de mercados",
+  "version": "1.0",
+  "description": "Página de novo separador com gráficos de cripto e ações, a carteira de teste e a última análise do Claude.",
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "host_permissions": [
+    "https://api.kraken.com/*",
+    "https://query1.finance.yahoo.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://api.alternative.me/*"
+  ]
+}
