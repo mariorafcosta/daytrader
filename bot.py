@@ -76,7 +76,7 @@ BIG_TRADE = 100.0           # aviso se uma posição for grande demais para 250 
 # Análises fixas (hora de Lisboa)
 CLAUDE_SLOTS = [
     ("07:00", "Análise da manhã: como está o mercado e o que farias hoje"),
-    ("14:45", "Abertura de Wall Street: primeira leitura da sessão americana"),
+    ("14:40", "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"),
     ("21:15", "Fecho do dia: balanço do mercado e dos trades simulados de hoje"),
 ]
 # Momentos importantes que acordam o Claude fora de horas (mais raros que os alertas)

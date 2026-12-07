@@ -3,6 +3,10 @@ name: daytrader-bot
 on:
   schedule:
     - cron: "*/10 * * * *"   # a cada 10 minutos (o GitHub pode atrasar alguns minutos)
+    # Reforço para os 3 momentos do dia (UTC; cobre a hora de inverno e a de verão de Lisboa)
+    - cron: "2 6,7 * * *"         # análise das 07:00
+    - cron: "41 13,14 * * 1-5"    # abertura de Wall Street, 14:40
+    - cron: "16 20,21 * * 1-5"    # fecho do dia, 21:15
   workflow_dispatch:          # botão "Run workflow" para correr à mão
     inputs:
       pergunta:
