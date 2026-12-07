@@ -1038,6 +1038,10 @@ def main():
 
     if TOKEN and not CHAT_ID:
         print("TELEGRAM_CHAT_ID em falta: só respondo com o chat id a quem enviar /start.")
+        me = tg("getMe")
+        print("Telegram getMe:", me.get("ok"), me.get("result", {}).get("username"), me.get("description", ""))
+        upd = tg("getUpdates", timeout=0)
+        print("Mensagens por ler:", len(upd.get("result", [])), upd.get("description", ""))
         process_commands({"tg_offset": 0})
         return
 
