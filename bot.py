@@ -1032,6 +1032,10 @@ def main():
     ap.add_argument("--claude", metavar="PERGUNTA", help="acorda o Claude já com esta pergunta (teste)")
     args = ap.parse_args()
 
+    if os.environ.get("GITHUB_ACTIONS") and not TOKEN:
+        print("TELEGRAM_TOKEN ainda não configurado nos Secrets — nada a fazer.")
+        return
+
     state = load_state()
     if args.claude:
         queue_wake(state, "pedido", ["Teste manual"], args.claude)
