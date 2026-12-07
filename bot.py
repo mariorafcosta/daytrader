@@ -55,7 +55,10 @@ STOCKS = {
     "AMD": "AMD",
 }
 
-SUMMARY_HOUR = 7            # resumo diário às 7h (Lisboa)
+# Bolsas asiáticas: só como contexto (negociam de madrugada em Lisboa)
+ASIA = {"^HSI": "Hang Seng", "000001.SS": "Xangai", "^N225": "Nikkei"}
+
+SUMMARY_HOUR = 7           # resumo diário às 7h (Lisboa)
 MOVE_PCT = 3.0              # alerta se mexer >= 3% numa hora
 MOVE_COOLDOWN = 2 * 3600    # não repetir o mesmo alerta durante 2h
 VOL_RATIO_ALERT = 2.0       # alerta se a volatilidade recente for >= 2x o normal
@@ -251,6 +254,29 @@ def collect():
         except Exception as e:
             errors.append(f"{sym}: {e}")
     return snaps, errors
+
+
+def asia_snapshot():
+    """Variação da última sessão dos índices asiáticos."""
+    out = []
+    for sym, name in ASIA.items():
+        try:
+            _, meta = yahoo(sym, "5m", "1d")
+            price = float(meta["regularMarketPrice"])
+            out.append({"indice": name, "valor": price,
+                        "variacao_pct": round(pct(price, meta.get("chartPreviousClose")) or 0, 2),
+                        "aberta": stock_is_open(meta)})
+        except Exception as e:
+            print("Ásia sem dados:", sym, e)
+    return out
+
+
+def asia_line(asia):
+    if not asia:
+        return None
+    parts = [f"{a['indice']} {pct_str(a['variacao_pct'])}" + (" (ainda aberta)" if a["aberta"] else "")
+             for a in asia]
+    return "🌏 <b>Ásia esta noite:</b> " + " · ".join(parts)
 
 
 def eurusd():
@@ -928,6 +954,9 @@ def summary(state, snaps, errors):
         out += ["<b>Cripto</b> (últimas 24h)"] + [line(s) for s in crypto] + [""]
     if stocks:
         out += ["<b>Ações</b> (último dia de bolsa)"] + [line(s) for s in stocks] + [""]
+    al = asia_line(asia_snapshot())
+    if al:
+        out += [al, "<i>Como isto pode mexer com os teus ativos: na análise do Claude, a seguir.</i>", ""]
     if hot:
         out.append("🔥 Mais agitados: " + ", ".join(s["sym"] for s in hot))
     out.append(f"💼 Carteira de teste: {money(total)} ({pct_str(pct(total, START_CASH))}) "
@@ -1057,6 +1086,8 @@ def build_context(state, pending):
                      if k not in ("prev_hi", "prev_lo")} for s in snaps],
         "dados_em_falta": errors,
         "sentimento": {"cripto": sentiment("crypto"), "acoes": sentiment("stock")},
+        "asia_ultima_sessao": asia_snapshot(),
+        "noticias_china_24h": headlines("China bolsa economia") + headlines("China stocks Hang Seng"),
         "regras_automaticas": rules,
         "carteira_teste": {
             "capital_inicial": START_CASH, "valor_total": round(total, 2),
