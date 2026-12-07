@@ -34,7 +34,8 @@ jobs:
       - name: Acordar o Claude
         if: hashFiles('.wake') != ''
         run: |
-          npm install -g @anthropic-ai/claude-code
+          npm install -g --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code
+          claude --version
           python bot.py --acordar
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
