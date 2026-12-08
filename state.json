@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427137,
+ "tg_offset": 147427139,
  "last_summary": "2026-12-08",
  "alerts": {
   "BTC": {
@@ -137,6 +137,10 @@
   },
   {
    "ts": 1796768139,
+   "kind": "pedido"
+  },
+  {
+   "ts": 1796771868,
    "kind": "pedido"
   }
  ],
