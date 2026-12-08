@@ -18,7 +18,9 @@
   "TSLA": {},
   "NVDA": {},
   "COIN": {},
-  "MSTR": {},
+  "MSTR": {
+   "move": 1796743854
+  },
   "PLTR": {},
   "AMD": {},
   "ANT": {}
@@ -108,16 +110,13 @@
   {
    "ts": 1796740864,
    "kind": "agendado"
+  },
+  {
+   "ts": 1796743873,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-07T21:52+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "Respondendo à tua pergunta: amanhã não compraria nada à pressa. Eu esperava.\n\nO que se passa: o Fear & Greed cripto está em 6 (medo extremo). Em 7 dias, BTC cai 19,8%, XRP 15,9% e ETH 12,6%. Nas últimas 24h, BTC está em 43 881 € (+1,8%), XRP em 0,7266 € (+1,2%) e ETH em 1 336 € (0,0%). As ações americanas fecharam em baixa: TSLA −10,3%, NVDA −5,6% e AMD −4,9%. A exceção foi a COIN (+7,9%).\n\nA minha leitura: o RSI está muito sobrevendido (BTC 23, XRP 28, ETH 27), por isso um ressalto é possível. Mas a tendência de fundo é negativa e a queda pode continuar. Hoje o BTC ressaltou só 1,8% depois de uma queda de quase 20%, o que ainda não é uma reversão. Não fiz pesquisa de notícias, por isso não sei o que causou a queda. As ações só abrem às 14:30, e com TSLA, NVDA e AMD em queda forte, não é b"
-  },
   {
    "quando": "2026-12-07T22:18+00:00",
    "motivos": [
@@ -145,9 +144,18 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 O que se passa: Wall Street abriu há 10 minutos, de forma mista e calma. PLTR +1,9% (180,88 $), NVDA +0,7% (131,79 $), MSTR 0%, ANT −0,8% (114,95 $), COIN −1,3%, AMD −1,3% (423 $) e TSLA −2,8% (357,71 $). O BTC está em 43 487 € (−1,1% na última hora) e o medo extremo cripto continua em 7. O VIX está em 22,5.\n\n🧭 A minha leitura: depois da queda forte de ontem, não há pânico novo, mas também não há força para comprar. Os primeiros 30 minutos são os mais voláteis e estes números ainda podem mudar muito. A Ásia fechou em alta (Hang Seng +1,3%), mas isso não se está a notar na abertura. Não pesquisei notícias nem as subidas do radar (CHTR +10%, CMCSA +7,5%). Sem razão clara, não as sugiro, e correr atrás de saltos destes é arriscado.\n\nA tua ANT (50 $, comprada a 113,35 $) está ligeiramente positiva. O stop em 101,76 $ está bem. Aviso: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses. Sê cético com o que digo sobre ela.\n\n🛠 O que faria: hoje não há boas candidatas a compra. Não fazer nada. Já tens 150 € investidos e 100 € livres. Se queres mesmo ver algo, a PLTR é a mais forte, mas só depois das 15:00 e sem perseguir a subida.\n\nConfiança: baixa."
+  },
+  {
+   "quando": "2026-12-08T15:31+00:00",
+   "motivos": [
+    "MSTR mexeu −4,4% numa hora"
+   ],
+   "texto": "📉 O que se passa: a MSTR caiu 4,4% numa hora (62,58 $) e está −23% em 7 dias. O BTC está em 43 149 € (−1,1% na hora), o ETH −1,9% e a SOL −1,6%. Medo extremo cripto (7). A tua ANT (112,92 $) está ligeiramente abaixo do custo (113,35 $). PLTR sobe +2,4%.\n\n🧭 A minha leitura: a MSTR é uma aposta alavancada no BTC e amplifica as quedas dele. O RSI está em 25 (sobrevendido), mas isto não é sinal de compra: pode haver ressalto ou mais descidas. Não pesquisei notícias, por isso não sei se há causa específica. O BTC está a 2,7% do teu stop (42 000 €); se lá chegar, o bot vende sozinho, perdendo cerca de 2 € nesta posição. Os stops estão bem. Aviso: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses com a ANT. Sê cético com o que digo sobre ela.\n\n🛠 O que faria: não fazer nada. Comprar MSTR a meio de uma queda é tentar apanhar uma faca a cair, e já tens 150 € investidos e 100 € livres. Se quiseres mesmo, espera que o BTC estabilize (que deixe de cair durante algumas horas) antes de qualquer compra.\n\nConfiança: baixa."
   }
  ],
- "marks": {},
+ "marks": {
+  "MSTR:1h": 1796743855
+ },
  "slots_done": {
   "21:15": "2026-12-07",
   "07:00": "2026-12-08",
