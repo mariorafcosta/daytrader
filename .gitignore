@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .wake
 CLAUDE.local.md
+servidor/segredos.ps1
