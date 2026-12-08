@@ -3,7 +3,9 @@
  "last_summary": "2026-12-07",
  "alerts": {
   "BTC": {},
-  "ETH": {},
+  "ETH": {
+   "brk_dn": 1796699439
+  },
   "SOL": {
    "brk_dn": 1796679870
   },
@@ -111,7 +113,9 @@
    "price": 54.57
   }
  ],
- "radar_marks": {},
+ "radar_marks": {
+  "STRK": "2026-12-08"
+ },
  "undo": {
   "ts": 1796683965,
   "n": 2,
