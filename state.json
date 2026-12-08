@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427124,
+ "tg_offset": 147427126,
  "last_summary": "2026-12-08",
  "alerts": {
   "BTC": {
@@ -116,16 +116,13 @@
   {
    "ts": 1796743873,
    "kind": "evento"
+  },
+  {
+   "ts": 1796748055,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-07T22:18+00:00",
-   "motivos": [
-    "Teste manual"
-   ],
-   "texto": "Esta noite e amanhã (sem notícias pesquisadas, só dados):\n\n📊 O que se passa: o medo extremo cripto está em 6. Em 7 dias, BTC cai 19,7% (43 917 €), XRP 16% (0,727 €) e ETH 12,5% (1 337 €). As ações fecharam em queda forte (TSLA −10,3%, NVDA −5,6%, AMD −4,9%) e só a COIN subiu (+7,9%). O VIX está em 23,3.\n\n🧭 A minha leitura: o RSI está muito sobrevendido (BTC 24, XRP 27, ETH 28), por isso um ressalto é possível. A tendência de fundo continua negativa, e um ressalto não é uma reversão.\n\nCenários, com os níveis a vigiar:\n✅ Positivo: o BTC passa 44 926 € (máximo de hoje) e o XRP passa 0,752 €. Seria um ressalto técnico, e o alvo seguinte do BTC seria perto de 46 000 €.\n❌ Negativo: o BTC perde 42 080 € (mínimo de hoje), o XRP perde 0,705 € e o ETH perde 1 308 €. A queda pode então continuar, e o SOL (−3,7%) já está fraco.\n⚪ Neutro: o mais provável é o preço ficar entre estes níveis.\n\n🛠 O que faria: não fazer nada. Os sinais estão mistos e as ações só abrem às 14:30. Se o BTC fechar acima de 44 926 €, considero /comprar BTC 50, com stop em 42 000 € (risco de cerca de 2 €, abaixo do limite de 5 €).\n\nConfiança: baixa.\n\n🌏 China e Ásia: na última sessão, Hang Seng +0,36%, Xangai −0,5% e Nikkei −0,54%. Foi uma sessão morna, sem choque. As notícias são fracas (minério de ferro a cair por procura chinesa fraca, mas nada específico de cripto). Se a Ásia abrir em queda, o BTC pode testar 42 080 € de manhã. Se abrir em alta, pode ajudar um ressalto. Hong Kong fecha por volta das 08:00, e a abertura americana às 14:30 pesa mais para TSLA, NVDA e AMD. Qualquer notícia de tarifas ou chips EUA–China seria um risco extra para essas três."
-  },
   {
    "quando": "2026-12-08T07:01+00:00",
    "motivos": [
@@ -153,6 +150,13 @@
     "MSTR mexeu −4,4% numa hora"
    ],
    "texto": "📉 O que se passa: a MSTR caiu 4,4% numa hora (62,58 $) e está −23% em 7 dias. O BTC está em 43 149 € (−1,1% na hora), o ETH −1,9% e a SOL −1,6%. Medo extremo cripto (7). A tua ANT (112,92 $) está ligeiramente abaixo do custo (113,35 $). PLTR sobe +2,4%.\n\n🧭 A minha leitura: a MSTR é uma aposta alavancada no BTC e amplifica as quedas dele. O RSI está em 25 (sobrevendido), mas isto não é sinal de compra: pode haver ressalto ou mais descidas. Não pesquisei notícias, por isso não sei se há causa específica. O BTC está a 2,7% do teu stop (42 000 €); se lá chegar, o bot vende sozinho, perdendo cerca de 2 € nesta posição. Os stops estão bem. Aviso: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses com a ANT. Sê cético com o que digo sobre ela.\n\n🛠 O que faria: não fazer nada. Comprar MSTR a meio de uma queda é tentar apanhar uma faca a cair, e já tens 150 € investidos e 100 € livres. Se quiseres mesmo, espera que o BTC estabilize (que deixe de cair durante algumas horas) antes de qualquer compra.\n\nConfiança: baixa."
+  },
+  {
+   "quando": "2026-12-08T16:40+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "📊 O que se passa: às 16:40 o mercado está a perder força. BTC 42 682 € (−2,4% em 24h), mínimo do dia 42 500 €. MSTR 61,70 $ (−5,1%), COIN −3,3%, TSLA −3,3%, AMD −2,6%. A exceção é a PLTR, +3,4% (183,63 $). Medo extremo cripto (7) e VIX 23.\n\n🧭 A minha leitura: a Ásia subiu esta noite (Hang Seng +1,3%), mas não se nota nos teus ativos. O RSI do BTC e da MSTR está em sobrevendido, o que pode dar ressalto, mas a tendência continua negativa. Não pesquisei notícias, por isso não sei se há causa específica.\n\nA tua carteira vale 246,76 € (−1,3%). O BTC está a só 1,6% do stop (42 000 €); se lá chegar, o bot vende sozinho e perdes cerca de 1,5 €, dentro do risco permitido. A ANT (114,33 $) está acima do custo (113,35 $), com o stop em 101,76 $. Aviso: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses. Sê cético com o que digo sobre ela.\n\n🛠 O que faria: não fazer nada. Comprar mais BTC ou MSTR agora seria apanhar uma faca a cair, e a PLTR já subiu 3% (RSI 68), pelo que seria correr atrás do preço. Tens 100 € livres e é melhor guardá-los. Não mexo nos stops.\n\nConfiança: baixa."
   }
  ],
  "marks": {
