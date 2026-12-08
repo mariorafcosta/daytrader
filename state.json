@@ -25,7 +25,9 @@
   },
   "PLTR": {},
   "AMD": {},
-  "ANT": {}
+  "ANT": {
+   "move": 1796751640
+  }
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
@@ -120,16 +122,13 @@
   {
    "ts": 1796748055,
    "kind": "pedido"
+  },
+  {
+   "ts": 1796751656,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-08T07:01+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "📊 O que se passa: o medo extremo cripto está em 7. O BTC está em 43 726 € (−1,9% em 24h, −20,4% em 7 dias), o XRP em 0,7307 € (−0,5%) e o SOL em 55,00 € (−4,0%). As ações americanas fecharam ontem em queda forte (TSLA −10,3%, NVDA −5,6%, AMD −4,9%, ANT −8,2%). O VIX está em 23,3.\n\n🧭 A minha leitura: o ressalto de ontem à noite não se confirmou, porque o BTC voltou a recuar. O RSI do BTC (25) está muito sobrevendido, mas a tendência de fundo continua negativa. O SOL é o mais fraco dos três. Não pesquisei notícias, por isso não sei o que causou a queda. A tua posição em BTC (100 €) tem stop em 42 000 €, logo abaixo do mínimo de hoje (42 416 €). Perdes cerca de 3,9 € se for ativado, dentro do limite de 5 €. O stop está bem, não mexia.\n\n🛠 O que faria: não fazer nada. Os sinais estão mistos e já tens exposição ao BTC. Com 150 € livres, juntar mais agora seria apanhar uma faca a cair. Só reconsiderava se o BTC passasse 44 925 € (máximo de ontem). As ações só abrem às 14:30 e, depois de quedas destas, esperava pelos primeiros 30 minutos.\n\nConfiança: baixa.\n\n🌏 China e Ásia: a noite foi positiva. O Hang Seng sobe 1,4%, Xangai 0,66% e o Nikkei 0,65%. As notícias são fracas e nada é específico de cripto ou de chips. Isto alivia um pouco o apetite pelo risco, o que pode ajudar o BTC a segurar os 42 400 € de manhã. Hong Kong fecha por volta das 08:00 e a abertura americana às 14:30 pesa mais para NVDA, AMD e TSLA. Não há ligação direta forte hoje."
-  },
   {
    "quando": "2026-12-08T09:01+00:00",
    "motivos": [
@@ -157,10 +156,18 @@
     "Pedido do utilizador"
    ],
    "texto": "📊 O que se passa: às 16:40 o mercado está a perder força. BTC 42 682 € (−2,4% em 24h), mínimo do dia 42 500 €. MSTR 61,70 $ (−5,1%), COIN −3,3%, TSLA −3,3%, AMD −2,6%. A exceção é a PLTR, +3,4% (183,63 $). Medo extremo cripto (7) e VIX 23.\n\n🧭 A minha leitura: a Ásia subiu esta noite (Hang Seng +1,3%), mas não se nota nos teus ativos. O RSI do BTC e da MSTR está em sobrevendido, o que pode dar ressalto, mas a tendência continua negativa. Não pesquisei notícias, por isso não sei se há causa específica.\n\nA tua carteira vale 246,76 € (−1,3%). O BTC está a só 1,6% do stop (42 000 €); se lá chegar, o bot vende sozinho e perdes cerca de 1,5 €, dentro do risco permitido. A ANT (114,33 $) está acima do custo (113,35 $), com o stop em 101,76 $. Aviso: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses. Sê cético com o que digo sobre ela.\n\n🛠 O que faria: não fazer nada. Comprar mais BTC ou MSTR agora seria apanhar uma faca a cair, e a PLTR já subiu 3% (RSI 68), pelo que seria correr atrás do preço. Tens 100 € livres e é melhor guardá-los. Não mexo nos stops.\n\nConfiança: baixa."
+  },
+  {
+   "quando": "2026-12-08T17:40+00:00",
+   "motivos": [
+    "ANT mexeu +4,2% numa hora"
+   ],
+   "texto": "📈 O que se passa: a ANT subiu 4,2% numa hora (118,99 $), +2,7% em 24h e +29% em 7 dias. Está acima do teu custo (113,35 $), cerca de +5%. O BTC está em 43 143 € (+1% na hora, −1,5% em 24h). A MSTR recupera 1,6% na hora, mas está −3,5% no dia. A PLTR está +4,1% (184,78 $). Medo extremo cripto (7), VIX 22,4.\n\n🧭 A minha leitura: é um ressalto ligeiro generalizado, depois de uma tarde fraca. Não pesquisei notícias, por isso não sei a causa do salto da ANT. Aviso: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses; sê cético com o que digo sobre ela. Tem só 13 dias de bolsa, é muito volátil e, depois de +29% numa semana, o risco de devolver parte é alto. O stop da ANT (101,76 $) está longe, a cerca de 14% do preço. Podes subi-lo para proteger o ganho. O BTC continua a 2,6% do stop (42 000 €) e a tendência de fundo é negativa. O ressalto de uma hora não muda isso.\n\n🛠 O que faria: não comprar nada e não correr atrás da ANT nem da PLTR. Só ajustaria o stop da ANT, para proteger o que já ganhaste: /stop ANT 108. Mantém os 100 € livres.\n\nConfiança: baixa."
   }
  ],
  "marks": {
-  "MSTR:1h": 1796743855
+  "MSTR:1h": 1796743855,
+  "ANT:1h": 1796751640
  },
  "slots_done": {
   "21:15": "2026-12-07",
