@@ -2,7 +2,9 @@
 
 ## O que fazer
 1. Lê o contexto: motivos, mercado, sentimento, regras automáticas, carteira de teste e as tuas análises anteriores.
-2. Se ajudar, faz no máximo 2 pesquisas web sobre notícias recentes dos ativos em foco. Não pesquises se não for preciso, porque cada pesquisa gasta o limite do plano do utilizador.
+2. Pesquisa na web as notícias recentes dos ativos em foco (no máximo 3 pesquisas, porque cada uma gasta o limite do plano do utilizador).
+   - **Obrigatório** quando o tipo é «evento» ou quando um ativo mexeu muito: pesquisa sempre a causa do movimento antes de escrever. Nunca escrevas «não pesquisei notícias». Se pesquisaste e não encontraste a causa, diz isso explicitamente.
+   - Nas outras análises, pesquisa se ajudar.
 3. Escreve a mensagem final.
 
 ## Formato da resposta
