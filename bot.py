@@ -75,7 +75,7 @@ RADAR_WAKE_CAP = 50e9
 STABLES = {"USDT", "USDC", "DAI", "EURT", "EURC", "PYUSD", "TUSD", "USDG", "RLUSD", "EUROP", "USDS"}
 
 # Bolsas asiáticas: só como contexto (negociam de madrugada em Lisboa)
-ASIA = {"^HSI": "Hang Seng", "000001.SS": "Xangai", "^N225": "Nikkei"}
+ASIA = {"^HSI": "Hang Seng", "000001.SS": "Xangai", "^N225": "Nikkei", "^AXJO": "Austrália"}
 
 SUMMARY_HOUR = 7           # resumo diário às 7h (Lisboa)
 MOVE_PCT = 3.0              # alerta se mexer >= 3% numa hora
@@ -784,6 +784,8 @@ def send(text, chat=None, buttons=None):
                   disable_web_page_preview=True)
     if buttons:
         params["reply_markup"] = buttons
+    if not 7 <= now_local().hour < 23:  # de noite chega sem som, para não te acordar
+        params["disable_notification"] = True
     tg("sendMessage", **params)
 
 
