@@ -104,16 +104,13 @@
   {
    "ts": 1796720501,
    "kind": "pedido"
+  },
+  {
+   "ts": 1796740864,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-07T21:44+00:00",
-   "motivos": [
-    "Teste manual"
-   ],
-   "texto": "Bom dia, mas o mercado já fechou: hoje foi um dia de pânico nas criptos. 📉\n\nO que se passa: o Fear & Greed cripto está em 6 (medo extremo). Em 7 dias, BTC cai 20,1%, XRP 16,2% e ETH 12,7%. Nas últimas 24h o BTC está em 43 727,70 € (+1,4%), o XRP em 0,7251 € (+1,0%) e o ETH em 1 333,82 € (−0,1%). O SOL perdeu 4,8%. As ações americanas já fecharam: TSLA −10,3%, NVDA −5,6%, AMD −4,9% e COIN +7,9%. O VIX está em 23,3.\n\nA minha leitura: o RSI está muito sobrevendido (BTC 23, XRP 27, ETH 27), por isso um ressalto é possível. Mas a tendência de fundo é negativa e a queda pode continuar. Os sinais estão mistos. Não fiz pesquisa de notícias, por isso não sei o que causou a queda.\n\nPara vigiar amanhã:\n- BTC: suporte em 42 080 € (mínimo de hoje) e resistência em 44 926 €.\n- XRP: suporte em 0,7049 € e"
-  },
   {
    "quando": "2026-12-07T21:52+00:00",
    "motivos": [
@@ -141,12 +138,20 @@
     "Pedido do utilizador"
    ],
    "texto": "A tua pergunta: não, não compraria ANT agora. 🤔\nAviso: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses. Sê mais cético com o que eu digo sobre a ANT.\n\n📊 O que se passa: a ANT fechou ontem a 115,68 $ (−8,2%), mas ainda sobe 39,7% em 7 dias. Tem só 12 dias de bolsa. O VIX está em 22,3 e as ações caíram em geral (TSLA −10,3%, NVDA −5,6%). Não pesquisei notícias.\n\n🧭 A minha leitura: depois de uma subida destas, a queda de ontem pode ser só realização de lucros, mas também pode ser o início de mais descidas. Com tão pouco histórico, médias e RSI não são fiáveis. O lock-up (~maio de 2027) pode trazer pressão vendedora mais tarde. Além disso, a bolsa só abre às 14:30, por isso não podes comprar já.\n\n🛠 O que faria: não fazer nada. Se quiseres mesmo entrar, espera pelos primeiros 30 minutos da sessão (depois das 15:00) e só se a ANT não estiver a cair. Nesse caso, uma posição pequena: /comprar ANT 25, com stop em 104 $ (cerca de 10% abaixo, risco de ~2,5 €, dentro do limite de 5 €). Já tens 100 € em BTC, por isso não precisas de pressa.\n\nConfiança: baixa."
+  },
+  {
+   "quando": "2026-12-08T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 O que se passa: Wall Street abriu há 10 minutos, de forma mista e calma. PLTR +1,9% (180,88 $), NVDA +0,7% (131,79 $), MSTR 0%, ANT −0,8% (114,95 $), COIN −1,3%, AMD −1,3% (423 $) e TSLA −2,8% (357,71 $). O BTC está em 43 487 € (−1,1% na última hora) e o medo extremo cripto continua em 7. O VIX está em 22,5.\n\n🧭 A minha leitura: depois da queda forte de ontem, não há pânico novo, mas também não há força para comprar. Os primeiros 30 minutos são os mais voláteis e estes números ainda podem mudar muito. A Ásia fechou em alta (Hang Seng +1,3%), mas isso não se está a notar na abertura. Não pesquisei notícias nem as subidas do radar (CHTR +10%, CMCSA +7,5%). Sem razão clara, não as sugiro, e correr atrás de saltos destes é arriscado.\n\nA tua ANT (50 $, comprada a 113,35 $) está ligeiramente positiva. O stop em 101,76 $ está bem. Aviso: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses. Sê cético com o que digo sobre ela.\n\n🛠 O que faria: hoje não há boas candidatas a compra. Não fazer nada. Já tens 150 € investidos e 100 € livres. Se queres mesmo ver algo, a PLTR é a mais forte, mas só depois das 15:00 e sem perseguir a subida.\n\nConfiança: baixa."
   }
  ],
  "marks": {},
  "slots_done": {
   "21:15": "2026-12-07",
-  "07:00": "2026-12-08"
+  "07:00": "2026-12-08",
+  "14:40": "2026-12-08"
  },
  "day_start": {
   "date": "2026-12-08",
@@ -168,7 +173,8 @@
  ],
  "radar_marks": {
   "STRK": "2026-12-08",
-  "MMSI": "2026-12-08"
+  "MMSI": "2026-12-08",
+  "FRHC": "2026-12-08"
  },
  "undo": {
   "ts": 1796740254,
