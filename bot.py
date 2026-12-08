@@ -869,6 +869,8 @@ def check_stops(state, snaps):
                 pos["stop"] = default_stop(sym, price)
                 send(f"🛑 Pus um stop automático no teu {sym}.\n" + stop_line(sym, pos, price))
                 continue
+            if pos.get("auto") and auto_manage(state, sym, pos, price):
+                continue
             if pos["stop"] and price <= pos["stop"]:
                 reply = do_trade(state, "s", sym)
                 text = reply[0] if isinstance(reply, tuple) else reply
@@ -876,6 +878,105 @@ def check_stops(state, snaps):
                      " Vendi a posição toda, como combinado.\n\n" + text)
         except Exception as e:
             print("Stop falhou:", sym, e)
+
+
+# ----------------------------------------------------------------------------
+# Modo automático (SÓ na carteira de teste; nunca com dinheiro real)
+# ----------------------------------------------------------------------------
+AUTO_AMOUNT = 25.0            # cada compra automática: 25 € (10% da carteira)
+AUTO_MAX_OPEN = 2             # no máximo 2 posições automáticas abertas ao mesmo tempo
+AUTO_MAX_DAY = 3              # no máximo 3 compras automáticas por dia
+AUTO_STOP = 0.05              # stop inicial 5% abaixo da entrada
+AUTO_TRAIL = 0.05             # stop móvel: sobe atrás do preço, 5% abaixo do máximo atingido
+AUTO_TAKE_HALF = 10.0         # a +10% vende metade e o stop passa para o preço de entrada
+AUTO_STOCK_FROM = (14, 45)    # não entra nos primeiros 15 min da sessão (os mais enganadores)
+AUTO_STOCK_UNTIL = (20, 30)   # nem na última meia hora
+AUTO_STOCK_CLOSE = (20, 50)   # ações automáticas fecham antes do fecho (nada fica de um dia para o outro)
+AUTO_CRYPTO_MAX_H = 24        # cripto automática: no máximo 24 h
+AUTO_MAX_CHG = {"stock": 30.0, "crypto": 40.0}  # depois disto já é correr atrás: não entra
+
+
+def auto_state(state):
+    a = state.setdefault("auto", {"on": True})
+    today = now_local().date().isoformat()
+    if a.get("day") != today:
+        a.update(day=today, n=0, syms=[])
+    return a
+
+
+def auto_try_buy(state, sym, kind, chg, acc, why):
+    """Compra automática quando um ativo acelera para cima, dentro de limites apertados."""
+    a = auto_state(state)
+    p = state["paper"]
+    if not a["on"] or acc < RADAR_ACCEL_PCT or sym in p["positions"] or sym in a["syms"]:
+        return
+    if a["n"] >= AUTO_MAX_DAY or sum(1 for x in p["positions"].values() if x.get("auto")) >= AUTO_MAX_OPEN:
+        return
+    if chg is not None and chg > AUTO_MAX_CHG[kind]:
+        return
+    t = now_local()
+    if kind == "stock" and not (AUTO_STOCK_FROM <= (t.hour, t.minute) < AUTO_STOCK_UNTIL):
+        return
+    if p["cash"] - sum(q["amount"] for q in state.get("queued") or []) < AUTO_AMOUNT:
+        return
+    a["syms"].append(sym)  # mesmo que falhe, não volta a tentar hoje
+    try:
+        reply = do_trade(state, "b", sym, AUTO_AMOUNT)
+    except Exception as e:
+        print("Compra automática falhou:", sym, e)
+        return
+    if not isinstance(reply, tuple):
+        print("Compra automática recusada:", sym, reply)
+        return
+    a["n"] += 1
+    entry = p["trades"][-1]["price"]
+    p["trades"][-1]["auto"] = True
+    pos = p["positions"][sym]
+    pos.update(auto=True, entry=entry, peak=entry, stop=round(entry * (1 - AUTO_STOP), 8),
+               opened=int(time.time()))
+    body = reply[0].rsplit("\n🛑", 1)[0]
+    plan = (f"\n{stop_line(sym, pos, entry)}\n\n"
+            f"<b>Plano automático</b>: o stop sobe atrás do preço ({num(AUTO_TRAIL * 100, 0)}% abaixo do máximo). "
+            f"A +{num(AUTO_TAKE_HALF, 0)}% vendo metade e o resto fica protegido no preço de entrada. "
+            + ("Fecho tudo às 20:50, antes de a bolsa fechar." if kind == "stock"
+               else f"Fecho tudo ao fim de {AUTO_CRYPTO_MAX_H} h.")
+            + f"\nCompras automáticas hoje: {a['n']} de {AUTO_MAX_DAY}. Desligar: /auto off")
+    send(f"🤖 <b>Compra automática</b> — {why}\n\n" + body + plan,
+         buttons={"inline_keyboard": [[{"text": f"🔴 Vender já o {sym}", "callback_data": f"tr:s:{sym}:all"}],
+                                      [{"text": "↩️ Anular esta compra", "callback_data": "undo"}]]})
+
+
+def auto_manage(state, sym, pos, price):
+    """Stop móvel, venda de metade a +10% e saída por tempo. Devolve True se vendeu tudo."""
+    ccy = "€" if pos.get("kind") == "crypto" else "$"
+    entry = pos.get("entry") or price
+    pos["peak"] = max(pos.get("peak") or entry, price)
+    trail = round(pos["peak"] * (1 - AUTO_TRAIL), 8)
+    if pos.get("stop") and trail > pos["stop"]:
+        pos["stop"] = trail
+    gain = pct(price, entry) or 0
+    if not pos.get("half_taken") and gain >= AUTO_TAKE_HALF:
+        reply = do_trade(state, "s", sym, frac=0.5)
+        pos = state["paper"]["positions"].get(sym)
+        if pos:
+            pos["half_taken"] = True
+            pos["stop"] = max(pos.get("stop") or 0, entry)
+        text = reply[0] if isinstance(reply, tuple) else reply
+        send(f"🤖💰 <b>{sym} subiu {pct_str(gain)}</b>: vendi metade para garantir lucro. "
+             f"O resto fica com o stop, no mínimo, no preço de entrada ({price_fmt(entry, ccy)}), por isso já não perde.\n\n" + text)
+        return False
+    t = now_local()
+    reason = None
+    if pos.get("kind") == "stock" and (t.hour, t.minute) >= AUTO_STOCK_CLOSE:
+        reason = "a bolsa fecha daqui a 10 min e não deixo posições automáticas durante a noite"
+    elif pos.get("kind") == "crypto" and time.time() - pos.get("opened", time.time()) > AUTO_CRYPTO_MAX_H * 3600:
+        reason = f"passaram {AUTO_CRYPTO_MAX_H} h sem o stop ser atingido"
+    if reason:
+        reply = do_trade(state, "s", sym)
+        text = reply[0] if isinstance(reply, tuple) else reply
+        send(f"🤖 <b>Saída automática de {sym}</b>: {reason}.\n\n" + text)
+        return True
+    return False
 
 
 def sell(state, sym, amount, at, frac=None):
@@ -901,7 +1002,7 @@ def sell(state, sym, amount, at, frac=None):
         pos["cost"] -= cost_part
     p["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "venda",
                         "sym": sym, "qty": qty, "price": native, "eur": gross, "fee": fee,
-                        "pnl": pnl})
+                        "pnl": pnl, "auto": bool(pos.get("auto"))})
     ccy = "€" if kind == "crypto" else "$"
     emoji = "✅" if pnl >= 0 else "🔻"
     return (f"🔴 <b>Venda simulada: {sym}</b>\n"
@@ -1056,6 +1157,10 @@ def relatorio(state, final=False):
             out.append(f"Ganho médio: {money(sum(wins) / len(wins))}")
         if losses:
             out.append(f"Perda média: {money(sum(losses) / len(losses))}")
+    auto = [t for t in sells if t.get("auto")]
+    if auto:
+        out.append(f"🤖 Modo automático: {len(auto)} vendas, resultado {money(sum(t['pnl'] for t in auto))} "
+                   f"({sum(1 for t in auto if t['pnl'] > 0)} com lucro)")
     out.append(f"Comissões pagas: {money(fees)}")
     out += opinion_scorecard(state)
     if final:
@@ -1079,6 +1184,7 @@ HELP = (
     "/carteira — saldo, posições e botões para vender\n"
     "/cancelar — cancela ordens de ações à espera da abertura\n"
     "/stop — vê os stops · /stop BTC 42000 — muda o stop\n"
+    "/auto — modo automático (on/off)\n"
     "/historico — últimos trades\n"
     "/relatorio — estatísticas do teste\n"
     "/precos — preços agora\n"
@@ -1137,6 +1243,21 @@ def handle(state, text, at):
         if not new:
             return f"⚠️ Tiraste o stop do {sym}. A posição fica sem proteção."
         return "✅ " + stop_line(sym, pos, price)
+    if cmd == "auto":
+        a = auto_state(state)
+        if args and args[0].lower() in ("on", "ligar", "sim"):
+            a["on"] = True
+        elif args and args[0].lower() in ("off", "desligar", "nao", "não"):
+            a["on"] = False
+        open_auto = [s for s, x in state["paper"]["positions"].items() if x.get("auto")]
+        return (f"🤖 Modo automático: <b>{'ligado' if a['on'] else 'desligado'}</b>\n"
+                f"Compra {money(AUTO_AMOUNT)} quando um ativo acelera {num(RADAR_ACCEL_PCT, 0)}% ou mais em pouco tempo "
+                f"(máx. {AUTO_MAX_OPEN} abertas, {AUTO_MAX_DAY} por dia; ações só entre 14:45 e 20:30).\n"
+                f"Stop inicial −{num(AUTO_STOP * 100, 0)}%, sobe atrás do preço; metade vendida a +{num(AUTO_TAKE_HALF, 0)}%; "
+                "ações fecham às 20:50.\n"
+                f"Hoje: {a['n']} compras. Abertas: {', '.join(open_auto) or 'nenhuma'}\n"
+                + ("Desligar: /auto off" if a["on"] else "Ligar: /auto on")
+                + "\n<i>Só na carteira de teste.</i>")
     if cmd == "cancelar":
         q = state.get("queued") or []
         if not q:
@@ -1463,11 +1584,17 @@ def check_radar(state, snaps):
         syms.append(m["sym"])
         return True
 
+    for s in snaps:  # a tua lista também conta
+        if s.get("open") and s.get("ch1h") is not None:
+            auto_try_buy(state, s["sym"], s["kind"], s.get("ch24h"), s["ch1h"],
+                         f"{s['sym']} subiu {pct_str(s['ch1h'])} na última hora")
     us_open = any(s["open"] for s in snaps if s["kind"] == "stock")
     if us_open:
         n = 0
         for m in stock_movers():
             acc = accel(RADAR_HIST, m["sym"], m["chg"], False)
+            auto_try_buy(state, m["sym"], "stock", m["chg"], acc,
+                         f"{m['sym']} ({html.escape(m['name'])}) acelerou {pct_str(acc)} em 30 min (hoje {pct_str(m['chg'])})")
             if n >= 5:
                 continue
             if consider(m, f"({html.escape(m['name'])}) hoje", RADAR_STOCK_PCT, acc,
@@ -1479,6 +1606,8 @@ def check_radar(state, snaps):
     n = 0
     for m in crypto_movers():
         acc = accel(CRYPTO_HIST, m["sym"], m["price"], True)
+        auto_try_buy(state, m["sym"], "crypto", m["chg"], acc,
+                     f"{m['sym']} (cripto) acelerou {pct_str(acc)} em 30 min")
         if n >= 3:
             continue
         if consider(m, "(cripto) desde a meia-noite", RADAR_CRYPTO_PCT, acc,
@@ -1542,7 +1671,7 @@ def build_context(state, pending):
             "capital_inicial": START_CASH, "valor_total": round(total, 2),
             "saldo_livre": round(p["cash"], 2),
             "dia_do_teste": f"{min(test_day(state), TEST_DAYS)} de {TEST_DAYS}",
-            "posicoes": {k: {"quantidade": v["qty"], "custo_eur": round(v["cost"], 2), "stop": v.get("stop")}
+            "posicoes": {k: {"quantidade": v["qty"], "custo_eur": round(v["cost"], 2), "stop": v.get("stop"), "automatica": bool(v.get("auto"))}
                          for k, v in p["positions"].items()},
             "ultimos_trades": p["trades"][-10:],
             "trades_fechados": len(sells), "ganhos": len(wins), "perdas": len(losses),
