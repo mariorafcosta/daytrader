@@ -98,6 +98,10 @@ MAX_EVENT_WAKES = 4                              # por dia (protege o teu limite
 EVENT_WAKE_GAP = 90 * 60                         # pelo menos 90 min entre eventos
 MAX_USER_WAKES = 5                               # pedidos teus por dia (/claude e botão 🧠)
 CLAUDE_TIMEOUT = 480
+# Modo sempre ligado (servidor)
+MARKET_EVERY = 60    # mercado, alertas e radar: a cada minuto
+STOPS_EVERY = 30     # stops: a cada 30 segundos
+LAST_SNAPS = []
 WAKE_FLAG = os.path.join(HERE, ".wake")
 PROMPT_FILE = os.path.join(HERE, "analista.md")
 
@@ -636,9 +640,15 @@ def tg(method, **params):
         if kb:
             print("[botões] " + " ".join(b["text"] for row in kb["inline_keyboard"] for b in row))
         return {}
-    r = HTTP.post(f"https://api.telegram.org/bot{TOKEN}/{method}", json=params,
-                  timeout=params.get("timeout", 0) + 20)
-    return r.json()
+    for attempt in range(3):  # resiste a quebras de ligação momentâneas
+        try:
+            r = HTTP.post(f"https://api.telegram.org/bot{TOKEN}/{method}", json=params,
+                          timeout=params.get("timeout", 0) + 20)
+            return r.json()
+        except requests.RequestException as e:
+            print(f"Telegram {method} falhou (tentativa {attempt + 1}):", e)
+            time.sleep(2 * (attempt + 1))
+    return {}
 
 
 def send(text, chat=None, buttons=None):
@@ -1162,7 +1172,9 @@ def summary(state, snaps, errors):
 
 
 def market_pass(state, force_summary=False):
+    global LAST_SNAPS
     snaps, errors = collect()
+    LAST_SNAPS = snaps
     for e in errors:
         print("Erro de dados:", e)
     run_queued_orders(state, snaps)
@@ -1361,16 +1373,17 @@ def build_context(state, pending):
     }
 
 
-def wake_claude(state):
+def start_claude(state):
+    """Prepara uma análise (contexto + prompt). Devolve o 'trabalho' ou None."""
     pending = state["pending_wake"]
     if not pending:
-        return
+        return None
     exe = shutil.which("claude")
     if not exe:
         # No GitHub Actions o Claude só é instalado quando é preciso: deixamos um sinal.
         open(WAKE_FLAG, "w").close()
         print("Há uma análise pendente; à espera do Claude.")
-        return
+        return None
     with open(PROMPT_FILE, encoding="utf-8") as f:
         prompt = f.read()
     ctx = build_context(state, pending)
@@ -1379,19 +1392,41 @@ def wake_claude(state):
     title = ("🧠 Resposta do Claude" if kinds == {"pedido"} else
              "🧠 Análise do Claude — " + pending[0]["reasons"][0] if kinds == {"agendado"} else
              "🚨 Momento importante — análise do Claude")
+    now = int(time.time())
+    state["wakes"] += [{"ts": now, "kind": k} for k in kinds]
+    state["wakes"] = [w for w in state["wakes"] if now - w["ts"] < 3 * 86400]
+    state["pending_wake"] = []
+    if os.path.exists(WAKE_FLAG):
+        os.remove(WAKE_FLAG)
+    return {"exe": exe, "prompt": prompt, "ctx": ctx, "title": title}
+
+
+def run_claude(job):
+    """Corre o Claude (pode demorar 30–90 s). Não mexe no estado: pode correr noutra thread."""
     try:
-        r = subprocess.run([exe, "-p", "--allowedTools", "WebSearch", "WebFetch"], input=prompt,
+        r = subprocess.run([job["exe"], "-p", "--allowedTools", "WebSearch", "WebFetch"], input=job["prompt"],
                            capture_output=True, text=True, encoding="utf-8",
                            timeout=CLAUDE_TIMEOUT, cwd=HERE)
         text = (r.stdout or "").strip()
-        ok = r.returncode == 0 and text
-        if not ok:
-            print("Claude falhou:", r.returncode)
-            print("stdout:", (r.stdout or "")[-500:])
-            print("stderr:", (r.stderr or "")[-500:])
+        if r.returncode == 0 and text:
+            return text
+        print("Claude falhou:", r.returncode)
+        print("stdout:", (r.stdout or "")[-500:])
+        print("stderr:", (r.stderr or "")[-500:])
     except Exception as e:
-        ok, text = False, ""
         print("Claude falhou:", e)
+    return None
+
+
+def wake_claude(state):
+    job = start_claude(state)
+    if job:
+        finish_claude(state, job, run_claude(job))
+
+
+def finish_claude(state, job, text):
+    title, ctx = job["title"], job["ctx"]
+    ok = bool(text)
     if ok:
         orders = [o for o in orders_in_text(text)
                   if o[0] == "b" or o[1] in state["paper"]["positions"]]
@@ -1403,12 +1438,20 @@ def wake_claude(state):
     else:
         send_plain("⚠️ Tentei acordar o Claude mas não consegui (limite do plano atingido ou "
                    "CLAUDE_CODE_OAUTH_TOKEN em falta). Os alertas automáticos continuam a funcionar.")
-    now = int(time.time())
-    state["wakes"] += [{"ts": now, "kind": k} for k in kinds]
-    state["wakes"] = [w for w in state["wakes"] if now - w["ts"] < 3 * 86400]
-    state["pending_wake"] = []
-    if os.path.exists(WAKE_FLAG):
-        os.remove(WAKE_FLAG)
+
+
+def push_state():
+    """No servidor: envia o state.json para o GitHub (para o painel do Brave)."""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=HERE, capture_output=True, text=True, timeout=60)
+    git("add", "state.json")
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    git("commit", "-q", "-m", "estado do bot")
+    git("pull", "-q", "--rebase", "origin", "main")
+    r = git("push", "-q", "origin", "main")
+    if r.returncode != 0:
+        print("push do estado falhou:", r.stderr[-300:])
 
 
 # ----------------------------------------------------------------------------
@@ -1457,24 +1500,54 @@ def main():
         save_state(state)
         return
 
-    print("A correr em modo contínuo. Ctrl+C para parar.")
-    last_market = 0
+    # --- Modo sempre ligado (servidor) ---
+    import signal
+    from concurrent.futures import ThreadPoolExecutor
+
+    def stop_now(*_):
+        raise SystemExit
+    signal.signal(signal.SIGTERM, stop_now)  # o systemd para o bot com SIGTERM: guardamos o estado antes
+
+    pool = ThreadPoolExecutor(max_workers=1)
+    claude_job = claude_future = None
+    last_market = last_stops = last_push = 0
+    snaps = []
+    push = os.environ.get("PUSH_STATE") == "1"
+    print("A correr em modo contínuo. Ctrl+C para parar.", flush=True)
     while True:
         try:
-            if time.time() - last_market >= 300:
+            now = time.time()
+            if now - last_market >= MARKET_EVERY:
+                last_market = last_stops = now
                 market_pass(state, force_summary=args.resumo)
                 args.resumo = False
-                last_market = time.time()
-            process_commands(state, long_poll=25 if TOKEN else 0)
-            wake_claude(state)
+                snaps = LAST_SNAPS
+            elif now - last_stops >= STOPS_EVERY and state["paper"]["positions"]:
+                last_stops = now
+                check_stops(state, snaps)
+            process_commands(state, long_poll=10 if TOKEN else 0)
+            # Análises do Claude numa thread à parte: os comandos continuam a responder na hora
+            if claude_future is None and state["pending_wake"]:
+                claude_job = start_claude(state)
+                if claude_job:
+                    claude_future = pool.submit(run_claude, claude_job)
+            if claude_future is not None and claude_future.done():
+                finish_claude(state, claude_job, claude_future.result())
+                claude_job = claude_future = None
             save_state(state)
+            if push and now - last_push >= 300:
+                last_push = now
+                push_state()
             if not TOKEN:
                 time.sleep(30)
-        except KeyboardInterrupt:
+        except (KeyboardInterrupt, SystemExit):
             save_state(state)
+            if push:
+                push_state()
+            print("Parado; estado guardado.", flush=True)
             break
         except Exception as e:
-            print("Erro:", e)
+            print("Erro:", e, flush=True)
             time.sleep(10)
 
 
