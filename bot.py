@@ -75,6 +75,7 @@ RADAR_WAKE_CAP = 50e9
 STABLES = {"USDT", "USDC", "DAI", "EURT", "EURC", "PYUSD", "TUSD", "USDG", "RLUSD", "EUROP", "USDS"}
 
 # Bolsas asiáticas: só como contexto (negociam de madrugada em Lisboa)
+FUTURES = {"NQ=F": "Nasdaq", "ES=F": "S&P 500", "GC=F": "Ouro", "CL=F": "Petróleo"}
 ASIA = {"^HSI": "Hang Seng", "000001.SS": "Xangai", "^N225": "Nikkei", "^AXJO": "Austrália"}
 
 SUMMARY_HOUR = 7           # resumo diário às 7h (Lisboa)
@@ -434,6 +435,9 @@ def check_extended_hours(state):
         if slot == "pre":
             state["premarket"] = {"dia": today.isoformat(), "saltos": moves}
             title = "🌅 <b>Pré-abertura</b> (Wall Street abre às 14:30)"
+            fl = futures_line(futures_snapshot())
+            if fl:
+                title += "\n" + fl + "\n"
         else:
             title = "🌙 <b>Depois do fecho</b> (amanhã pode abrir assim)"
         if not moves:
@@ -464,6 +468,46 @@ def asia_snapshot():
         except Exception as e:
             print("Ásia sem dados:", sym, e)
     return out
+
+
+_FUT_CACHE = [0.0, []]
+
+
+def futures_snapshot():
+    """Futuros americanos (negociam quase 24h): antecipam a abertura das 14:30."""
+    if time.time() - _FUT_CACHE[0] < 300:
+        return _FUT_CACHE[1]
+    out = []
+    for sym, name in FUTURES.items():
+        try:
+            c, meta = yahoo(sym, "5m", "1d")
+            price = c[-1][4] if c else float(meta["regularMarketPrice"])
+            out.append({"sym": sym, "nome": name, "valor": price,
+                        "variacao_pct": round(pct(price, meta.get("chartPreviousClose")) or 0, 2)})
+        except Exception as e:
+            print("Futuros sem dados:", sym, e)
+    _FUT_CACHE[:] = [time.time(), out]
+    return out
+
+
+def nasdaq_fut():
+    return next((f["variacao_pct"] for f in futures_snapshot() if f["sym"] == "NQ=F"), None)
+
+
+def futures_line(fut):
+    if not fut:
+        return None
+    parts = " · ".join(f"{f['nome']} {pct_str(f['variacao_pct'])}" for f in fut)
+    nq = next((f["variacao_pct"] for f in fut if f["sym"] == "NQ=F"), None)
+    if nq is None:
+        hint = ""
+    elif nq <= -1:
+        hint = "\n→ Pressão para baixo: tecnológicas (NVDA, AMD, TSLA) devem abrir a descer."
+    elif nq >= 1:
+        hint = "\n→ Pressão para cima: tecnológicas devem abrir a subir."
+    else:
+        hint = "\n→ Sem grande pressão para a abertura."
+    return f"📈 <b>Futuros dos EUA</b> (negociados de noite): {parts}{hint}"
 
 
 def asia_line(asia):
@@ -896,6 +940,10 @@ AUTO_STOCK_UNTIL = (20, 30)   # nem na última meia hora
 AUTO_STOCK_CLOSE = (20, 50)   # ações automáticas fecham antes do fecho (nada fica de um dia para o outro)
 AUTO_CRYPTO_MAX_H = 24        # cripto automática: no máximo 24 h
 AUTO_MAX_CHG = {"stock": 30.0, "crypto": 40.0}  # depois disto já é correr atrás: não entra
+# Sabedoria dos futuros: não nadar contra a maré
+AUTO_FUT_BLOCK = {"stock": -1.0, "crypto": -2.0}  # futuro do Nasdaq abaixo disto: não compra
+AUTO_FUT_TIGHT = -1.5         # futuro do Nasdaq abaixo disto: o stop móvel aperta...
+AUTO_TRAIL_TIGHT = 0.03       # ...para 3% abaixo do máximo
 
 
 def auto_state(state):
@@ -921,6 +969,10 @@ def auto_try_buy(state, sym, kind, chg, acc, why):
         return
     if p["cash"] - sum(q["amount"] for q in state.get("queued") or []) < AUTO_AMOUNT:
         return
+    nq = nasdaq_fut()
+    if nq is not None and nq <= AUTO_FUT_BLOCK[kind]:
+        print(f"Compra automática de {sym} travada: futuro do Nasdaq a {nq}%")
+        return
     a["syms"].append(sym)  # mesmo que falhe, não volta a tentar hoje
     try:
         reply = do_trade(state, "b", sym, AUTO_AMOUNT)
@@ -942,6 +994,7 @@ def auto_try_buy(state, sym, kind, chg, acc, why):
             f"A +{num(AUTO_TAKE_HALF, 0)}% vendo metade e o resto fica protegido no preço de entrada. "
             + ("Fecho tudo às 20:50, antes de a bolsa fechar." if kind == "stock"
                else f"Fecho tudo ao fim de {AUTO_CRYPTO_MAX_H} h.")
+            + (f"\nMaré do mercado: futuro do Nasdaq {pct_str(nq)}." if nq is not None else "")
             + f"\nCompras automáticas hoje: {a['n']} de {AUTO_MAX_DAY}. Desligar: /auto off")
     send(f"🤖 <b>Compra automática</b> — {why}\n\n" + body + plan,
          buttons={"inline_keyboard": [[{"text": f"🔴 Vender já o {sym}", "callback_data": f"tr:s:{sym}:all"}],
@@ -953,7 +1006,13 @@ def auto_manage(state, sym, pos, price):
     ccy = "€" if pos.get("kind") == "crypto" else "$"
     entry = pos.get("entry") or price
     pos["peak"] = max(pos.get("peak") or entry, price)
-    trail = round(pos["peak"] * (1 - AUTO_TRAIL), 8)
+    nq = nasdaq_fut()
+    tight = nq is not None and nq <= AUTO_FUT_TIGHT
+    if tight and not pos.get("tight"):
+        pos["tight"] = True
+        send(f"🤖⚠️ O futuro do Nasdaq caiu para {pct_str(nq)}: o mercado está a virar. "
+             f"Apertei o stop móvel do {sym} para {num(AUTO_TRAIL_TIGHT * 100, 0)}% abaixo do máximo.")
+    trail = round(pos["peak"] * (1 - (AUTO_TRAIL_TIGHT if pos.get("tight") else AUTO_TRAIL)), 8)
     if pos.get("stop") and trail > pos["stop"]:
         pos["stop"] = trail
     gain = pct(price, entry) or 0
@@ -1257,6 +1316,9 @@ def handle(state, text, at):
                 f"(máx. {AUTO_MAX_OPEN} abertas, {AUTO_MAX_DAY} por dia; ações só entre 14:45 e 20:30).\n"
                 f"Stop inicial −{num(AUTO_STOP * 100, 0)}%, sobe atrás do preço; metade vendida a +{num(AUTO_TAKE_HALF, 0)}%; "
                 "ações fecham às 20:50.\n"
+                f"Maré: não compra ações se o futuro do Nasdaq estiver a {pct_str(AUTO_FUT_BLOCK['stock'])} ou pior "
+                f"(cripto: {pct_str(AUTO_FUT_BLOCK['crypto'])}); abaixo de {pct_str(AUTO_FUT_TIGHT)} aperta os stops para "
+                f"{num(AUTO_TRAIL_TIGHT * 100, 0)}%. Agora: {pct_str(nasdaq_fut()) if nasdaq_fut() is not None else 'sem dados'}\n"
                 f"Hoje: {a['n']} compras. Abertas: {', '.join(open_auto) or 'nenhuma'}\n"
                 + ("Desligar: /auto off" if a["on"] else "Ligar: /auto on")
                 + "\n<i>Só na carteira de teste.</i>")
@@ -1400,6 +1462,9 @@ def summary(state, snaps, errors):
     al = asia_line(asia_snapshot())
     if al:
         out += [al, "<i>Como isto pode mexer com os teus ativos: na análise do Claude, a seguir.</i>", ""]
+    fl = futures_line(futures_snapshot())
+    if fl:
+        out += [fl, ""]
     if now_local().weekday() < 5:
         el = earnings_line(now_local().date())
         if el:
@@ -1661,6 +1726,7 @@ def build_context(state, pending):
         "dados_em_falta": errors,
         "sentimento": {"cripto": sentiment("crypto"), "acoes": sentiment("stock")},
         "asia_ultima_sessao": asia_snapshot(),
+        "futuros_eua": futures_snapshot(),
         "radar_fora_da_lista": {"acoes_eua": stock_movers()[:8], "cripto_kraken_eur": crypto_movers()[:6]},
         "resultados_empresas": {"ontem_depois_do_fecho": [e for e in earnings(prev_business_day(now_local().date()))
                                                           if e["quando"] == "depois"][:10],

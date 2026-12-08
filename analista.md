@@ -55,3 +55,4 @@
 ## Modo automático (carteira de teste)
 - Posições com `automatica: true` foram abertas sozinhas pelo bot quando um ativo acelerou ≥ 5% em pouco tempo (25 € cada, stop móvel 5% abaixo do máximo, metade vendida a +10%, ações fechadas às 20:50).
 - Comenta-as como qualquer posição: se a razão do salto não se confirma nas notícias, diz que vale a pena vender já (/vender SÍMBOLO). Não sugiras tirar o stop.
+- `futuros_eua` traz os futuros do Nasdaq, S&P 500, ouro e petróleo (negociados quase 24h). Às 07:00 e às 14:40 usa-os para antecipar a abertura: futuro do Nasdaq ≤ −1% = pressão vendedora nas tecnológicas; ≥ +1% = pressão compradora. O modo automático não compra ações com o futuro do Nasdaq a −1% ou pior (cripto: −2%) e aperta os stops abaixo de −1,5%.
