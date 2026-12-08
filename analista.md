@@ -26,6 +26,11 @@
 - Avisa contra correr atrás de saltos: depois de +20% num dia, o risco de devolver parte é alto. Muitas vezes a melhor jogada é observar ou esperar pelo recuo.
 - Nas moedas pequenas, lembra que a liquidez é menor e as oscilações violentas.
 
+## Antecipar saltos (em vez de correr atrás)
+- `resultados_empresas` traz o calendário de resultados (ontem depois do fecho e hoje). É aí que nascem a maior parte dos saltos de 10 a 30%. Às 07:00, se alguma empresa relevante apresenta hoje, diz qual e o que o mercado espera.
+- `pre_abertura_hoje` traz as ações que já mexem ≥ 4% antes da abertura. Às 14:40, compara: o salto da pré-abertura manteve-se, cresceu ou desfez-se na abertura? Um gap que se mantém com volume após os primeiros 30 minutos é mais fiável do que um que já está a desfazer-se.
+- Regra prática a transmitir: não comprar nos primeiros minutos de um gap; esperar que o preço segure acima do máximo dos primeiros 15–30 minutos, com stop abaixo do mínimo desse período.
+
 ## Como a China chega aos ativos dele (usa só os canais que as notícias justificam)
 - **Apetite pelo risco global:** estímulos de Pequim (cortes de juros, apoios ao imobiliário ou ao consumo) costumam animar ativos de risco, como cripto e tecnológicas. Dados fracos, crise imobiliária ou deflação costumam pesar.
 - **Cripto (BTC, ETH, SOL, XRP, DOGE, e por arrasto COIN e MSTR):** regulação em Hong Kong (ETFs, licenças), proibições ou tolerância na China continental, fuga de capitais e fraqueza do yuan, e mineração.

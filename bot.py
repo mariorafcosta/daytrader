@@ -21,6 +21,7 @@ import shutil
 import statistics
 import subprocess
 import time
+from collections import deque
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -57,9 +58,17 @@ STOCKS = {
 }
 
 # Radar: grandes movimentos FORA da tua lista
-RADAR_STOCK_PCT = 10.0         # ação americana a mexer >= 10% no dia
-RADAR_STOCK_MIN_CAP = 5e9      # só empresas com >= 5 mil milhões $ (evita "pump" de micro-empresas)
+RADAR_STOCK_PCT = 10.0         # ação americana a mexer >= 10% no dia (primeiro nível)
+RADAR_LEVELS = [10, 15, 20, 30, 50]  # volta a avisar quando passa cada nível
+RADAR_ACCEL_PCT = 5.0          # aviso cedo: mexe >= 5 pontos em <= 30 minutos
+RADAR_ACCEL_WINDOW = 30 * 60
+RADAR_STOCK_MIN_CAP = 2e9      # só empresas com >= 2 mil milhões $ (evita "pump" de micro-empresas)
 RADAR_CRYPTO_PCT = 15.0        # moeda na Kraken a mexer >= 15% desde a meia-noite (UTC)
+GAP_PCT = 4.0                  # pré-abertura / pós-fecho: avisa a partir de 4%
+PREMARKET_AT = (14, 0)         # alerta da pré-abertura (Lisboa)
+AFTERHOURS_AT = (22, 15)       # alerta do pós-fecho (Lisboa)
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 RADAR_CRYPTO_MIN_VOL = 2e6     # com >= 2 milhões € negociados em 24h
 RADAR_WAKE_PCT = 15.0          # acorda o Claude se uma gigante (>= 50 mil milhões $) mexer >= 15%
 RADAR_WAKE_CAP = 50e9
@@ -162,9 +171,11 @@ def kraken(pair, interval):
     return [(int(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4])) for r in res[key]]
 
 
-def yahoo(sym, interval, rng):
-    d = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}",
-                 {"interval": interval, "range": rng})
+def yahoo(sym, interval, rng, prepost=False):
+    params = {"interval": interval, "range": rng}
+    if prepost:
+        params["includePrePost"] = "true"
+    d = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}", params)
     res = d["chart"]["result"][0]
     meta = res["meta"]
     q = res["indicators"]["quote"][0]
@@ -272,13 +283,16 @@ def collect():
 
 def stock_movers():
     """Maiores subidas e descidas do dia nos EUA (só empresas grandes, fora da tua lista)."""
-    out = []
-    for scr in ("day_gainers", "day_losers"):
+    out, seen = [], set()
+    for scr in ("day_gainers", "day_losers", "most_actives"):
         try:
             d = get_json("https://query1.finance.yahoo.com/v1/finance/screener/predefined/saved",
-                         {"scrIds": scr, "count": 25})
+                         {"scrIds": scr, "count": 50})
             for q in d["finance"]["result"][0]["quotes"]:
                 cap, price = q.get("marketCap") or 0, q.get("regularMarketPrice") or 0
+                if q["symbol"] in seen:
+                    continue
+                seen.add(q["symbol"])
                 if (q.get("quoteType") == "EQUITY" and cap >= RADAR_STOCK_MIN_CAP and price >= 5
                         and q["symbol"] not in STOCKS and "." not in q["symbol"]):
                     out.append({"sym": q["symbol"], "name": q.get("shortName") or q["symbol"],
@@ -290,6 +304,8 @@ def stock_movers():
 
 
 _PAIRS = {}
+RADAR_HIST = {}   # ação -> últimas variações do dia (memória, para medir aceleração)
+CRYPTO_HIST = {}  # moeda -> últimos preços
 
 
 def crypto_movers():
@@ -317,6 +333,118 @@ def crypto_movers():
         if opn > 0 and vol >= RADAR_CRYPTO_MIN_VOL:
             out.append({"sym": base, "chg": round((last / opn - 1) * 100, 2), "price": last, "vol_eur": round(vol)})
     return sorted(out, key=lambda m: -abs(m["chg"]))
+
+
+_EARN_CACHE = {}
+
+
+def earnings(day):
+    """Empresas (>= 2 mil M$) que apresentam resultados nesse dia, segundo o calendário da Nasdaq."""
+    key = day.isoformat()
+    if key in _EARN_CACHE and time.time() - _EARN_CACHE[key][0] < 3 * 3600:
+        return _EARN_CACHE[key][1]
+    out = []
+    try:
+        r = HTTP.get("https://api.nasdaq.com/api/calendar/earnings", params={"date": key}, timeout=20,
+                     headers={"User-Agent": BROWSER_UA, "Accept": "application/json"})
+        for row in (r.json().get("data") or {}).get("rows") or []:
+            try:
+                cap = float(row.get("marketCap", "").replace("$", "").replace(",", "") or 0)
+            except ValueError:
+                cap = 0
+            if cap < RADAR_STOCK_MIN_CAP:
+                continue
+            when = {"time-pre-market": "antes", "time-after-hours": "depois"}.get(row.get("time"), "?")
+            out.append({"sym": row["symbol"], "name": row.get("name", ""), "quando": when, "cap": cap})
+    except Exception as e:
+        print("Calendário de resultados sem dados:", e)
+    out.sort(key=lambda x: -x["cap"])
+    _EARN_CACHE[key] = (time.time(), out)
+    return out
+
+
+def prev_business_day(d):
+    d -= timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+def earnings_line(today):
+    """Linha para o resumo das 7h."""
+    y = [e for e in earnings(prev_business_day(today)) if e["quando"] == "depois"][:5]
+    t = earnings(today)
+    pre = [e for e in t if e["quando"] == "antes"][:5]
+    post = [e for e in t if e["quando"] == "depois"][:6]
+    fmt = lambda xs: ", ".join(("⭐" if e["sym"] in STOCKS else "") + e["sym"] for e in xs)
+    parts = []
+    if y:
+        parts.append(f"ontem depois do fecho: {fmt(y)}")
+    if pre:
+        parts.append(f"hoje antes da abertura: {fmt(pre)}")
+    if post:
+        parts.append(f"hoje depois do fecho: {fmt(post)}")
+    if not parts:
+        return None
+    return ("📅 <b>Resultados</b> (onde costumam nascer os saltos): " + " · ".join(parts))
+
+
+def extended_moves(symbols):
+    """Variação fora de horas (pré-abertura ou pós-fecho) face ao último fecho normal."""
+    out = []
+    for sym in dict.fromkeys(symbols):
+        try:
+            c, meta = yahoo(sym, "5m", "1d", prepost=True)
+            if not c:
+                continue
+            last = c[-1][4]
+            reg = meta.get("currentTradingPeriod", {}).get("regular", {})
+            now = time.time()
+            # Antes da abertura compara com o fecho de ontem; depois do fecho, com o fecho de hoje
+            ref = meta.get("chartPreviousClose") if now < reg.get("start", 0) else meta.get("regularMarketPrice")
+            chg = pct(last, ref)
+            if chg is not None:
+                out.append({"sym": sym, "chg": round(chg, 2), "price": last})
+        except Exception as e:
+            print("Fora de horas sem dados:", sym, e)
+    return sorted(out, key=lambda m: -abs(m["chg"]))
+
+
+def check_extended_hours(state):
+    """14:00 — pré-abertura; 22:15 — pós-fecho. Uma vez por dia útil cada."""
+    t = now_local()
+    if t.weekday() >= 5:
+        return
+    today = t.date()
+    done = state.setdefault("ext_done", {})
+    for slot, (h, m) in (("pre", PREMARKET_AT), ("post", AFTERHOURS_AT)):
+        start = t.replace(hour=h, minute=m, second=0, microsecond=0)
+        if not (start <= t < start + timedelta(minutes=25)) or done.get(slot) == today.isoformat():
+            continue
+        done[slot] = today.isoformat()
+        if slot == "pre":
+            earn = [e for e in earnings(prev_business_day(today)) if e["quando"] == "depois"] + \
+                   [e for e in earnings(today) if e["quando"] == "antes"]
+        else:
+            earn = [e for e in earnings(today) if e["quando"] != "antes"]
+        reasons = {e["sym"]: "resultados" for e in earn}
+        universe = [e["sym"] for e in earn[:25]] + [m["sym"] for m in stock_movers()[:20]] + list(STOCKS) + \
+                   [s for s, p in state["paper"]["positions"].items() if p.get("kind") == "stock"]
+        moves = [m for m in extended_moves(universe) if abs(m["chg"]) >= GAP_PCT][:8]
+        if slot == "pre":
+            state["premarket"] = {"dia": today.isoformat(), "saltos": moves}
+            title = "🌅 <b>Pré-abertura</b> (Wall Street abre às 14:30)"
+        else:
+            title = "🌙 <b>Depois do fecho</b> (amanhã pode abrir assim)"
+        if not moves:
+            send(f"{title}\nSem saltos de {num(GAP_PCT, 0)}% ou mais nas ações que vigio.")
+            continue
+        lines = [f"{'🚀' if m['chg'] > 0 else '💥'} <b>{m['sym']}</b> {pct_str(m['chg'])} → {price_fmt(m['price'], '$')}"
+                 + (" · 📅 resultados" if m["sym"] in reasons else "") + (" · ⭐ tua lista" if m["sym"] in STOCKS else "")
+                 for m in moves]
+        tip = ("<i>Tens meia hora para estudar antes da abertura. A análise do Claude às 14:40 vai olhar para isto.</i>"
+               if slot == "pre" else "<i>Movimentos fora de horas têm pouco volume e podem inverter até amanhã.</i>")
+        send(title + "\n" + "\n".join(lines) + "\n\n" + tip, buttons=opinion_keyboard([m["sym"] for m in moves]))
 
 
 def cap_str(cap):
@@ -1149,6 +1277,10 @@ def summary(state, snaps, errors):
     al = asia_line(asia_snapshot())
     if al:
         out += [al, "<i>Como isto pode mexer com os teus ativos: na análise do Claude, a seguir.</i>", ""]
+    if now_local().weekday() < 5:
+        el = earnings_line(now_local().date())
+        if el:
+            out += [el, ""]
     sm, cm = stock_movers(), crypto_movers()
     if sm or cm:
         out.append("📡 <b>Radar: fora da tua lista</b>")
@@ -1191,6 +1323,10 @@ def market_pass(state, force_summary=False):
         check_radar(state, snaps)
     except Exception as e:
         print("Radar falhou:", e)
+    try:
+        check_extended_hours(state)
+    except Exception as e:
+        print("Pré-abertura/pós-fecho falhou:", e)
     if test_day(state) > TEST_DAYS and not state["paper"].get("final_sent"):
         send(relatorio(state, final=True))
         state["paper"]["final_sent"] = True
@@ -1284,32 +1420,70 @@ def run_queued_orders(state, snaps):
 
 def check_radar(state, snaps):
     """Alerta quando algo FORA da tua lista dá um salto grande."""
+    now = time.time()
     today = now_local().date().isoformat()
     marks = state.setdefault("radar_marks", {})
-    for k in [k for k, v in marks.items() if v != today]:
+    for k in [k for k, v in marks.items() if not isinstance(v, dict) or v.get("d") != today]:
         del marks[k]
     msgs, syms, wake, wake_syms = [], [], [], []
+
+    def accel(hist, key, value, is_price):
+        """Quanto mexeu nos últimos 30 min (em pontos de % ou em % do preço)."""
+        h = hist.setdefault(key, deque())
+        h.append((now, value))
+        while h and now - h[0][0] > RADAR_ACCEL_WINDOW:
+            h.popleft()
+        if len(h) < 2:
+            return 0.0
+        if is_price:
+            lo, hi = min(v for _, v in h), max(v for _, v in h)
+            up, down = pct(value, lo) or 0, pct(value, hi) or 0
+        else:
+            up = value - min(v for _, v in h)
+            down = value - max(v for _, v in h)
+        return up if abs(up) >= abs(down) else down
+
+    def level_of(chg, first):
+        return max([l for l in RADAR_LEVELS if l >= first and abs(chg) >= l] or [0])
+
+    def consider(m, label, first, acc, extra):
+        mk = marks.setdefault(m["sym"], {"d": today, "lvl": 0, "acc": 0})
+        lvl = level_of(m["chg"], first)
+        why = None
+        if lvl > mk["lvl"]:
+            why = "novo no radar" if mk["lvl"] == 0 else f"passou os {lvl}%"
+            mk["lvl"] = lvl
+        if abs(acc) >= RADAR_ACCEL_PCT and now - mk["acc"] > 2 * RADAR_ACCEL_WINDOW:
+            mk["acc"] = now
+            why = (why + " · " if why else "") + f"⚡ {pct_str(acc)} nos últimos 30 min"
+        if why is None:
+            return False
+        arrow = "🚀" if (acc if abs(acc) >= RADAR_ACCEL_PCT else m["chg"]) > 0 else "💥"
+        msgs.append(f"{arrow} <b>{m['sym']}</b> {label} {pct_str(m['chg'])} · {why}\n      {extra}")
+        syms.append(m["sym"])
+        return True
+
     us_open = any(s["open"] for s in snaps if s["kind"] == "stock")
     if us_open:
-        new = [m for m in stock_movers()
-               if abs(m["chg"]) >= RADAR_STOCK_PCT and marks.get(m["sym"]) != today][:4]
-        for m in new:
-            marks[m["sym"]] = today
-            arrow = "🚀" if m["chg"] > 0 else "💥"
-            msgs.append(f"{arrow} <b>{m['sym']}</b> ({html.escape(m['name'])}) {pct_str(m['chg'])} hoje "
-                        f"→ {price_fmt(m['price'], '$')} · {cap_str(m['cap'])}")
-            syms.append(m["sym"])
-            if abs(m["chg"]) >= RADAR_WAKE_PCT and m["cap"] >= RADAR_WAKE_CAP:
-                wake.append(f"Radar: {m['sym']} ({m['name']}, {cap_str(m['cap'])}) mexeu {pct_str(m['chg'])} hoje")
-                wake_syms.append(m["sym"])
-    new = [m for m in crypto_movers()
-           if abs(m["chg"]) >= RADAR_CRYPTO_PCT and marks.get(m["sym"]) != today][:3]
-    for m in new:
-        marks[m["sym"]] = today
-        arrow = "🚀" if m["chg"] > 0 else "💥"
-        msgs.append(f"{arrow} <b>{m['sym']}</b> (cripto) {pct_str(m['chg'])} desde a meia-noite "
-                    f"→ {price_fmt(m['price'])} · {num(m['vol_eur'] / 1e6, 1)} M€ negociados em 24h")
-        syms.append(m["sym"])
+        n = 0
+        for m in stock_movers():
+            acc = accel(RADAR_HIST, m["sym"], m["chg"], False)
+            if n >= 5:
+                continue
+            if consider(m, f"({html.escape(m['name'])}) hoje", RADAR_STOCK_PCT, acc,
+                        f"→ {price_fmt(m['price'], '$')} · {cap_str(m['cap'])}"):
+                n += 1
+                if abs(m["chg"]) >= RADAR_WAKE_PCT and m["cap"] >= RADAR_WAKE_CAP:
+                    wake.append(f"Radar: {m['sym']} ({m['name']}, {cap_str(m['cap'])}) mexeu {pct_str(m['chg'])} hoje")
+                    wake_syms.append(m["sym"])
+    n = 0
+    for m in crypto_movers():
+        acc = accel(CRYPTO_HIST, m["sym"], m["price"], True)
+        if n >= 3:
+            continue
+        if consider(m, "(cripto) desde a meia-noite", RADAR_CRYPTO_PCT, acc,
+                    f"→ {price_fmt(m['price'])} · {num(m['vol_eur'] / 1e6, 1)} M€ negociados em 24h"):
+            n += 1
     if msgs:
         send("📡 <b>Radar: fora da tua lista</b>\n" + "\n".join(msgs)
              + "\n\n<i>Saltos destes muitas vezes já aconteceram quando os vês. Perceber o porquê "
@@ -1357,6 +1531,11 @@ def build_context(state, pending):
         "sentimento": {"cripto": sentiment("crypto"), "acoes": sentiment("stock")},
         "asia_ultima_sessao": asia_snapshot(),
         "radar_fora_da_lista": {"acoes_eua": stock_movers()[:8], "cripto_kraken_eur": crypto_movers()[:6]},
+        "resultados_empresas": {"ontem_depois_do_fecho": [e for e in earnings(prev_business_day(now_local().date()))
+                                                          if e["quando"] == "depois"][:10],
+                                "hoje": earnings(now_local().date())[:15]},
+        "pre_abertura_hoje": (state.get("premarket") or {}).get("saltos")
+                             if (state.get("premarket") or {}).get("dia") == now_local().date().isoformat() else None,
         "noticias_china_24h": headlines("China bolsa economia") + headlines("China stocks Hang Seng"),
         "regras_automaticas": rules,
         "carteira_teste": {
