@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427114,
- "last_summary": "2026-12-07",
+ "last_summary": "2026-12-08",
  "alerts": {
   "BTC": {},
   "ETH": {
@@ -72,6 +72,10 @@
   {
    "ts": 1796681896,
    "kind": "pedido"
+  },
+  {
+   "ts": 1796713278,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
@@ -95,15 +99,23 @@
     "Teste manual"
    ],
    "texto": "Esta noite e amanhã (sem notícias pesquisadas, só dados):\n\n📊 O que se passa: o medo extremo cripto está em 6. Em 7 dias, BTC cai 19,7% (43 917 €), XRP 16% (0,727 €) e ETH 12,5% (1 337 €). As ações fecharam em queda forte (TSLA −10,3%, NVDA −5,6%, AMD −4,9%) e só a COIN subiu (+7,9%). O VIX está em 23,3.\n\n🧭 A minha leitura: o RSI está muito sobrevendido (BTC 24, XRP 27, ETH 28), por isso um ressalto é possível. A tendência de fundo continua negativa, e um ressalto não é uma reversão.\n\nCenários, com os níveis a vigiar:\n✅ Positivo: o BTC passa 44 926 € (máximo de hoje) e o XRP passa 0,752 €. Seria um ressalto técnico, e o alvo seguinte do BTC seria perto de 46 000 €.\n❌ Negativo: o BTC perde 42 080 € (mínimo de hoje), o XRP perde 0,705 € e o ETH perde 1 308 €. A queda pode então continuar, e o SOL (−3,7%) já está fraco.\n⚪ Neutro: o mais provável é o preço ficar entre estes níveis.\n\n🛠 O que faria: não fazer nada. Os sinais estão mistos e as ações só abrem às 14:30. Se o BTC fechar acima de 44 926 €, considero /comprar BTC 50, com stop em 42 000 € (risco de cerca de 2 €, abaixo do limite de 5 €).\n\nConfiança: baixa.\n\n🌏 China e Ásia: na última sessão, Hang Seng +0,36%, Xangai −0,5% e Nikkei −0,54%. Foi uma sessão morna, sem choque. As notícias são fracas (minério de ferro a cair por procura chinesa fraca, mas nada específico de cripto). Se a Ásia abrir em queda, o BTC pode testar 42 080 € de manhã. Se abrir em alta, pode ajudar um ressalto. Hong Kong fecha por volta das 08:00, e a abertura americana às 14:30 pesa mais para TSLA, NVDA e AMD. Qualquer notícia de tarifas ou chips EUA–China seria um risco extra para essas três."
+  },
+  {
+   "quando": "2026-12-08T07:01+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 O que se passa: o medo extremo cripto está em 7. O BTC está em 43 726 € (−1,9% em 24h, −20,4% em 7 dias), o XRP em 0,7307 € (−0,5%) e o SOL em 55,00 € (−4,0%). As ações americanas fecharam ontem em queda forte (TSLA −10,3%, NVDA −5,6%, AMD −4,9%, ANT −8,2%). O VIX está em 23,3.\n\n🧭 A minha leitura: o ressalto de ontem à noite não se confirmou, porque o BTC voltou a recuar. O RSI do BTC (25) está muito sobrevendido, mas a tendência de fundo continua negativa. O SOL é o mais fraco dos três. Não pesquisei notícias, por isso não sei o que causou a queda. A tua posição em BTC (100 €) tem stop em 42 000 €, logo abaixo do mínimo de hoje (42 416 €). Perdes cerca de 3,9 € se for ativado, dentro do limite de 5 €. O stop está bem, não mexia.\n\n🛠 O que faria: não fazer nada. Os sinais estão mistos e já tens exposição ao BTC. Com 150 € livres, juntar mais agora seria apanhar uma faca a cair. Só reconsiderava se o BTC passasse 44 925 € (máximo de ontem). As ações só abrem às 14:30 e, depois de quedas destas, esperava pelos primeiros 30 minutos.\n\nConfiança: baixa.\n\n🌏 China e Ásia: a noite foi positiva. O Hang Seng sobe 1,4%, Xangai 0,66% e o Nikkei 0,65%. As notícias são fracas e nada é específico de cripto ou de chips. Isto alivia um pouco o apetite pelo risco, o que pode ajudar o BTC a segurar os 42 400 € de manhã. Hong Kong fecha por volta das 08:00 e a abertura americana às 14:30 pesa mais para NVDA, AMD e TSLA. Não há ligação direta forte hoje."
   }
  ],
  "marks": {},
  "slots_done": {
-  "21:15": "2026-12-07"
+  "21:15": "2026-12-07",
+  "07:00": "2026-12-08"
  },
  "day_start": {
-  "date": "2026-12-07",
-  "equity": 250.0
+  "date": "2026-12-08",
+  "equity": 248.7880232186239
  },
  "opinions": [
   {
