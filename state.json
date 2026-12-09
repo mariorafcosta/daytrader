@@ -292,16 +292,13 @@
   {
    "ts": 1796827264,
    "kind": "agendado"
+  },
+  {
+   "ts": 1796848978,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-09T09:59+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "Resposta direta: não vendia nada agora.\n\n📊 A carteira está em 251,48 € (+0,6%), praticamente no zero. O BTC está em 44 313 € (−0,8% na última hora), a ANT em 116,80 $ e a SOL em 55,35 €. Os futuros do Nasdaq estão em −1,05%, por isso a abertura americana às 14:30 pode vir pressionada.\n\n🧭 A minha leitura: não há razão nova para vender à mão. Vender agora só pagava comissões e tirava-te do mercado sem motivo. Os stops existem para isto: BTC em 42 000 €, SOL em 50,74 € e ANT em 108 $. O bot vende sozinho se algum for atingido. O risco real está na ANT, que subiu 27% em 13 dias de bolsa e pode devolver parte da subida com a abertura fraca. Tenho conflito de interesses com a ANT, por isso sou cético. O stop em 108 $ protege-te.\n\nUm ajuste: o stop do BTC em 42 000 € arrisca cerca de 5,3 €, perto de 2,1% da carteira, ligeiramente acima do limite de 2%. Subi-lo um pouco resolve isto. O mínimo de hoje foi 42 500 €, por isso 42 300 € ainda fica abaixo desse mínimo.\n\n🛠 O que faria: /stop BTC 42300\nO resto, manter. Os 70 € livres ficam parados, sem comprar mais.\n\nConfiança: média. Ninguém prevê o curto prazo, e isto é só paper trading."
-  },
   {
    "quando": "2026-12-09T12:09+00:00",
    "motivos": [
@@ -329,12 +326,19 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Wall Street abriu há 11 minutos. Os futuros do Nasdaq estão em −0,12%, praticamente neutros. Tecnologia: NVDA +2,5% (132,9 $), AMD +1,2%, PLTR +0,6%, TSLA −1,5%, ANT +0,8% (117,7 $). Cripto: COIN +8,2% e MSTR +6,1%, com o BTC a +6% em 24h (45 976 €).\n\nNos saltos da pré-abertura, CHWY passou de +21% para +25,6% e AVAV de +22,5% para +24%. Ambas deram resultados (a CHWY hoje, a AVAV ontem), por isso há causa clara. A MBX passou de +13,7% para +33%, mas não encontrei notícia que o explique.\n\n🧭 A minha leitura: o dia é neutro, com o mercado a dar espaço às cripto. Os saltos de CHWY e AVAV vêm de resultados, mas depois de +25% o risco de devolverem parte é alto. Os primeiros 30 minutos são os mais voláteis. O medo cripto está em 5, a tendência de fundo continua negativa e COIN e MSTR já subiram bastante.\n\nANT: tenho um conflito de interesses, por ser feito pela Anthropic, por isso sou cético. Está estável, com stop em 108 $. Não mexia.\n\n🛠 O que faria: não fazer nada, hoje não vejo boas candidatas. Se quiseres observar a CHWY, espera pelas 15:00. Só a testarias se segurar acima do máximo dos primeiros 30 minutos, com stop abaixo do mínimo. Mantém os 70 € livres e os stops atuais (BTC 42 300 €, SOL 50,74 €, ANT 108 $).\n\nConfiança: baixa."
+  },
+  {
+   "quando": "2026-12-09T20:43+00:00",
+   "motivos": [
+    "COIN mexeu +8,3% em 24h"
+   ],
+   "texto": "📊 A COIN sobe 8,4% em 24h (106,89 $) e a MSTR 7,5%. O BTC sobe 4,7% (45 872 €), mas está parado na última hora (+0,01%). Os futuros do Nasdaq estão em −0,7% e os do S&P 500 em −0,9%. A bolsa fecha às 21:00.\n\n🧭 Voltei a pesquisar a causa e não encontrei nenhuma notícia datada de hoje. Só apareceram artigos de outros anos. Por isso a explicação mais provável continua a ser o arrasto do BTC, que ressaltou depois de cair 15% em 7 dias. O medo cripto está em 5 (extremo) e a tendência de fundo é negativa. A regra automática diz «não comprar» COIN. Se o BTC parar de subir, a COIN tende a devolver parte do salto.\n\nCom os futuros a descer e menos de 20 minutos de sessão, não faz sentido abrir uma posição em ações agora.\n\nANT: tenho um conflito de interesses, por ser feito pela Anthropic, por isso sou cético. Está a 119,67 $, bem acima do stop de 108 $. Não mexia.\n\n🛠 O que faria: não fazer nada. Tens só 17,91 € livres. Deixa os stops trabalhar (BTC 42 300 €, ETH 1 281,59 €, SOL 50,74 €, ANT 108 $, DNTH 90,18 $). Se quiseres a COIN, espera por amanhã e só se segurar acima do máximo dos primeiros 30 minutos.\n\nConfiança: baixa. Sem causa confirmada, é só paper trading."
   }
  ],
  "marks": {
   "MSTR:1h": 1796743855,
   "ANT:1h": 1796751640,
-  "COIN:24h": 1796826800,
+  "COIN:24h": 1796848958,
   "MSTR:24h": 1796827700
  },
  "slots_done": {
@@ -818,7 +822,7 @@
   "CIFR": {
    "d": "2026-12-09",
    "lvl": 10,
-   "acc": 1796826800.1254764
+   "acc": 1796848894.3888383
   },
   "OKLO": {
    "d": "2026-12-09",
@@ -1986,6 +1990,11 @@
    "acc": 0
   },
   "JBS": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LTM": {
    "d": "2026-12-09",
    "lvl": 0,
    "acc": 0
