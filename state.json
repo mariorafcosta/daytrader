@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427196,
+ "tg_offset": 147427199,
  "last_summary": "2026-12-09",
  "alerts": {
   "BTC": {
@@ -450,6 +450,18 @@
    "sym": "DNTH",
    "v": "comprar",
    "price": 97.0
+  },
+  {
+   "ts": 1796854991,
+   "sym": "ADBE",
+   "v": "evitar",
+   "price": 208.10000610351562
+  },
+  {
+   "ts": 1796855080,
+   "sym": "DNTH",
+   "v": "comprar",
+   "price": 98.08999633789062
   }
  ],
  "radar_marks": {
