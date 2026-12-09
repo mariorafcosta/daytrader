@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427148,
+ "tg_offset": 147427150,
  "last_summary": "2026-12-09",
  "alerts": {
   "BTC": {
@@ -167,16 +167,13 @@
   {
    "ts": 1796799768,
    "kind": "pedido"
+  },
+  {
+   "ts": 1796801269,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-08T21:21+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho do dia: a carteira está em 250,26 €, praticamente igual ao início (250 €). O BTC fechou em 43 725 € (+0,1% em 24h) e a MSTR em 64,40 $ (−1%). A ANT ficou nos 116,80 $, +3% acima do teu custo (113,35 $). Medo extremo cripto (7), VIX 21,7.\n\n🧭 A minha leitura: dia calmo, sem tendência. O BTC andou entre 42 500 e 44 432 € e acabou onde começou. A tendência de fundo continua negativa (−20% em 7 dias), mas o RSI em 25 mostra sobrevenda. Isso pode dar ressalto, ou não. A Ásia fechou em alta (Hang Seng +1,3%), sem efeito visível nas cripto. Não pesquisei notícias.\n\nA ANT: o Claude é feito pela Anthropic, por isso tenho um conflito de interesses; sê cético. Tem só 13 dias de bolsa e subiu cerca de 27% numa semana. O risco de devolver parte é alto.\n\nTrades de hoje: compraste 50 € de ANT na abertura, a 113,35 $. Foi pequeno e com stop, o que é disciplina. O stop (101,76 $) está a cerca de 13% do preço, mais largo do que o BTC. O risco é de cerca de 6,5 € (2,6% da carteira), acima do teu limite de 2%. Convém apertá-lo. Nota: a compra de BTC aparece duplicada nos registos (2 × 50 €, total 100 €). Confirma se foi isso que quiseste.\n\n🛠 O que faria: não comprar mais nada e manter os 100 € livres. Só apertava o stop da ANT: /stop ANT 108\n\nConfiança: baixa."
-  },
   {
    "quando": "2026-12-08T22:16+00:00",
    "motivos": [
@@ -204,6 +201,13 @@
     "Pedido do utilizador"
    ],
    "texto": "Pedido: sim, aperta-se o stop da ANT. Está em 101,76 $, bastante abaixo do preço (116,80 $). Se for ativado, perdes cerca de 7 €, perto de 2,8% da carteira. Isso passa o limite de 2%.\n\n📊 O que mudou desde a última análise: os futuros do Nasdaq estão em −1,04%, por isso a abertura americana às 14:30 deve vir pressionada. A ANT subiu 27% numa semana e tem 13 dias de bolsa. O mínimo de ontem foi 110,48 $.\n\n🧭 A minha leitura: um stop em 108 $ fica abaixo desse mínimo, por isso não salta com ruído normal. Se for ativado, a perda ronda 4 € (cerca de 1,5% da carteira). Subir mais, para 110 $, seria arriscado, porque a ANT oscila muito e podias sair por um abanão.\n\n⚠️ O Claude é feito pela Anthropic, por isso tenho um conflito de interesses e sou cético com a ANT. Pode devolver parte da subida.\n\n🛠 O que faria: /stop ANT 108\n\nNão comprava mais nada e mantinha os 70 € livres. BTC e SOL já têm stops razoáveis (42 000 € e 50,74 €).\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-09T07:28+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "Sobre o BTC: não compraria mais agora.\n\n📊 O BTC está em 44 350 € (+1,2% na última hora, +1,6% em 24h), mas caiu 18% em 7 dias. O medo cripto está em 5 (extremo) e o RSI em 25 (sobrevendido). Já tens 100 € em BTC, com stop em 42 000 €.\n\n🧭 O ressalto de hoje é pequeno perante a queda da semana, e a tendência de fundo continua negativa. Pesquisei e não encontrei uma causa nova e datada para hoje. As notícias falam de liquidações forçadas e pânico, não de um motivo único. Isso significa que a queda pode continuar tão facilmente como inverter. Os futuros do Nasdaq estão em −0,84%, o que pode pesar nas cripto na abertura americana. Ao fim da tarde a Broadcom (AVGO) apresenta resultados e pode mexer com os chips.\n\n⚠️ Mais uma razão para não aumentar: com 100 € e stop em 42 000 €, já arriscas cerca de 5,3 €, perto de 2,1% da carteira. Comprar mais passaria o limite de 2%.\n\n🛠 O que faria: não fazer nada. Manter os 70 € livres e deixar o stop trabalhar. Se quiseres comprar numa queda, espera que o BTC feche algumas horas acima de 44 700 € (máximo de hoje) antes de pensares em reforçar.\n\nConfiança: média. Ninguém prevê o curto prazo, e isto é só paper trading."
   }
  ],
  "marks": {
@@ -249,6 +253,12 @@
    "sym": "DOGE",
    "v": "esperar",
    "price": 0.0442696
+  },
+  {
+   "ts": 1796801234,
+   "sym": "BTC",
+   "v": "esperar",
+   "price": 44333.1
   }
  ],
  "radar_marks": {
