@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427159,
+ "tg_offset": 147427164,
  "last_summary": "2026-12-09",
  "alerts": {
   "BTC": {
@@ -175,16 +175,13 @@
   {
    "ts": 1796810332,
    "kind": "pedido"
+  },
+  {
+   "ts": 1796818178,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-08T23:18+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "📊 Saltos a vigiar: nenhum claro agora. As bolsas estão fechadas (abrem às 14:30). Os futuros do Nasdaq estão em −0,33% e o BTC está parado nos 43 736 €, com medo extremo (7).\n\n🔎 No radar, as ações que mais mexeram hoje foram FRHC (+21%), MANU (+14%), UNFI (+14%) e WLY (+13%). Do lado negativo, AGXI (−42%), COGT (−32%) e CYTK (−13%). Não pesquisei a causa de nenhuma, e sem razão clara não as sugiro. Depois de +20% num dia, o risco de devolver parte é alto. Não corras atrás.\n\n📅 Resultados de ontem à noite e de hoje (SNPS, LULU, CASY) já saíram. Nenhuma está na tua lista, mas podem mexer em tecnológicas e consumo na abertura. Na tua lista, a PLTR já subiu 3,9% e a AMD caiu 2,3%.\n\n🧭 O salto mais provável é o ressalto do BTC, MSTR e SOL. O RSI está em 25–26 (sobrevendido), mas a tendência é descendente e ninguém sabe quando vira. A ANT subiu 27% numa semana. O Claude é feito pela Anthropic, por isso tenho um conflito de interesses e sou cético com ela. Pode devolver parte da subida.\n\n🛠 O que faria: não comprar nada e manter os 100 € livres. Podes só apertar o stop da ANT, que ainda está nos 101,76 $ e arrisca mais de 2% da carteira: /stop ANT 108\n\nConfiança: baixa."
-  },
   {
    "quando": "2026-12-09T07:00+00:00",
    "motivos": [
@@ -212,6 +209,13 @@
     "Pedido do utilizador"
    ],
    "texto": "Resposta direta: não vendia nada agora.\n\n📊 A carteira está em 251,48 € (+0,6%), praticamente no zero. O BTC está em 44 313 € (−0,8% na última hora), a ANT em 116,80 $ e a SOL em 55,35 €. Os futuros do Nasdaq estão em −1,05%, por isso a abertura americana às 14:30 pode vir pressionada.\n\n🧭 A minha leitura: não há razão nova para vender à mão. Vender agora só pagava comissões e tirava-te do mercado sem motivo. Os stops existem para isto: BTC em 42 000 €, SOL em 50,74 € e ANT em 108 $. O bot vende sozinho se algum for atingido. O risco real está na ANT, que subiu 27% em 13 dias de bolsa e pode devolver parte da subida com a abertura fraca. Tenho conflito de interesses com a ANT, por isso sou cético. O stop em 108 $ protege-te.\n\nUm ajuste: o stop do BTC em 42 000 € arrisca cerca de 5,3 €, perto de 2,1% da carteira, ligeiramente acima do limite de 2%. Subi-lo um pouco resolve isto. O mínimo de hoje foi 42 500 €, por isso 42 300 € ainda fica abaixo desse mínimo.\n\n🛠 O que faria: /stop BTC 42300\nO resto, manter. Os 70 € livres ficam parados, sem comprar mais.\n\nConfiança: média. Ninguém prevê o curto prazo, e isto é só paper trading."
+  },
+  {
+   "quando": "2026-12-09T12:09+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "Resposta direta: não, não compraria mais BTC agora.\n\n📊 O BTC está em 44 711 €, quase igual há 1 hora e +1,5% em 24h. Em 7 dias ainda cai 17,6%. O medo cripto está em 5 (extremo) e o RSI em 26 (sobrevendido). Já tens 100 € em BTC, com stop em 42 300 €.\n\n🧭 Pesquisei a causa do movimento e não encontrei uma notícia nova e datada de hoje. Só apanhei artigos genéricos sobre a queda do ano (dólar forte, receio de subida de juros, saídas dos ETFs). Não confio neles como explicação de hoje. O RSI baixo e o medo extremo podem dar um ressalto, mas a tendência de fundo continua negativa. Os futuros do Nasdaq estão em −1,02%, o que pode pesar nas cripto quando Wall Street abrir às 14:30. À noite a Broadcom apresenta resultados.\n\n⚠️ Com o stop em 42 300 €, a posição de 100 € já arrisca cerca de 5,4 €, ou seja, 2,1% da carteira. Isso está no limite da regra dos 2%, por isso comprar mais não é possível.\n\n🛠 O que faria: não fazer nada. Manter os 70 € livres e deixar o stop trabalhar. Se quiseres reforçar mais tarde, espera que o BTC segure acima de 45 300 € (máximo de hoje).\n\nConfiança: média. Ninguém prevê o curto prazo, e isto é só paper trading."
   }
  ],
  "marks": {
@@ -263,6 +267,24 @@
    "sym": "BTC",
    "v": "esperar",
    "price": 44333.1
+  },
+  {
+   "ts": 1796818101,
+   "sym": "NVDA",
+   "v": "evitar",
+   "price": 129.86000061035156
+  },
+  {
+   "ts": 1796818131,
+   "sym": "AMD",
+   "v": "evitar",
+   "price": 418.9599914550781
+  },
+  {
+   "ts": 1796818139,
+   "sym": "BTC",
+   "v": "esperar",
+   "price": 44748.1
   }
  ],
  "radar_marks": {
