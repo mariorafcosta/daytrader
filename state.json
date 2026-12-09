@@ -190,16 +190,13 @@
   {
    "ts": 1796826814,
    "kind": "evento"
+  },
+  {
+   "ts": 1796827264,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-09T07:28+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "Sobre o BTC: não compraria mais agora.\n\n📊 O BTC está em 44 350 € (+1,2% na última hora, +1,6% em 24h), mas caiu 18% em 7 dias. O medo cripto está em 5 (extremo) e o RSI em 25 (sobrevendido). Já tens 100 € em BTC, com stop em 42 000 €.\n\n🧭 O ressalto de hoje é pequeno perante a queda da semana, e a tendência de fundo continua negativa. Pesquisei e não encontrei uma causa nova e datada para hoje. As notícias falam de liquidações forçadas e pânico, não de um motivo único. Isso significa que a queda pode continuar tão facilmente como inverter. Os futuros do Nasdaq estão em −0,84%, o que pode pesar nas cripto na abertura americana. Ao fim da tarde a Broadcom (AVGO) apresenta resultados e pode mexer com os chips.\n\n⚠️ Mais uma razão para não aumentar: com 100 € e stop em 42 000 €, já arriscas cerca de 5,3 €, perto de 2,1% da carteira. Comprar mais passaria o limite de 2%.\n\n🛠 O que faria: não fazer nada. Manter os 70 € livres e deixar o stop trabalhar. Se quiseres comprar numa queda, espera que o BTC feche algumas horas acima de 44 700 € (máximo de hoje) antes de pensares em reforçar.\n\nConfiança: média. Ninguém prevê o curto prazo, e isto é só paper trading."
-  },
   {
    "quando": "2026-12-09T09:59+00:00",
    "motivos": [
@@ -227,6 +224,13 @@
     "COIN mexeu +8,2% em 24h"
    ],
    "texto": "📊 A COIN subiu 8,7% para 107,17 $ e a MSTR 7,3%. O BTC sobe 4,6% em 24h (45 674 €), mas só 0,2% na última hora. A bolsa abriu há 3 minutos. Os futuros do Nasdaq estão em −0,3%.\n\n🧭 Pesquisei a causa e não encontrei nenhuma notícia datada de hoje que explique o salto. Os artigos que apareceram são de outros dias ou anos. A explicação mais provável é o arrasto do BTC: estas ações costumam subir mais do que a cripto quando ela ressalta. O medo cripto está em 5 (extremo). A tendência de fundo continua negativa e a regra automática diz «não comprar» COIN. Depois de +8% sem causa clara, o risco de devolver parte é alto. Estamos nos primeiros minutos da sessão, os mais voláteis.\n\n🌏 A Ásia foi calma, com Xangai +1,0% e Hong Kong +0,4%. O Nikkei caiu 1,1% por dúvidas sobre a IA. Nada disto explica o salto.\n\nANT: tenho um conflito de interesses, por ser feito pela Anthropic, por isso sou cético. Está a −1,6%, com stop em 108 $. Não mexia.\n\n🛠 O que faria: não fazer nada. Mantém os 70 € livres e deixa os stops trabalhar (BTC 42 300 €, SOL 50,74 €, ANT 108 $). Se quiseres a COIN, espera pelas 15:00 e vê se segura acima do máximo dos primeiros 30 minutos, com volume. Não perseguir o salto.\n\nConfiança: baixa. Sem causa confirmada, ninguém prevê o curto prazo, e isto é só paper trading."
+  },
+  {
+   "quando": "2026-12-09T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Wall Street abriu há 11 minutos. Os futuros do Nasdaq estão em −0,12%, praticamente neutros. Tecnologia: NVDA +2,5% (132,9 $), AMD +1,2%, PLTR +0,6%, TSLA −1,5%, ANT +0,8% (117,7 $). Cripto: COIN +8,2% e MSTR +6,1%, com o BTC a +6% em 24h (45 976 €).\n\nNos saltos da pré-abertura, CHWY passou de +21% para +25,6% e AVAV de +22,5% para +24%. Ambas deram resultados (a CHWY hoje, a AVAV ontem), por isso há causa clara. A MBX passou de +13,7% para +33%, mas não encontrei notícia que o explique.\n\n🧭 A minha leitura: o dia é neutro, com o mercado a dar espaço às cripto. Os saltos de CHWY e AVAV vêm de resultados, mas depois de +25% o risco de devolverem parte é alto. Os primeiros 30 minutos são os mais voláteis. O medo cripto está em 5, a tendência de fundo continua negativa e COIN e MSTR já subiram bastante.\n\nANT: tenho um conflito de interesses, por ser feito pela Anthropic, por isso sou cético. Está estável, com stop em 108 $. Não mexia.\n\n🛠 O que faria: não fazer nada, hoje não vejo boas candidatas. Se quiseres observar a CHWY, espera pelas 15:00. Só a testarias se segurar acima do máximo dos primeiros 30 minutos, com stop abaixo do mínimo. Mantém os 70 € livres e os stops atuais (BTC 42 300 €, SOL 50,74 €, ANT 108 $).\n\nConfiança: baixa."
   }
  ],
  "marks": {
@@ -237,7 +241,7 @@
  "slots_done": {
   "21:15": "2026-12-08",
   "07:00": "2026-12-09",
-  "14:40": "2026-12-08"
+  "14:40": "2026-12-09"
  },
  "day_start": {
   "date": "2026-12-09",
@@ -360,7 +364,7 @@
   "CHWY": {
    "d": "2026-12-09",
    "lvl": 20,
-   "acc": 0
+   "acc": 1796827250.173364
   },
   "NAVN": {
    "d": "2026-12-09",
@@ -389,7 +393,7 @@
   },
   "CRCL": {
    "d": "2026-12-09",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "GLXY": {
@@ -679,7 +683,7 @@
   },
   "USAR": {
    "d": "2026-12-09",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 1796826800.1254764
   },
   "CIFR": {
@@ -820,7 +824,7 @@
   "FRHC": {
    "d": "2026-12-09",
    "lvl": 0,
-   "acc": 0
+   "acc": 1796827187.4719033
   },
   "RIG": {
    "d": "2026-12-09",
@@ -973,6 +977,106 @@
    "acc": 0
   },
   "NOK": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CRS": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CTRI": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NTRA": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "THC": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AZTA": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BSP": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NTRS": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RVTY": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GOOGL": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "EAT": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FSLY": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DPC": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PBLS": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 1796827316.696578
+  },
+  "BLLN": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VSAT": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWST": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MTZ": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GRND": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GGAL": {
+   "d": "2026-12-09",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LAZ": {
    "d": "2026-12-09",
    "lvl": 0,
    "acc": 0
