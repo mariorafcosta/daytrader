@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427164,
+ "tg_offset": 147427165,
  "last_summary": "2026-12-09",
  "alerts": {
   "BTC": {
@@ -285,6 +285,12 @@
    "sym": "BTC",
    "v": "esperar",
    "price": 44748.1
+  },
+  {
+   "ts": 1796818373,
+   "sym": "ANT",
+   "v": "esperar",
+   "price": 116.80000305175781
   }
  ],
  "radar_marks": {
