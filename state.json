@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427166,
+ "tg_offset": 147427167,
  "last_summary": "2026-12-09",
  "alerts": {
   "BTC": {
@@ -294,6 +294,12 @@
    "sym": "ANT",
    "v": "esperar",
    "price": 116.80000305175781
+  },
+  {
+   "ts": 1796824931,
+   "sym": "MANU",
+   "v": "comprar",
+   "price": 24.260000228881836
   }
  ],
  "radar_marks": {
@@ -367,12 +373,58 @@
  },
  "queued": [],
  "ext_done": {
-  "post": "2026-12-08"
+  "post": "2026-12-08",
+  "pre": "2026-12-09"
  },
  "auto": {
   "on": true,
   "day": "2026-12-09",
   "n": 0,
   "syms": []
+ },
+ "premarket": {
+  "dia": "2026-12-09",
+  "saltos": [
+   {
+    "sym": "AGXI",
+    "chg": -47.69,
+    "price": 68.0
+   },
+   {
+    "sym": "COGT",
+    "chg": -31.58,
+    "price": 26.32
+   },
+   {
+    "sym": "AVAV",
+    "chg": 22.5,
+    "price": 122.0
+   },
+   {
+    "sym": "FRHC",
+    "chg": 20.99,
+    "price": 173.0464
+   },
+   {
+    "sym": "CHWY",
+    "chg": 20.88,
+    "price": 24.66
+   },
+   {
+    "sym": "UNFI",
+    "chg": 15.58,
+    "price": 56.23
+   },
+   {
+    "sym": "MBX",
+    "chg": 13.66,
+    "price": 66.0
+   },
+   {
+    "sym": "MANU",
+    "chg": 13.47,
+    "price": 24.17
+   }
+  ]
  }
 }
