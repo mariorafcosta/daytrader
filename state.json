@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427199,
+ "tg_offset": 147427203,
  "last_summary": "2026-12-09",
  "alerts": {
   "BTC": {
@@ -462,6 +462,12 @@
    "sym": "DNTH",
    "v": "comprar",
    "price": 98.08999633789062
+  },
+  {
+   "ts": 1796881719,
+   "sym": "BTC",
+   "v": "esperar",
+   "price": 44674.9
   }
  ],
  "radar_marks": {
