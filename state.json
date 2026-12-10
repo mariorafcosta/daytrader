@@ -677,7 +677,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-09",
-  "pre": "2026-12-09"
+  "pre": "2026-12-10"
  },
  "auto": {
   "on": true,
@@ -686,47 +686,47 @@
   "syms": []
  },
  "premarket": {
-  "dia": "2026-12-09",
+  "dia": "2026-12-10",
   "saltos": [
    {
-    "sym": "AGXI",
-    "chg": -47.69,
-    "price": 68.0
-   },
-   {
-    "sym": "COGT",
-    "chg": -31.58,
-    "price": 26.32
+    "sym": "MBX",
+    "chg": 62.87,
+    "price": 79.79
    },
    {
     "sym": "AVAV",
-    "chg": 22.5,
-    "price": 122.0
-   },
-   {
-    "sym": "FRHC",
-    "chg": 20.99,
-    "price": 173.0464
+    "chg": 32.47,
+    "price": 138.62
    },
    {
     "sym": "CHWY",
-    "chg": 20.88,
-    "price": 24.66
+    "chg": 27.22,
+    "price": 26.17
    },
    {
-    "sym": "UNFI",
-    "chg": 15.58,
-    "price": 56.23
+    "sym": "MOD",
+    "chg": 23.08,
+    "price": 251.78
    },
    {
-    "sym": "MBX",
-    "chg": 13.66,
-    "price": 66.0
+    "sym": "NAVN",
+    "chg": 14.78,
+    "price": 33.0
    },
    {
-    "sym": "MANU",
-    "chg": 13.47,
-    "price": 24.17
+    "sym": "BIRK",
+    "chg": -13.08,
+    "price": 27.935
+   },
+   {
+    "sym": "KRMN",
+    "chg": 12.93,
+    "price": 34.5
+   },
+   {
+    "sym": "VAC",
+    "chg": 12.5,
+    "price": 122.835
    }
   ]
  }
