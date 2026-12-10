@@ -224,7 +224,12 @@
     "auto": false
    }
   ],
-  "final_sent": false
+  "final_sent": false,
+  "fast": {
+   "cash": 250.0,
+   "positions": {},
+   "trades": []
+  }
  },
  "pending_wake": [],
  "wakes": [
