@@ -927,21 +927,23 @@ def check_stops(state, snaps):
                      " Vendi a posição toda, como combinado.\n\n" + text)
         except Exception as e:
             print("Stop falhou:", sym, e)
+    fast_check(state, open_us)
 
 
 # ----------------------------------------------------------------------------
 # Modo automático (SÓ na carteira de teste; nunca com dinheiro real)
 # ----------------------------------------------------------------------------
-AUTO_AMOUNT = 25.0            # cada compra automática: até 25 € (10% da carteira)...
+AUTO_AMOUNT = 20.0            # cada compra automática: até 20 € (8% da carteira)...
 AUTO_MIN_AMOUNT = 10.0        # ...ou o saldo livre que houver, se for pelo menos 10 €
-AUTO_MAX_OPEN = 3             # no máximo 3 posições automáticas abertas ao mesmo tempo
-AUTO_MAX_DAY = 4              # no máximo 4 compras automáticas por dia
+AUTO_MAX_OPEN = 5             # no máximo 5 posições automáticas abertas ao mesmo tempo
+AUTO_MAX_DAY = 8              # no máximo 8 compras automáticas por dia
+AUTO_ACCEL_PCT = 4.0          # gatilho da aceleração (o alerta do radar continua nos 5%)
 # Estratégia "gap de resultados": na abertura, compra as ações que saltaram >= 5% (para cima
 # OU para baixo) depois de apresentarem resultados. Nos dados de 1 a 9/12 foi a que deu mais
 # (comprar na abertura e vender às 20:50: média +2%), mas são poucos casos: é para testar.
-GAP_TRADE_PCT = 5.0
+GAP_TRADE_PCT = 4.0
 GAP_TRADE_MAX_PCT = 30.0
-GAP_TRADE_N = 2               # no máximo 2 por dia
+GAP_TRADE_N = 3               # no máximo 3 por dia
 GAP_TRADE_AT = (14, 31)       # logo após a abertura
 GAP_TRADE_STOP = 0.08         # stop mais largo (8%): estes movimentos precisam de espaço
 AUTO_STOP = 0.05              # stop inicial 5% abaixo da entrada
@@ -962,7 +964,7 @@ def auto_state(state):
     a = state.setdefault("auto", {"on": True})
     today = now_local().date().isoformat()
     if a.get("day") != today:
-        a.update(day=today, n=0, syms=[], gap_done=False, cash_told=False)
+        a.update(day=today, n=0, syms=[], gap_done=False, cash_told=False, score_done=False)
     return a
 
 
@@ -970,7 +972,7 @@ def auto_try_buy(state, sym, kind, chg, acc, why):
     """Compra automática quando um ativo acelera para cima, dentro de limites apertados."""
     a = auto_state(state)
     p = state["paper"]
-    if not a["on"] or acc < RADAR_ACCEL_PCT or sym in p["positions"] or sym in a["syms"]:
+    if not a["on"] or acc < AUTO_ACCEL_PCT or sym in p["positions"] or sym in a["syms"]:
         return
     if a["n"] >= AUTO_MAX_DAY or sum(1 for x in p["positions"].values() if x.get("auto")) >= AUTO_MAX_OPEN:
         return
@@ -1021,6 +1023,7 @@ def auto_open(state, sym, kind, why, strategy, stop_pct, trail_now):
     pos.update(auto=strategy, entry=entry, peak=entry, stop=round(entry * (1 - stop_pct), 8),
                opened=int(time.time()), trail_after_half=not trail_now)
     cfd_msg = cfd_open(state, sym, kind, amount, entry)
+    fast_open(state, sym, kind, amount, entry)
     body = reply[0].rsplit("\n🛑", 1)[0] + (f"\n{cfd_msg}" if cfd_msg else "")
     trail_txt = (f"o stop sobe atrás do preço ({num(AUTO_TRAIL * 100, 0)}% abaixo do máximo). "
                  if trail_now else "o stop fica parado para dar espaço ao movimento. ")
@@ -1036,6 +1039,46 @@ def auto_open(state, sym, kind, why, strategy, stop_pct, trail_now):
          buttons={"inline_keyboard": [[{"text": f"🔴 Vender já o {sym}", "callback_data": f"tr:s:{sym}:all"}],
                                       [{"text": "↩️ Anular esta compra", "callback_data": "undo"}]]})
     return True
+
+
+def check_scoreboard(state):
+    """21:05 — placar do dia: as 4 formas de jogar lado a lado."""
+    t = now_local()
+    if t.weekday() >= 5 or (t.hour, t.minute) < (21, 5) or t.hour >= 23:
+        return
+    a = auto_state(state)
+    if a.get("score_done"):
+        return
+    a["score_done"] = True
+    day = t.date().isoformat()
+    p = state["paper"]
+    sells = [x for x in p["trades"] if x["side"] == "venda" and x["t"].startswith(day)]
+    buys = [x for x in p["trades"] if x["side"] == "compra" and x["t"].startswith(day) and x.get("auto")]
+
+    def line(label, xs):
+        if not xs:
+            return f"{label}: sem jogadas"
+        tot = sum(x["pnl"] for x in xs)
+        return f"{label}: {len(xs)} fechos · {sum(1 for x in xs if x['pnl'] > 0)} ganhos · <b>{money(tot)}</b>"
+
+    rows = [line("🤖 Aceleração", [x for x in sells if x.get("auto") in ("acel", True)]),
+            line("🎯 Gap de resultados", [x for x in sells if x.get("auto") == "gap"]),
+            line("⚡ Conta rápida", [x for x in fast_acct(state)["trades"] if x["t"].startswith(day)]),
+            line("📈 CFD ×5/×2", [x for x in cfd_acct(state)["trades"] if x["t"].startswith(day)]),
+            line("👤 Tu (manual)", [x for x in sells if not x.get("auto")])]
+    total, _ = portfolio_value(state)
+    best = max(((lbl, sum(x["pnl"] for x in xs)) for lbl, xs in (
+        ("aceleração", [x for x in sells if x.get("auto") in ("acel", True)]),
+        ("gap", [x for x in sells if x.get("auto") == "gap"]),
+        ("rápida", [x for x in fast_acct(state)["trades"] if x["t"].startswith(day)]),
+        ("CFD", [x for x in cfd_acct(state)["trades"] if x["t"].startswith(day)])) if xs),
+        key=lambda kv: kv[1], default=None)
+    send("🏆 <b>Placar do dia</b>\n" + "\n".join(rows)
+         + f"\n\nCompras automáticas hoje: {len(buys)}"
+         + (f"\nVencedora do dia: <b>{best[0]}</b>" if best else "")
+         + f"\nCarteira: {money(total)} ({pct_str(pct(total, START_CASH))}) · "
+           f"CFD: {money(cfd_value(state))} · Rápida: {money(fast_value(state))}"
+         + "\n<i>Um dia não prova nada; o que conta é o total no dia 14 (/relatorio).</i>")
 
 
 def check_gap_trades(state):
@@ -1185,6 +1228,65 @@ def cfd_check(state, sym, price):
         msg = cfd_close(state, sym, 1.0, price, forced=True)
         send(f"📈⚠️ <b>CFD {sym}: fecho forçado pela corretora</b> (perdeste metade da margem). "
              "Na carteira normal a posição continua.\n" + msg)
+
+
+FAST_TP, FAST_SL, FAST_MAX_H = 5.0, 3.0, 2   # sai a +5%, a −3% ou ao fim de 2 h
+
+
+def fast_acct(state):
+    return state["paper"].setdefault("fast", {"cash": CFD_START, "positions": {}, "trades": []})
+
+
+def fast_open(state, sym, kind, amount, entry):
+    f = fast_acct(state)
+    amount = min(amount, f["cash"])
+    if amount < MIN_TRADE or sym in f["positions"]:
+        return
+    f["cash"] -= amount
+    f["positions"][sym] = {"amount": amount, "entry": entry, "kind": kind, "opened": int(time.time())}
+
+
+def fast_check(state, open_us):
+    """Conta rápida: fecha a +5%, a −3%, ao fim de 2 h ou às 20:50 (ações)."""
+    f = fast_acct(state)
+    t = now_local()
+    for sym, fp in list(f["positions"].items()):
+        if fp["kind"] == "stock" and not open_us:
+            continue
+        try:
+            price = current_price(sym)[0]
+        except Exception as e:
+            print("Conta rápida sem preço:", sym, e)
+            continue
+        chg = pct(price, fp["entry"]) or 0
+        why = ("alvo +5%" if chg >= FAST_TP else "stop −3%" if chg <= -FAST_SL
+               else "2 h" if time.time() - fp["opened"] >= FAST_MAX_H * 3600
+               else "fecho do dia" if fp["kind"] == "stock" and (t.hour, t.minute) >= AUTO_STOCK_CLOSE else None)
+        if not why:
+            continue
+        gross = fp["amount"] * (1 + chg / 100)
+        fees = (fp["amount"] + gross) * FEE[fp["kind"]]
+        pnl = gross - fp["amount"] - fees
+        f["cash"] += fp["amount"] + pnl
+        f["trades"].append({"t": t.isoformat(timespec="minutes"), "sym": sym, "pnl": pnl, "why": why})
+        del f["positions"][sym]
+        send(f"⚡ <i>Conta rápida: {sym} fechado ({why}) → {money(pnl)} ({pct_str(pnl / fp['amount'] * 100)}). "
+             f"Conta: {money(fast_value(state))}</i>")
+
+
+def fast_value(state):
+    f = fast_acct(state)
+    return f["cash"] + sum(fp["amount"] for fp in f["positions"].values())
+
+
+def fast_report(state):
+    f = fast_acct(state)
+    if not f["trades"] and not f["positions"]:
+        return []
+    v = fast_value(state)
+    return [f"⚡ Conta rápida (+5% / −3% / 2 h, mesmas compras do automático): {money(v)} "
+            f"({pct_str(pct(v, CFD_START))}) · {len(f['trades'])} fechos, "
+            f"{sum(1 for t in f['trades'] if t['pnl'] > 0)} com lucro"]
 
 
 def cfd_report(state):
@@ -1386,6 +1488,7 @@ def relatorio(state, final=False):
             out.append(f"🤖 Automático ({names[key]}): {len(auto)} vendas, resultado "
                        f"{money(sum(t['pnl'] for t in auto))} ({sum(1 for t in auto if t['pnl'] > 0)} com lucro)")
     out += cfd_report(state)
+    out += fast_report(state)
     manual = [t for t in sells if not t.get("auto")]
     if manual:
         out.append(f"👤 Manual: {len(manual)} vendas, resultado {money(sum(t['pnl'] for t in manual))}")
@@ -1502,7 +1605,7 @@ def handle(state, text, at):
             a["on"] = False
         open_auto = [s for s, x in state["paper"]["positions"].items() if x.get("auto")]
         return (f"🤖 Modo automático: <b>{'ligado' if a['on'] else 'desligado'}</b>\n"
-                f"1) <b>Aceleração</b>: compra até {money(AUTO_AMOUNT)} quando um ativo acelera {num(RADAR_ACCEL_PCT, 0)}% "
+                f"1) <b>Aceleração</b>: compra até {money(AUTO_AMOUNT)} quando um ativo acelera {num(AUTO_ACCEL_PCT, 0)}% "
                 "ou mais em pouco tempo (ações entre 14:45 e 20:30).\n"
                 f"2) <b>Gap de resultados</b>: às 14:31 compra até {GAP_TRADE_N} ações que saltaram ≥ {num(GAP_TRADE_PCT, 0)}% "
                 f"antes da abertura por causa de resultados (stop {num(GAP_TRADE_STOP * 100, 0)}%).\n"
@@ -1712,6 +1815,10 @@ def market_pass(state, force_summary=False):
         check_gap_trades(state)
     except Exception as e:
         print("Gap de resultados falhou:", e)
+    try:
+        check_scoreboard(state)
+    except Exception as e:
+        print("Placar falhou:", e)
     if test_day(state) > TEST_DAYS and not state["paper"].get("final_sent"):
         send(relatorio(state, final=True))
         state["paper"]["final_sent"] = True
