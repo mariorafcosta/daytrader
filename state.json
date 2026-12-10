@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427222,
+ "tg_offset": 147427224,
  "last_summary": "2026-12-10",
  "alerts": {
   "BTC": {
@@ -226,6 +226,11 @@
   ],
   "final_sent": false,
   "fast": {
+   "cash": 250.0,
+   "positions": {},
+   "trades": []
+  },
+  "cfd": {
    "cash": 250.0,
    "positions": {},
    "trades": []
@@ -1921,7 +1926,7 @@
   },
   "NWL": {
    "d": "2026-12-10",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "VKTX": {
