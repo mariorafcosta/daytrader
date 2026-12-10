@@ -431,7 +431,8 @@ def check_extended_hours(state):
         reasons = {e["sym"]: "resultados" for e in earn}
         universe = [e["sym"] for e in earn[:25]] + [m["sym"] for m in stock_movers()[:20]] + list(STOCKS) + \
                    [s for s, p in state["paper"]["positions"].items() if p.get("kind") == "stock"]
-        moves = [m for m in extended_moves(universe) if abs(m["chg"]) >= GAP_PCT][:8]
+        moves = [dict(m, resultados=m["sym"] in reasons)
+                 for m in extended_moves(universe) if abs(m["chg"]) >= GAP_PCT][:8]
         if slot == "pre":
             state["premarket"] = {"dia": today.isoformat(), "saltos": moves}
             title = "🌅 <b>Pré-abertura</b> (Wall Street abre às 14:30)"
@@ -929,9 +930,18 @@ def check_stops(state, snaps):
 # ----------------------------------------------------------------------------
 # Modo automático (SÓ na carteira de teste; nunca com dinheiro real)
 # ----------------------------------------------------------------------------
-AUTO_AMOUNT = 25.0            # cada compra automática: 25 € (10% da carteira)
-AUTO_MAX_OPEN = 2             # no máximo 2 posições automáticas abertas ao mesmo tempo
-AUTO_MAX_DAY = 3              # no máximo 3 compras automáticas por dia
+AUTO_AMOUNT = 25.0            # cada compra automática: até 25 € (10% da carteira)...
+AUTO_MIN_AMOUNT = 10.0        # ...ou o saldo livre que houver, se for pelo menos 10 €
+AUTO_MAX_OPEN = 3             # no máximo 3 posições automáticas abertas ao mesmo tempo
+AUTO_MAX_DAY = 4              # no máximo 4 compras automáticas por dia
+# Estratégia "gap de resultados": na abertura, compra as ações que saltaram >= 5% (para cima
+# OU para baixo) depois de apresentarem resultados. Nos dados de 1 a 9/12 foi a que deu mais
+# (comprar na abertura e vender às 20:50: média +2%), mas são poucos casos: é para testar.
+GAP_TRADE_PCT = 5.0
+GAP_TRADE_MAX_PCT = 30.0
+GAP_TRADE_N = 2               # no máximo 2 por dia
+GAP_TRADE_AT = (14, 31)       # logo após a abertura
+GAP_TRADE_STOP = 0.08         # stop mais largo (8%): estes movimentos precisam de espaço
 AUTO_STOP = 0.05              # stop inicial 5% abaixo da entrada
 AUTO_TRAIL = 0.05             # stop móvel: sobe atrás do preço, 5% abaixo do máximo atingido
 AUTO_TAKE_HALF = 10.0         # a +10% vende metade e o stop passa para o preço de entrada
@@ -950,7 +960,7 @@ def auto_state(state):
     a = state.setdefault("auto", {"on": True})
     today = now_local().date().isoformat()
     if a.get("day") != today:
-        a.update(day=today, n=0, syms=[])
+        a.update(day=today, n=0, syms=[], gap_done=False, cash_told=False)
     return a
 
 
@@ -967,31 +977,54 @@ def auto_try_buy(state, sym, kind, chg, acc, why):
     t = now_local()
     if kind == "stock" and not (AUTO_STOCK_FROM <= (t.hour, t.minute) < AUTO_STOCK_UNTIL):
         return
-    if p["cash"] - sum(q["amount"] for q in state.get("queued") or []) < AUTO_AMOUNT:
-        return
+    auto_open(state, sym, kind, why, "acel", AUTO_STOP, trail_now=True)
+
+
+def auto_free_cash(state):
+    p = state["paper"]
+    return p["cash"] - sum(q["amount"] for q in state.get("queued") or [])
+
+
+def auto_open(state, sym, kind, why, strategy, stop_pct, trail_now):
+    """Abre uma posição automática. Devolve True se comprou."""
+    a = auto_state(state)
+    p = state["paper"]
+    amount = min(AUTO_AMOUNT, auto_free_cash(state))
+    if amount < AUTO_MIN_AMOUNT:
+        print(f"Compra automática de {sym} travada: só há {auto_free_cash(state):.2f} € livres")
+        if not a.get("cash_told"):
+            a["cash_told"] = True
+            send(f"🤖💸 Vi uma oportunidade ({why}), mas a carteira só tem {money(auto_free_cash(state))} livres "
+                 f"e o modo automático precisa de pelo menos {money(AUTO_MIN_AMOUNT)}.\n"
+                 "Se quiseres que ele jogue, liberta saldo (vende parte de uma posição em /carteira). "
+                 "Só aviso disto uma vez por dia.")
+        return False
     nq = nasdaq_fut()
     if nq is not None and nq <= AUTO_FUT_BLOCK[kind]:
         print(f"Compra automática de {sym} travada: futuro do Nasdaq a {nq}%")
-        return
+        return False
     a["syms"].append(sym)  # mesmo que falhe, não volta a tentar hoje
     try:
-        reply = do_trade(state, "b", sym, AUTO_AMOUNT)
+        reply = do_trade(state, "b", sym, amount)
     except Exception as e:
         print("Compra automática falhou:", sym, e)
-        return
+        return False
     if not isinstance(reply, tuple):
         print("Compra automática recusada:", sym, reply)
-        return
+        return False
     a["n"] += 1
     entry = p["trades"][-1]["price"]
-    p["trades"][-1]["auto"] = True
+    p["trades"][-1]["auto"] = strategy
     pos = p["positions"][sym]
-    pos.update(auto=True, entry=entry, peak=entry, stop=round(entry * (1 - AUTO_STOP), 8),
-               opened=int(time.time()))
+    pos.update(auto=strategy, entry=entry, peak=entry, stop=round(entry * (1 - stop_pct), 8),
+               opened=int(time.time()), trail_after_half=not trail_now)
     body = reply[0].rsplit("\n🛑", 1)[0]
+    trail_txt = (f"o stop sobe atrás do preço ({num(AUTO_TRAIL * 100, 0)}% abaixo do máximo). "
+                 if trail_now else "o stop fica parado para dar espaço ao movimento. ")
     plan = (f"\n{stop_line(sym, pos, entry)}\n\n"
-            f"<b>Plano automático</b>: o stop sobe atrás do preço ({num(AUTO_TRAIL * 100, 0)}% abaixo do máximo). "
-            f"A +{num(AUTO_TAKE_HALF, 0)}% vendo metade e o resto fica protegido no preço de entrada. "
+            f"<b>Plano automático</b>: {trail_txt}"
+            f"A +{num(AUTO_TAKE_HALF, 0)}% vendo metade e o resto fica protegido no preço de entrada"
+            + (" e passa a seguir o preço. " if not trail_now else ". ")
             + ("Fecho tudo às 20:50, antes de a bolsa fechar." if kind == "stock"
                else f"Fecho tudo ao fim de {AUTO_CRYPTO_MAX_H} h.")
             + (f"\nMaré do mercado: futuro do Nasdaq {pct_str(nq)}." if nq is not None else "")
@@ -999,6 +1032,39 @@ def auto_try_buy(state, sym, kind, chg, acc, why):
     send(f"🤖 <b>Compra automática</b> — {why}\n\n" + body + plan,
          buttons={"inline_keyboard": [[{"text": f"🔴 Vender já o {sym}", "callback_data": f"tr:s:{sym}:all"}],
                                       [{"text": "↩️ Anular esta compra", "callback_data": "undo"}]]})
+    return True
+
+
+def check_gap_trades(state):
+    """14:31 — compra os saltos de resultados da pré-abertura (para cima ou para baixo)."""
+    t = now_local()
+    if t.weekday() >= 5:
+        return
+    start = t.replace(hour=GAP_TRADE_AT[0], minute=GAP_TRADE_AT[1], second=0, microsecond=0)
+    a = auto_state(state)
+    if not (start <= t < start + timedelta(minutes=10)) or a.get("gap_done") or not a["on"]:
+        return
+    if not any(s["open"] for s in LAST_SNAPS if s["kind"] == "stock"):
+        return
+    a["gap_done"] = True
+    pm = state.get("premarket") or {}
+    if pm.get("dia") != t.date().isoformat():
+        return
+    cands = [m for m in pm.get("saltos", []) if m.get("resultados")
+             and GAP_TRADE_PCT <= abs(m["chg"]) <= GAP_TRADE_MAX_PCT]
+    bought = 0
+    for m in sorted(cands, key=lambda m: -abs(m["chg"])):
+        if bought >= GAP_TRADE_N or a["n"] >= AUTO_MAX_DAY:
+            break
+        if m["sym"] in state["paper"]["positions"] or m["sym"] in a["syms"]:
+            continue
+        if sum(1 for x in state["paper"]["positions"].values() if x.get("auto")) >= AUTO_MAX_OPEN:
+            break
+        kind_txt = "subiu" if m["chg"] > 0 else "caiu"
+        why = (f"{m['sym']} {kind_txt} {pct_str(m['chg'])} antes da abertura depois de apresentar resultados "
+               "(estratégia «gap de resultados»: segue o movimento ou a recuperação até ao fim do dia)")
+        if auto_open(state, m["sym"], "stock", why, "gap", GAP_TRADE_STOP, trail_now=False):
+            bought += 1
 
 
 def auto_manage(state, sym, pos, price):
@@ -1013,6 +1079,8 @@ def auto_manage(state, sym, pos, price):
         send(f"🤖⚠️ O futuro do Nasdaq caiu para {pct_str(nq)}: o mercado está a virar. "
              f"Apertei o stop móvel do {sym} para {num(AUTO_TRAIL_TIGHT * 100, 0)}% abaixo do máximo.")
     trail = round(pos["peak"] * (1 - (AUTO_TRAIL_TIGHT if pos.get("tight") else AUTO_TRAIL)), 8)
+    if pos.get("trail_after_half") and not pos.get("half_taken"):
+        trail = 0
     if pos.get("stop") and trail > pos["stop"]:
         pos["stop"] = trail
     gain = pct(price, entry) or 0
@@ -1063,7 +1131,7 @@ def sell(state, sym, amount, at, frac=None):
         pos["cost"] -= cost_part
     p["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "venda",
                         "sym": sym, "qty": qty, "price": native, "eur": gross, "fee": fee,
-                        "pnl": pnl, "auto": bool(pos.get("auto"))})
+                        "pnl": pnl, "auto": pos.get("auto") or False})
     ccy = "€" if kind == "crypto" else "$"
     emoji = "✅" if pnl >= 0 else "🔻"
     return (f"🔴 <b>Venda simulada: {sym}</b>\n"
@@ -1218,10 +1286,15 @@ def relatorio(state, final=False):
             out.append(f"Ganho médio: {money(sum(wins) / len(wins))}")
         if losses:
             out.append(f"Perda média: {money(sum(losses) / len(losses))}")
-    auto = [t for t in sells if t.get("auto")]
-    if auto:
-        out.append(f"🤖 Modo automático: {len(auto)} vendas, resultado {money(sum(t['pnl'] for t in auto))} "
-                   f"({sum(1 for t in auto if t['pnl'] > 0)} com lucro)")
+    names = {"acel": "aceleração", "gap": "gap de resultados", True: "aceleração"}
+    for key in ("acel", "gap"):
+        auto = [t for t in sells if t.get("auto") in ((key, True) if key == "acel" else (key,))]
+        if auto:
+            out.append(f"🤖 Automático ({names[key]}): {len(auto)} vendas, resultado "
+                       f"{money(sum(t['pnl'] for t in auto))} ({sum(1 for t in auto if t['pnl'] > 0)} com lucro)")
+    manual = [t for t in sells if not t.get("auto")]
+    if manual:
+        out.append(f"👤 Manual: {len(manual)} vendas, resultado {money(sum(t['pnl'] for t in manual))}")
     out.append(f"Comissões pagas: {money(fees)}")
     out += opinion_scorecard(state)
     if final:
@@ -1312,8 +1385,11 @@ def handle(state, text, at):
             a["on"] = False
         open_auto = [s for s, x in state["paper"]["positions"].items() if x.get("auto")]
         return (f"🤖 Modo automático: <b>{'ligado' if a['on'] else 'desligado'}</b>\n"
-                f"Compra {money(AUTO_AMOUNT)} quando um ativo acelera {num(RADAR_ACCEL_PCT, 0)}% ou mais em pouco tempo "
-                f"(máx. {AUTO_MAX_OPEN} abertas, {AUTO_MAX_DAY} por dia; ações só entre 14:45 e 20:30).\n"
+                f"1) <b>Aceleração</b>: compra até {money(AUTO_AMOUNT)} quando um ativo acelera {num(RADAR_ACCEL_PCT, 0)}% "
+                "ou mais em pouco tempo (ações entre 14:45 e 20:30).\n"
+                f"2) <b>Gap de resultados</b>: às 14:31 compra até {GAP_TRADE_N} ações que saltaram ≥ {num(GAP_TRADE_PCT, 0)}% "
+                f"antes da abertura por causa de resultados (stop {num(GAP_TRADE_STOP * 100, 0)}%).\n"
+                f"Máx. {AUTO_MAX_OPEN} abertas e {AUTO_MAX_DAY} por dia. Saldo livre: {money(auto_free_cash(state))}\n"
                 f"Stop inicial −{num(AUTO_STOP * 100, 0)}%, sobe atrás do preço; metade vendida a +{num(AUTO_TAKE_HALF, 0)}%; "
                 "ações fecham às 20:50.\n"
                 f"Maré: não compra ações se o futuro do Nasdaq estiver a {pct_str(AUTO_FUT_BLOCK['stock'])} ou pior "
@@ -1515,6 +1591,10 @@ def market_pass(state, force_summary=False):
         check_extended_hours(state)
     except Exception as e:
         print("Pré-abertura/pós-fecho falhou:", e)
+    try:
+        check_gap_trades(state)
+    except Exception as e:
+        print("Gap de resultados falhou:", e)
     if test_day(state) > TEST_DAYS and not state["paper"].get("final_sent"):
         send(relatorio(state, final=True))
         state["paper"]["final_sent"] = True
