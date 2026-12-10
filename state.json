@@ -325,16 +325,13 @@
   {
    "ts": 1796916868,
    "kind": "evento"
+  },
+  {
+   "ts": 1796924876,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-10T07:01+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "📊 Cripto a recuperar, mas os futuros apontam para baixo. BTC 44 871 € (+2,3% em 24h, mas −8% em 7 dias), ETH +4,7%, SOL +2,1%, XRP +3,7%. O medo cripto está em 5 (extremo). Os futuros do Nasdaq estão em −1,1% e os do S&P 500 em −0,6%. Ontem a COIN e a MSTR subiram cerca de 9%.\n\n🧭 A minha leitura: a pressão vendedora nas tecnológicas deve sentir-se na abertura às 14:30. Pesquisei a Broadcom (AVGO, resultados ontem à noite) e a DNTH. Não encontrei notícias datadas de hoje sobre nenhuma. Só apareceram artigos de outros trimestres e anos. Por isso não sei a causa do salto de 21% da DNTH, nem como o mercado reagiu à AVGO. Sem causa confirmada, a DNTH pode devolver parte do salto. As cripto continuam em tendência de fundo negativa e o ressalto pode ser só uma pausa.\n\nHoje reportam a Costco (depois do fecho) e a Ciena (antes da abertura). Nenhuma é ativo teu.\n\nANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Está a 118,47 $, bem acima do stop de 108 $. Não mexia.\n\n🛠 O que faria: não fazer nada. Tens 17,91 € livres e cinco posições abertas. Mantém os stops (BTC 42 300 €, ETH 1 281,59 €, SOL 50,74 €, ANT 108 $, DNTH 90,18 $). Não compres a DNTH nem outras ações que subiram muito (MBX, AVAV, CHWY), porque a razão dos saltos não está confirmada.\n\nConfiança: baixa.\n\n🌏 China e Ásia: noite calma. O Hang Seng cai 0,35%, Xangai sobe 0,4% e o Nikkei 0,77%. A Reuters diz que as bolsas da China e de Hong Kong caem com menos otimismo sobre novas medidas de estímulo e com a inflação fraca. Isto pesa um pouco no apetite pelo risco, mas não vejo ligação direta às tuas cripto nem a NVDA, AMD ou TSLA. Hong Kong fecha por volta das 08:00, por isso ainda pode mexer com as cripto esta manhã."
-  },
   {
    "quando": "2026-12-10T07:05+00:00",
    "motivos": [
@@ -362,13 +359,20 @@
     "COIN mexeu −4,0% numa hora"
    ],
    "texto": "📉 COIN está a 101,14 $, menos 4% numa hora e menos 5,9% em 24h. A MSTR cai 3,4% numa hora, o BTC 43 839 € (−1,6% numa hora, −5,9% em 24h) e a NVDA e a AMD perdem 3%. Os futuros do Nasdaq estão em −1,34% e o S&P 500 em −1,33%. O medo cripto está em 5 (extremo) e o VIX em 22.\n\n🧭 A minha leitura: pesquisei e não encontrei uma notícia específica da Coinbase hoje. A COIN e a MSTR costumam cair mais do que o BTC quando as cripto descem, e é isso que parece estar a acontecer. A queda junta cripto e tecnológicas, por isso parece venda geral de risco e não um problema só da Coinbase. Da China, os estímulos para 2027 não chegam para compensar.\n\n⚠️ O stop do BTC (42 700 €) está só 2,6% abaixo do preço e pode disparar hoje. Os de ETH, SOL e DNTH estão mais longe.\n\n🛠 O que faria: não fazer nada. Não compres COIN nem mais nada com os futuros a −1,3%. Também não compraria a DNTH, que a regra automática sugere, porque já tens posição. Tens só 17,91 € livres e o risco já está limitado pelos stops. Não mexo em nenhum.\n\nANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Está a 120,80 $, acima do stop de 108 $. Não mexia.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-10T17:48+00:00",
+   "motivos": [
+    "MSTR mexeu −8,0% em 24h"
+   ],
+   "texto": "📉 MSTR está a 64,47 $, menos 8% em 24h e mínimo do dia. COIN cai 7,5%, NVDA 5% e AMD 4,7%. O BTC está a 44 060 € (−5,6%). Os futuros do Nasdaq estão em −2,2% e os do S&P 500 em −2,1%. O medo cripto está em 5 e o VIX em 24,4.\n\n🧭 Leitura: pesquisei e não encontrei uma notícia de hoje só sobre a MSTR. O que apareceu: a MSTR fechou a 64,40 $ a 4/12, o primeiro fecho abaixo de 70 $ desde 2024, com perdas não realizadas de cerca de 23 mil milhões em BTC e receios ligados à IA e à computação quântica. Por isso, parece venda geral de risco (cripto e chips juntos), não um problema só da MSTR. A MSTR amplifica as quedas do BTC. Também não confirmei a causa da queda dos futuros hoje. A China está calma: trégua comercial prorrogada e Hang Seng −0,6%. Não explica a queda.\n\n🛠 O que faria: não fazer nada. Não compres MSTR, COIN nem a DNTH. Tens só 17,91 € livres e os futuros estão a −2,2%. Avisos: o stop do BTC (42 700 €) está 3,1% abaixo do preço e pode disparar hoje. O do ETH está 6% abaixo e o da SOL 7,7%. Não os mexas. A regra de 2% por trade já está respeitada.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Está a 119,48 $ (+0,7%), acima do stop de 108 $. Tem pouco histórico e o lock-up acaba por volta de maio de 2027. Não mexia.\n\nConfiança: média."
   }
  ],
  "marks": {
   "MSTR:1h": 1796918388,
   "ANT:1h": 1796751640,
   "COIN:24h": 1796848958,
-  "MSTR:24h": 1796849410,
+  "MSTR:24h": 1796924858,
   "COIN:1h": 1796916853,
   "AMD:1h": 1796916921
  },
@@ -1934,6 +1938,11 @@
    "acc": 0
   },
   "PINS": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GGAL": {
    "d": "2026-12-10",
    "lvl": 0,
    "acc": 0
