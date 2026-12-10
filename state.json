@@ -1,9 +1,9 @@
 {
- "tg_offset": 147427230,
+ "tg_offset": 147427234,
  "last_summary": "2026-12-10",
  "alerts": {
   "BTC": {
-   "brk_dn": 1796918578,
+   "brk_dn": 1796942688,
    "brk_up": 1796821719
   },
   "ETH": {
@@ -47,7 +47,9 @@
   "SUI": {
    "brk_dn": 1796940728
   },
-  "AVAX": {},
+  "AVAX": {
+   "brk_dn": 1796942748
+  },
   "DOT": {}
  },
  "paper": {
@@ -585,6 +587,18 @@
    "sym": "PL",
    "v": "esperar",
    "price": 12.359999656677246
+  },
+  {
+   "ts": 1796942765,
+   "sym": "AVAX",
+   "v": "esperar",
+   "price": 5.183
+  },
+  {
+   "ts": 1796942779,
+   "sym": "BTC",
+   "v": "esperar",
+   "price": 43669.8
   }
  ],
  "radar_marks": {
