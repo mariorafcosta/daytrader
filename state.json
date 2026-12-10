@@ -312,16 +312,13 @@
   {
    "ts": 1796907181,
    "kind": "pedido"
+  },
+  {
+   "ts": 1796913670,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-09T20:43+00:00",
-   "motivos": [
-    "COIN mexeu +8,3% em 24h"
-   ],
-   "texto": "📊 A COIN sobe 8,4% em 24h (106,89 $) e a MSTR 7,5%. O BTC sobe 4,7% (45 872 €), mas está parado na última hora (+0,01%). Os futuros do Nasdaq estão em −0,7% e os do S&P 500 em −0,9%. A bolsa fecha às 21:00.\n\n🧭 Voltei a pesquisar a causa e não encontrei nenhuma notícia datada de hoje. Só apareceram artigos de outros anos. Por isso a explicação mais provável continua a ser o arrasto do BTC, que ressaltou depois de cair 15% em 7 dias. O medo cripto está em 5 (extremo) e a tendência de fundo é negativa. A regra automática diz «não comprar» COIN. Se o BTC parar de subir, a COIN tende a devolver parte do salto.\n\nCom os futuros a descer e menos de 20 minutos de sessão, não faz sentido abrir uma posição em ações agora.\n\nANT: tenho um conflito de interesses, por ser feito pela Anthropic, por isso sou cético. Está a 119,67 $, bem acima do stop de 108 $. Não mexia.\n\n🛠 O que faria: não fazer nada. Tens só 17,91 € livres. Deixa os stops trabalhar (BTC 42 300 €, ETH 1 281,59 €, SOL 50,74 €, ANT 108 $, DNTH 90,18 $). Se quiseres a COIN, espera por amanhã e só se segurar acima do máximo dos primeiros 30 minutos.\n\nConfiança: baixa. Sem causa confirmada, é só paper trading."
-  },
   {
    "quando": "2026-12-09T21:15+00:00",
    "motivos": [
@@ -349,6 +346,13 @@
     "Pedido do utilizador"
    ],
    "texto": "Não vendas tudo. E os dados não mostram uma perda de 40 €.\n\n📊 A carteira vale 249,73 €, para 250 € iniciais. A diferença é de −0,27 €, e as comissões pagas são 0,97 €. Os trades automáticos fechados (USAR, DNTH, KRMN) perderam cerca de 2 € no total. Se vês −40 €, deve ser outro número, por exemplo o BTC em euros ou a queda de ontem. Diz-me onde o vês e confirmo.\n\n🧭 A minha leitura:\n- Vender tudo transforma uma perda pequena em perda certa, paga comissões e deixa-te fora se houver ressalto. O BTC tem RSI 29 (sobrevendido) e o medo cripto está em 5.\n- O risco já está limitado pelos stops. Se todos disparassem, perdias cerca de 16 € (6,5%).\n- Há motivo para cautela. Os futuros do Nasdaq estão em −0,8% e a tendência de fundo das cripto é negativa. Isso justifica não comprar mais, não vender em pânico.\n- ANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Está +4% sobre a tua entrada e acima do stop de 108 $. Se te deixa desconfortável, é a posição mais razoável para reduzir.\n\n🛠 O que faria: não fazer nada. Mantém os stops e não compres mais hoje. Se queres menos risco, a opção mais suave é vender só a DNTH (/vender DNTH). Saltou 21% sem causa confirmada e é a posição mais frágil. Não aperto mais nenhum stop.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-10T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📈 Wall Street abriu há 10 minutos e está mista. TSLA 356,84 $ (+2,2%), AMD 442,93 $ (+1,1%), PLTR +0,8%, NVDA −0,6%, COIN −1,3%, MSTR −2,9%. ANT 122,18 $ (+3%). Os futuros do Nasdaq estão em −0,5%. As cripto seguem em medo extremo (índice 5): BTC 44 655 € (−3,3% em 24h).\n\n🧭 Leitura: as tecnológicas seguram, mas COIN e MSTR arrastam com as cripto. A pré-abertura teve saltos grandes (MBX +63%, AVAV +32%, CHWY +27%), mas são ações pequenas ou com resultados, e não consegui confirmar a causa. O Broadcom (+6,8%) também não tem causa confirmada hoje. Não sugiro nenhuma delas. A China anunciou estímulos para 2027, o que é um apoio ligeiro ao risco, mas não muda o dia. O Hang Seng caiu 0,6%.\n\n🛠 O que faria: não fazer nada. Estamos nos primeiros 30 minutos, os mais voláteis. Não há candidata clara, e o saldo livre é só 17,91 €. Se quiseres ver a DNTH (a regra automática inclina-se para comprar), já tens posição e subiu 21% sem causa confirmada. Não somes risco. Mantém todos os stops.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Tem pouco histórico e o lock-up acaba por volta de maio de 2027. Não mexia.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -360,7 +364,7 @@
  "slots_done": {
   "21:15": "2026-12-09",
   "07:00": "2026-12-10",
-  "14:40": "2026-12-09"
+  "14:40": "2026-12-10"
  },
  "day_start": {
   "date": "2026-12-10",
@@ -551,7 +555,7 @@
   "DNTH": {
    "d": "2026-12-10",
    "lvl": 20,
-   "acc": 0
+   "acc": 1796913464.9155402
   },
   "SMDS": {
    "d": "2026-12-10",
@@ -1197,6 +1201,141 @@
    "d": "2026-12-10",
    "lvl": 0,
    "acc": 1796913398.4887397
+  },
+  "PRIM": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CDE": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AXSM": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RIVN": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MU": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 1796913528.3088717
+  },
+  "GOOGL": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OGC": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VCYT": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AGI": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KGC": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IQMX": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CAI": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AEM": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SKE": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWST": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WPM": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GFI": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CGAU": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PAAS": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HBM": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PL": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 1796913592.5628147
+  },
+  "ORCL": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NTSK": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 1796913592.5628147
+  },
+  "KTB": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ERO": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GH": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AXTI": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "undo": {
