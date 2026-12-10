@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427211,
+ "tg_offset": 147427212,
  "last_summary": "2026-12-10",
  "alerts": {
   "BTC": {
@@ -500,6 +500,12 @@
    "sym": "PLTR",
    "v": "esperar",
    "price": 188.41000366210938
+  },
+  {
+   "ts": 1796894084,
+   "sym": "BTC",
+   "v": "esperar",
+   "price": 43850.1
   }
  ],
  "radar_marks": {
