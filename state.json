@@ -2145,7 +2145,8 @@
   "on": true,
   "day": "2026-12-10",
   "n": 0,
-  "syms": []
+  "syms": [],
+  "score_done": true
  },
  "premarket": {
   "dia": "2026-12-10",
