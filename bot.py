@@ -916,6 +916,8 @@ def check_stops(state, snaps):
                 pos["stop"] = default_stop(sym, price)
                 send(f"🛑 Pus um stop automático no teu {sym}.\n" + stop_line(sym, pos, price))
                 continue
+            if pos.get("auto"):
+                cfd_check(state, sym, price)
             if pos.get("auto") and auto_manage(state, sym, pos, price):
                 continue
             if pos["stop"] and price <= pos["stop"]:
@@ -1018,7 +1020,8 @@ def auto_open(state, sym, kind, why, strategy, stop_pct, trail_now):
     pos = p["positions"][sym]
     pos.update(auto=strategy, entry=entry, peak=entry, stop=round(entry * (1 - stop_pct), 8),
                opened=int(time.time()), trail_after_half=not trail_now)
-    body = reply[0].rsplit("\n🛑", 1)[0]
+    cfd_msg = cfd_open(state, sym, kind, amount, entry)
+    body = reply[0].rsplit("\n🛑", 1)[0] + (f"\n{cfd_msg}" if cfd_msg else "")
     trail_txt = (f"o stop sobe atrás do preço ({num(AUTO_TRAIL * 100, 0)}% abaixo do máximo). "
                  if trail_now else "o stop fica parado para dar espaço ao movimento. ")
     plan = (f"\n{stop_line(sym, pos, entry)}\n\n"
@@ -1108,6 +1111,95 @@ def auto_manage(state, sym, pos, price):
     return False
 
 
+# ----------------------------------------------------------------------------
+# Conta CFD simulada: copia o modo automático com alavancagem (só para comparar)
+# ----------------------------------------------------------------------------
+CFD_START = 250.0
+CFD_LEV = {"stock": 5, "crypto": 2}         # máximos da ESMA para pequenos investidores
+CFD_SPREAD = {"stock": 0.002, "crypto": 0.01}  # custo de entrar+sair, em % da exposição
+CFD_OVERNIGHT = 0.0003                      # financiamento por noite, em % da exposição
+CFD_CLOSEOUT = 0.5                          # regra ESMA: fecho forçado ao perder 50% da margem
+
+
+def cfd_acct(state):
+    return state["paper"].setdefault("cfd", {"cash": CFD_START, "positions": {}, "trades": []})
+
+
+def cfd_open(state, sym, kind, margin, entry):
+    c = cfd_acct(state)
+    margin = min(margin, c["cash"])
+    if margin < MIN_TRADE:
+        return None
+    c["cash"] -= margin
+    c["positions"][sym] = {"margin": margin, "lev": CFD_LEV[kind], "entry": entry, "kind": kind,
+                           "opened": int(time.time())}
+    return (f"📈 <i>Conta CFD (simulação): {money(margin)} de margem × {CFD_LEV[kind]} = "
+            f"{money(margin * CFD_LEV[kind])} de exposição.</i>")
+
+
+def cfd_pnl(cp, price, frac=1.0):
+    margin = cp["margin"] * frac
+    expo = margin * cp["lev"]
+    nights = int((time.time() - cp["opened"]) // 86400)
+    pnl = expo * (price / cp["entry"] - 1) - expo * CFD_SPREAD[cp["kind"]] - expo * CFD_OVERNIGHT * nights
+    return max(pnl, -margin), margin  # proteção de saldo negativo: nunca perdes mais do que a margem
+
+
+def cfd_close(state, sym, frac, price, forced=False):
+    c = cfd_acct(state)
+    cp = c["positions"].get(sym)
+    if not cp:
+        return None
+    pnl, margin = cfd_pnl(cp, price, frac)
+    c["cash"] += margin + pnl
+    c["trades"].append({"t": now_local().isoformat(timespec="minutes"), "sym": sym, "pnl": pnl,
+                        "margin": margin, "forced": forced})
+    if frac >= 0.999:
+        del c["positions"][sym]
+    else:
+        cp["margin"] -= margin
+    return (f"📈 <i>Conta CFD (×{cp['lev']}): {'FECHO FORÇADO, ' if forced else ''}"
+            f"{money(pnl)} ({pct_str(pnl / margin * 100)} da margem). Conta: {money(cfd_value(state))}</i>")
+
+
+def cfd_value(state, prices=None):
+    c = cfd_acct(state)
+    total = c["cash"]
+    for sym, cp in c["positions"].items():
+        price = (prices or {}).get(sym)
+        if price is None:
+            total += cp["margin"]
+            continue
+        pnl, margin = cfd_pnl(cp, price)
+        total += margin + pnl
+    return total
+
+
+def cfd_check(state, sym, price):
+    """Regra ESMA: se a perda chegar a 50% da margem, a corretora fecha a posição."""
+    cp = cfd_acct(state)["positions"].get(sym)
+    if not cp:
+        return
+    pnl, margin = cfd_pnl(cp, price)
+    if pnl <= -CFD_CLOSEOUT * margin:
+        msg = cfd_close(state, sym, 1.0, price, forced=True)
+        send(f"📈⚠️ <b>CFD {sym}: fecho forçado pela corretora</b> (perdeste metade da margem). "
+             "Na carteira normal a posição continua.\n" + msg)
+
+
+def cfd_report(state):
+    c = cfd_acct(state)
+    if not c["trades"] and not c["positions"]:
+        return []
+    val = cfd_value(state)
+    closed = c["trades"]
+    wins = sum(1 for t in closed if t["pnl"] > 0)
+    forced = sum(1 for t in closed if t.get("forced"))
+    return [f"📈 Conta CFD simulada (×5 ações, ×2 cripto, mesmas compras do automático): "
+            f"{money(val)} ({pct_str(pct(val, CFD_START))}) · {len(closed)} fechos, {wins} com lucro"
+            + (f", {forced} forçado(s)" if forced else "")]
+
+
 def sell(state, sym, amount, at, frac=None):
     p = state["paper"]
     pos = p["positions"].get(sym)
@@ -1132,13 +1224,14 @@ def sell(state, sym, amount, at, frac=None):
     p["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "venda",
                         "sym": sym, "qty": qty, "price": native, "eur": gross, "fee": fee,
                         "pnl": pnl, "auto": pos.get("auto") or False})
+    cfd_msg = cfd_close(state, sym, frac, native) if pos.get("auto") else None
     ccy = "€" if kind == "crypto" else "$"
     emoji = "✅" if pnl >= 0 else "🔻"
     return (f"🔴 <b>Venda simulada: {sym}</b>\n"
             f"Recebido: {money(net)} (comissão {money(fee)})\n"
             f"Preço: {price_fmt(native, ccy)}\n"
             f"{emoji} Resultado deste trade: {money(pnl)} ({pct_str(pnl / cost_part * 100)})\n"
-            f"Saldo livre: {money(p['cash'])}")
+            f"Saldo livre: {money(p['cash'])}" + (f"\n{cfd_msg}" if cfd_msg else ""))
 
 
 UNDO_WINDOW = 60 * 60  # podes anular a última ordem durante 1 hora
@@ -1292,6 +1385,7 @@ def relatorio(state, final=False):
         if auto:
             out.append(f"🤖 Automático ({names[key]}): {len(auto)} vendas, resultado "
                        f"{money(sum(t['pnl'] for t in auto))} ({sum(1 for t in auto if t['pnl'] > 0)} com lucro)")
+    out += cfd_report(state)
     manual = [t for t in sells if not t.get("auto")]
     if manual:
         out.append(f"👤 Manual: {len(manual)} vendas, resultado {money(sum(t['pnl'] for t in manual))}")
@@ -1319,6 +1413,7 @@ HELP = (
     "/cancelar — cancela ordens de ações à espera da abertura\n"
     "/stop — vê os stops · /stop BTC 42000 — muda o stop\n"
     "/auto — modo automático (on/off)\n"
+    "/cfd — conta CFD simulada (compara com o automático)\n"
     "/historico — últimos trades\n"
     "/relatorio — estatísticas do teste\n"
     "/precos — preços agora\n"
@@ -1377,6 +1472,28 @@ def handle(state, text, at):
         if not new:
             return f"⚠️ Tiraste o stop do {sym}. A posição fica sem proteção."
         return "✅ " + stop_line(sym, pos, price)
+    if cmd == "cfd":
+        c = cfd_acct(state)
+        prices = {}
+        for sym in c["positions"]:
+            try:
+                prices[sym] = current_price(sym)[0]
+            except Exception:
+                pass
+        val = cfd_value(state, prices)
+        lines = [f"📈 <b>Conta CFD simulada</b> (só para comparar; copia o modo automático)",
+                 f"Valor: <b>{money(val)}</b> ({pct_str(pct(val, CFD_START))}) · livre {money(c['cash'])}",
+                 f"Alavancagem: ×{CFD_LEV['stock']} ações, ×{CFD_LEV['crypto']} cripto (máximos legais na UE). "
+                 f"Custos: spread {num(CFD_SPREAD['stock'] * 100, 1)}% ações / {num(CFD_SPREAD['crypto'] * 100, 0)}% cripto, "
+                 "financiamento por noite. Fecho forçado ao perder 50% da margem."]
+        for sym, cp in c["positions"].items():
+            if sym in prices:
+                pnl, m = cfd_pnl(cp, prices[sym])
+                lines.append(f"• {sym}: margem {money(m)} × {cp['lev']} → {money(pnl)} ({pct_str(pnl / m * 100)})")
+        for t in c["trades"][-5:]:
+            lines.append(f"  {t['t'][5:16].replace('T', ' ')} {t['sym']} {money(t['pnl'])}"
+                         + (" (forçado)" if t.get("forced") else ""))
+        return "\n".join(lines + ["<i>Na vida real, ~70–85% das contas de CFD de pequenos investidores perdem dinheiro.</i>"])
     if cmd == "auto":
         a = auto_state(state)
         if args and args[0].lower() in ("on", "ligar", "sim"):
