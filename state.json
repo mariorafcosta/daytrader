@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427228,
+ "tg_offset": 147427230,
  "last_summary": "2026-12-10",
  "alerts": {
   "BTC": {
@@ -245,30 +245,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1796679534,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1796679651,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796679709,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796679884,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796680340,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796681896,
-   "kind": "pedido"
-  },
-  {
    "ts": 1796713278,
    "kind": "agendado"
   },
@@ -375,16 +351,13 @@
   {
    "ts": 1796937364,
    "kind": "agendado"
+  },
+  {
+   "ts": 1796941266,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-10T12:53+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "Não vendas tudo. E os dados não mostram uma perda de 40 €.\n\n📊 A carteira vale 249,73 €, para 250 € iniciais. A diferença é de −0,27 €, e as comissões pagas são 0,97 €. Os trades automáticos fechados (USAR, DNTH, KRMN) perderam cerca de 2 € no total. Se vês −40 €, deve ser outro número, por exemplo o BTC em euros ou a queda de ontem. Diz-me onde o vês e confirmo.\n\n🧭 A minha leitura:\n- Vender tudo transforma uma perda pequena em perda certa, paga comissões e deixa-te fora se houver ressalto. O BTC tem RSI 29 (sobrevendido) e o medo cripto está em 5.\n- O risco já está limitado pelos stops. Se todos disparassem, perdias cerca de 16 € (6,5%).\n- Há motivo para cautela. Os futuros do Nasdaq estão em −0,8% e a tendência de fundo das cripto é negativa. Isso justifica não comprar mais, não vender em pânico.\n- ANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Está +4% sobre a tua entrada e acima do stop de 108 $. Se te deixa desconfortável, é a posição mais razoável para reduzir.\n\n🛠 O que faria: não fazer nada. Mantém os stops e não compres mais hoje. Se queres menos risco, a opção mais suave é vender só a DNTH (/vender DNTH). Saltou 21% sem causa confirmada e é a posição mais frágil. Não aperto mais nenhum stop.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-10T14:41+00:00",
    "motivos": [
@@ -412,6 +385,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📉 Fecho do dia: dia vermelho. BTC 44 091 € (−4,5% em 24h), SOL −3,9%, ETH −1,9%. Nas ações, MSTR −8,2%, AMD −7,0%, COIN −6,4%, NVDA −5,5%, PLTR −4,0% e ANT −2,1%. Os futuros do Nasdaq estão em −3,3% e os do S&P 500 em −3,0%. O medo cripto está em 5 e o VIX em 26,4.\n\n🧭 Leitura: pesquisei a causa da queda dos futuros e não a encontrei. Só apareceram notícias antigas de vendas em IA e chips, sem nada de hoje. É venda geral de risco, que atinge cripto e tecnológicas ao mesmo tempo. O ouro também cai 2,3%, por isso não é fuga para um refúgio. A China não explica: trégua comercial prorrogada, Hang Seng −0,6%, Xangai +0,4%. Com futuros assim, amanhã a abertura americana pode ser dura.\n\n📒 Trades de hoje: às 18:38 vendeste DNTH, SOL, ETH e BTC, todos com perdas pequenas (cerca de −2,5 € no total). Foi disciplinado: cortaste antes de a queda se agravar e a perda ficou limitada. O balanço do teste é 0 ganhos e 7 perdas, e as comissões já somam 1,43 €. Comprar a ETH ontem, com tendência de descida, foi o erro. Lição: com medo extremo, o preço pode continuar a cair. Esperar por confirmação custa menos do que comprar cedo. A lista de posições mostra ainda o BTC, apesar de teres vendido às 18:38. Confirma com /carteira.\n\n🛠 O que faria: não fazer nada. Tens 145 € livres, mas não compres a apanhar a queda. A ANT tem stop em 108 $ (7% abaixo) e mantém-se. Se o BTC ainda estiver aí, o stop em 42 700 € fica.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Tem só 15 dias de bolsa, é muito volátil e o lock-up acaba por volta de maio de 2027. Não a recomendo.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-10T22:21+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "PL: hoje não compres. 🛰\n\n📊 A Planet Labs apresentou resultados hoje depois do fecho, e a ação fechou a 12,36 $. A bolsa está fechada e só abre às 14:30. Procurei os números deste trimestre e a reação depois do fecho e não os encontrei. Os resultados anteriores, de setembro, trouxeram receita recorde (+58%), mas uma previsão fraca para este trimestre (101 a 105 M$, abaixo dos cerca de 114 M$ que o mercado esperava).\n\n🧭 Leitura: comprar antes de saber como o mercado recebeu os números é uma aposta de moeda ao ar. Um salto de 10% ou uma queda de 10% são ambos normais nesta ação. Os futuros do Nasdaq estão em −3,5%, o VIX em 26 e as ações de espaço (ASTS −7,4%) caem. Mesmo com bons resultados, a abertura pode ser dura. Se amanhã subir muito, não corras atrás do salto.\n\n🛠 O que faria: não fazer nada agora. Amanhã às 14:30, vê o gap e espera 30 minutos. Só considera entrar se o preço segurar acima do máximo desses minutos e a razão for clara. Nesse caso, uma entrada pequena como /comprar PL 25, com stop abaixo do mínimo desse período, mantém o risco abaixo de 2% da carteira (cerca de 4,9 €). Se abrir a cair, deixa passar.\n\n⚠️ O BTC (44 033 €) continua com o stop em 42 700 €, a 3% de distância. Podes ver no /carteira se a tua posição ainda existe. A ANT (116,20 $) tem stop em 108 $. Sou feito pela Anthropic e tenho conflito de interesses, por isso sou cético. Não a recomendo.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -599,6 +579,12 @@
    "sym": "SOL",
    "v": "esperar",
    "price": 54.61
+  },
+  {
+   "ts": 1796941239,
+   "sym": "PL",
+   "v": "esperar",
+   "price": 12.359999656677246
   }
  ],
  "radar_marks": {
