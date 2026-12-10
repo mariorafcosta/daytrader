@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427225,
+ "tg_offset": 147427227,
  "last_summary": "2026-12-10",
  "alerts": {
   "BTC": {
@@ -585,6 +585,18 @@
    "sym": "XRP",
    "v": "esperar",
    "price": 0.73255
+  },
+  {
+   "ts": 1796939841,
+   "sym": "DOGE",
+   "v": "esperar",
+   "price": 0.0440355
+  },
+  {
+   "ts": 1796939869,
+   "sym": "SOL",
+   "v": "esperar",
+   "price": 54.61
   }
  ],
  "radar_marks": {
