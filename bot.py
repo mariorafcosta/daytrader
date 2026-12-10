@@ -45,6 +45,10 @@ CRYPTO = {
     "SOL": ("SOLEUR", "Solana"),
     "XRP": ("XRPEUR", "XRP"),
     "DOGE": ("XDGEUR", "Dogecoin"),
+    "PEPE": ("PEPEEUR", "Pepe"),
+    "SUI": ("SUIEUR", "Sui"),
+    "AVAX": ("AVAXEUR", "Avalanche"),
+    "DOT": ("DOTEUR", "Polkadot"),
 }
 # Ações conhecidas pela volatilidade (cotadas em USD)
 STOCKS = {
@@ -55,6 +59,17 @@ STOCKS = {
     "PLTR": "Palantir",
     "AMD": "AMD",
     "ANT": "Anthropic",  # em bolsa desde 19/11/2026
+    # Muito voláteis e pouco ligadas ao bitcoin (diversificação, 10/12/2026)
+    "IONQ": "IonQ (quântica)",
+    "RGTI": "Rigetti (quântica)",
+    "RKLB": "Rocket Lab (espaço)",
+    "ASTS": "AST SpaceMobile (espaço)",
+    "OKLO": "Oklo (nuclear)",
+    "SMCI": "Supermicro (servidores IA)",
+    "CRWV": "CoreWeave (cloud IA)",
+    "VKTX": "Viking (biotecnologia)",
+    "UNG": "Gás natural (ETF)",
+    "SOXL": "Chips ×3 (ETF alavancado)",
 }
 
 # Radar: grandes movimentos FORA da tua lista
@@ -217,10 +232,23 @@ def stock_is_open(meta, ts=None):
     return reg.get("start", 0) <= ts < reg.get("end", 0)
 
 
+_H1 = {}
+
+
+def hourly_cached(key, fetch):
+    """O histórico horário só serve para a volatilidade: chega atualizá-lo de 15 em 15 min."""
+    hit = _H1.get(key)
+    if hit and time.time() - hit[0] < 900:
+        return hit[1]
+    data = fetch()
+    _H1[key] = (time.time(), data)
+    return data
+
+
 def snap_crypto(sym):
     pair, name = CRYPTO[sym]
     c5 = kraken(pair, 5)
-    h1 = kraken(pair, 60)
+    h1 = hourly_cached("c:" + sym, lambda: kraken(pair, 60))
     now = time.time()
     price = c5[-1][4]
     ref1h = close_at(c5, now - 3600)
@@ -241,7 +269,7 @@ def snap_crypto(sym):
 
 def snap_stock(sym):
     c5, meta = yahoo(sym, "5m", "5d")
-    h1, _ = yahoo(sym, "60m", "1mo")
+    h1 = hourly_cached("s:" + sym, lambda: yahoo(sym, "60m", "1mo")[0])
     now = time.time()
     price = meta.get("regularMarketPrice") or c5[-1][4]
     is_open = stock_is_open(meta)
@@ -268,18 +296,19 @@ def snap_stock(sym):
 
 
 def collect():
-    snaps, errors = [], []
-    for sym in CRYPTO:
+    from concurrent.futures import ThreadPoolExecutor
+    jobs = [(sym, snap_crypto) for sym in CRYPTO] + [(sym, snap_stock) for sym in STOCKS]
+
+    def one(job):
+        sym, fn = job
         try:
-            snaps.append(snap_crypto(sym))
+            return fn(sym), None
         except Exception as e:
-            errors.append(f"{sym}: {e}")
-    for sym in STOCKS:
-        try:
-            snaps.append(snap_stock(sym))
-        except Exception as e:
-            errors.append(f"{sym}: {e}")
-    return snaps, errors
+            return None, f"{sym}: {e}"
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        results = list(ex.map(one, jobs))  # mantém a ordem da lista
+    return [r for r, _ in results if r], [e for _, e in results if e]
 
 
 def stock_movers():
