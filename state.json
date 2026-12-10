@@ -26,7 +26,9 @@
    "move": 1796828020
   },
   "TSLA": {},
-  "NVDA": {},
+  "NVDA": {
+   "move": 1796916853
+  },
   "COIN": {
    "vol": 1796829176,
    "move": 1796916660
@@ -35,7 +37,9 @@
    "move": 1796916723
   },
   "PLTR": {},
-  "AMD": {},
+  "AMD": {
+   "move": 1796916921
+  },
   "ANT": {
    "move": 1796830201
   }
@@ -317,16 +321,13 @@
   {
    "ts": 1796913670,
    "kind": "agendado"
+  },
+  {
+   "ts": 1796916868,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-09T21:15+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho do dia: a carteira vale 255,43 € (+2,2% sobre os 250 €) e tens 17,91 € livres. Cripto em alta: BTC +5,6% (46 183 €), ETH +5,3%, SOL +3,4%. As ações fecharam em verde, exceto a TSLA (−4,3%). Os futuros do Nasdaq estão em +0,7%.\n\n🧾 Trades de hoje: os 3 automáticos fecharam em perda (USAR −1,22 €, KRMN −0,80 €, DNTH −0,06 €). O stop e a saída cortaram as perdas cedo, como deve ser. Mas as comissões somam 0,97 €, e saltos intradiários rendem pouco. Comprei-te à mão ETH (30 €) e DNTH (20 €). A DNTH subiu 21% no dia e entraste depois do salto, que é exatamente o que convém evitar. A razão do salto não está confirmada, por isso o risco de devolver é alto. O risco está dentro da regra (cerca de 1,4 €), mas é a posição mais frágil.\n\n🧭 A minha leitura: o medo cripto continua em 5 e a tendência de fundo é negativa, por isso este ressalto pode ser só uma pausa. Amanhã, a Broadcom (AVGO) apresenta resultados hoje depois do fecho e pode mexer com NVDA e AMD. Na Ásia, o Nikkei caiu 1,1% por dúvidas sobre a IA, e a inflação chinesa abrandou para 0,6%. Nada de direto para os teus ativos.\n\nANT: tenho um conflito de interesses, por ser feito pela Anthropic, por isso sou cético. Está a 118,47 $, com stop em 108 $. Não mexia.\n\n🛠 O que faria: não fazer nada. Mantém os stops (BTC 42 300 €, ETH 1 281,59 €, SOL 50,74 €, ANT 108 $, DNTH 90,18 $) e não abras mais posições com 17,91 € livres.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-10T07:01+00:00",
    "motivos": [
@@ -354,13 +355,22 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📈 Wall Street abriu há 10 minutos e está mista. TSLA 356,84 $ (+2,2%), AMD 442,93 $ (+1,1%), PLTR +0,8%, NVDA −0,6%, COIN −1,3%, MSTR −2,9%. ANT 122,18 $ (+3%). Os futuros do Nasdaq estão em −0,5%. As cripto seguem em medo extremo (índice 5): BTC 44 655 € (−3,3% em 24h).\n\n🧭 Leitura: as tecnológicas seguram, mas COIN e MSTR arrastam com as cripto. A pré-abertura teve saltos grandes (MBX +63%, AVAV +32%, CHWY +27%), mas são ações pequenas ou com resultados, e não consegui confirmar a causa. O Broadcom (+6,8%) também não tem causa confirmada hoje. Não sugiro nenhuma delas. A China anunciou estímulos para 2027, o que é um apoio ligeiro ao risco, mas não muda o dia. O Hang Seng caiu 0,6%.\n\n🛠 O que faria: não fazer nada. Estamos nos primeiros 30 minutos, os mais voláteis. Não há candidata clara, e o saldo livre é só 17,91 €. Se quiseres ver a DNTH (a regra automática inclina-se para comprar), já tens posição e subiu 21% sem causa confirmada. Não somes risco. Mantém todos os stops.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Tem pouco histórico e o lock-up acaba por volta de maio de 2027. Não mexia.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-10T15:34+00:00",
+   "motivos": [
+    "COIN mexeu −4,0% numa hora"
+   ],
+   "texto": "📉 COIN está a 101,14 $, menos 4% numa hora e menos 5,9% em 24h. A MSTR cai 3,4% numa hora, o BTC 43 839 € (−1,6% numa hora, −5,9% em 24h) e a NVDA e a AMD perdem 3%. Os futuros do Nasdaq estão em −1,34% e o S&P 500 em −1,33%. O medo cripto está em 5 (extremo) e o VIX em 22.\n\n🧭 A minha leitura: pesquisei e não encontrei uma notícia específica da Coinbase hoje. A COIN e a MSTR costumam cair mais do que o BTC quando as cripto descem, e é isso que parece estar a acontecer. A queda junta cripto e tecnológicas, por isso parece venda geral de risco e não um problema só da Coinbase. Da China, os estímulos para 2027 não chegam para compensar.\n\n⚠️ O stop do BTC (42 700 €) está só 2,6% abaixo do preço e pode disparar hoje. Os de ETH, SOL e DNTH estão mais longe.\n\n🛠 O que faria: não fazer nada. Não compres COIN nem mais nada com os futuros a −1,3%. Também não compraria a DNTH, que a regra automática sugere, porque já tens posição. Tens só 17,91 € livres e o risco já está limitado pelos stops. Não mexo em nenhum.\n\nANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Está a 120,80 $, acima do stop de 108 $. Não mexia.\n\nConfiança: média."
   }
  ],
  "marks": {
   "MSTR:1h": 1796743855,
   "ANT:1h": 1796751640,
   "COIN:24h": 1796848958,
-  "MSTR:24h": 1796849410
+  "MSTR:24h": 1796849410,
+  "COIN:1h": 1796916853,
+  "AMD:1h": 1796916921
  },
  "slots_done": {
   "21:15": "2026-12-09",
@@ -1739,6 +1749,26 @@
    "acc": 0
   },
   "CE": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IAG": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "COMP": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACHC": {
+   "d": "2026-12-10",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LION": {
    "d": "2026-12-10",
    "lvl": 0,
    "acc": 0
