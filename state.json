@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427240,
+ "tg_offset": 147427244,
  "last_summary": "2026-12-11",
  "alerts": {
   "BTC": {
@@ -41,7 +41,7 @@
    "move": 1796916921
   },
   "ANT": {
-   "move": 1796927478
+   "move": 1797003105
   },
   "PEPE": {
    "brk_up": 1796949005,
@@ -66,7 +66,9 @@
   "CRWV": {},
   "VKTX": {},
   "UNG": {},
-  "SOXL": {}
+  "SOXL": {
+   "move": 1797003044
+  }
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
@@ -82,10 +84,10 @@
     "qty": 0.12052285474860334,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 173.9355,
+    "stop": 175.294,
     "auto": "acel",
     "entry": 179.0,
-    "peak": 183.09,
+    "peak": 184.52,
     "opened": 1797000311,
     "trail_after_half": false
    },
@@ -360,7 +362,7 @@
   ],
   "final_sent": false,
   "fast": {
-   "cash": 150.0,
+   "cash": 169.2642937704918,
    "positions": {
     "VSEC": {
      "amount": 20.0,
@@ -385,15 +387,16 @@
      "entry": 84.26000213623047,
      "kind": "stock",
      "opened": 1797000312
-    },
-    "CORT": {
-     "amount": 20.0,
-     "entry": 76.25,
-     "kind": "stock",
-     "opened": 1797000376
     }
    },
-   "trades": []
+   "trades": [
+    {
+     "t": "2026-12-11T15:29+00:00",
+     "sym": "CORT",
+     "pnl": -0.7357062295081982,
+     "why": "stop −3%"
+    }
+   ]
   },
   "cfd": {
    "cash": 150.0,
@@ -546,16 +549,13 @@
   {
    "ts": 1797000071,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797003057,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-10T17:48+00:00",
-   "motivos": [
-    "MSTR mexeu −8,0% em 24h"
-   ],
-   "texto": "📉 MSTR está a 64,47 $, menos 8% em 24h e mínimo do dia. COIN cai 7,5%, NVDA 5% e AMD 4,7%. O BTC está a 44 060 € (−5,6%). Os futuros do Nasdaq estão em −2,2% e os do S&P 500 em −2,1%. O medo cripto está em 5 e o VIX em 24,4.\n\n🧭 Leitura: pesquisei e não encontrei uma notícia de hoje só sobre a MSTR. O que apareceu: a MSTR fechou a 64,40 $ a 4/12, o primeiro fecho abaixo de 70 $ desde 2024, com perdas não realizadas de cerca de 23 mil milhões em BTC e receios ligados à IA e à computação quântica. Por isso, parece venda geral de risco (cripto e chips juntos), não um problema só da MSTR. A MSTR amplifica as quedas do BTC. Também não confirmei a causa da queda dos futuros hoje. A China está calma: trégua comercial prorrogada e Hang Seng −0,6%. Não explica a queda.\n\n🛠 O que faria: não fazer nada. Não compres MSTR, COIN nem a DNTH. Tens só 17,91 € livres e os futuros estão a −2,2%. Avisos: o stop do BTC (42 700 €) está 3,1% abaixo do preço e pode disparar hoje. O do ETH está 6% abaixo e o da SOL 7,7%. Não os mexas. A regra de 2% por trade já está respeitada.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Está a 119,48 $ (+0,7%), acima do stop de 108 $. Tem pouco histórico e o lock-up acaba por volta de maio de 2027. Não mexia.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-10T21:16+00:00",
    "motivos": [
@@ -583,6 +583,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📉 Wall Street abriu há 10 minutos com ligeira queda nas grandes e queda maior nas mais arriscadas.\nTSLA 346,35 $ (−0,4%), NVDA 124,78 $ (−0,6%), AMD 404,72 $ (−0,6%), ANT 115,11 $ (−0,8%), PLTR −2,8%, COIN −2,4%, MSTR −3,4%. Pior: CRWV −5,7%, IONQ −5,3%, SMCI −3,7%. Os futuros do Nasdaq estão em +0,4%, mas o petróleo cai 5,8%. O BTC está em 42 607 € (−4,4%), e o teu stop em 42 700 € vendeu-o às 14:37, com perda de 1,89 €.\n\n🧭 Leitura: a pré-abertura mostrava a VKTX a +12%. Agora está em 40,54 $, perto do início da sessão, e o salto foi-se desfazendo. Pesquisei a causa e só encontrei notícias antigas, de setembro (dados do VK2735). Não sei porque mexeu esta semana. Com RSI 84 e sem razão clara, não sugiro. Ontem o SOXL já tinha caído 15%, e o medo continua (VIX 26, cripto em 5). De noite a Ásia caiu (Nikkei −3,8%), por receios com tecnologia e IA, não por causa de Pequim. Os primeiros 30 minutos são os mais voláteis.\n\n🛠 O que faria: não fazer nada. Hoje não vejo boas candidatas. Se quiseres observar, espera até às 15:10 e vê se algo segura acima do máximo dos primeiros 30 minutos. Mantém o stop da ANT em 108 $. Tenho conflito de interesses com a ANT, por ser feito pela Anthropic, por isso sou cético. Tem só 16 dias de bolsa e o lock-up termina por volta de maio de 2027. Tens 193 € livres, sem pressa.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-11T15:31+00:00",
+   "motivos": [
+    "SOXL mexeu +4,3% numa hora"
+   ],
+   "texto": "📈 SOXL subiu 4,3% numa hora e está +7,2% no dia, a 32,77 $. Na pré-abertura estava em −13%, por isso é uma recuperação depois de cair 15,7% ontem. AMD +2,7% e ANT +2,4% na última hora. O Nasdaq futuro está em +0,2%, mas o petróleo cai 6,9%. As companhias aéreas disparam: ULCC +15%, ALK +14%, UAL +10,6%.\n\n🧭 Leitura: pesquisei e não encontrei notícia de hoje que explique o salto da SOXL. Parece um ressalto técnico depois de uma queda forte, não uma mudança de tendência. A SOXL é ×3 e as regras dão \"não comprar\" (tendência descendente). As aéreas sobem provavelmente porque o petróleo cai, que é o seu maior custo. Não consegui confirmar isso em notícias, por isso não sugiro correr atrás delas. Depois de +10 a +15% num dia, o risco de devolver parte é alto. As 5 posições automáticas abertas às 14:45 estão perto do preço de compra, e os stops estão colocados. A VSEC subiu cerca de 3% e a SNDK cerca de 2,5%. Não vejo razão para vender nenhuma já. Tenho conflito de interesses com a ANT, por ser feita pela Anthropic, por isso sou cético. Está com RSI 72 (sobrecomprada), tem só 16 dias de bolsa e o lock-up acaba por volta de maio de 2027. Mantém o stop em 108 $.\n\n🛠 O que faria: não fazer nada. Tens 93 € livres, mas hoje há medo (VIX 25) e a recuperação da SOXL pode desfazer-se. Se quiseres comprar algo, espera por uma recuperação que se mantenha acima do máximo da manhã.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -591,7 +598,8 @@
   "COIN:24h": 1796848958,
   "MSTR:24h": 1796924858,
   "COIN:1h": 1796916853,
-  "AMD:1h": 1796916921
+  "AMD:1h": 1796916921,
+  "SOXL:1h": 1797003044
  },
  "slots_done": {
   "21:15": "2026-12-10",
@@ -861,7 +869,7 @@
   "PL": {
    "d": "2026-12-11",
    "lvl": 15,
-   "acc": 1796999502.3062527
+   "acc": 1797003105.2498288
   },
   "DUOL": {
    "d": "2026-12-11",
@@ -940,7 +948,7 @@
   },
   "UAL": {
    "d": "2026-12-11",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "BROS": {
@@ -1415,8 +1423,8 @@
   },
   "ULCC": {
    "d": "2026-12-11",
-   "lvl": 10,
-   "acc": 0
+   "lvl": 15,
+   "acc": 1797002974.984604
   },
   "MMYT": {
    "d": "2026-12-11",
@@ -2059,6 +2067,21 @@
    "acc": 0
   },
   "OKE": {
+   "d": "2026-12-11",
+   "lvl": 0,
+   "acc": 0
+  },
+  "UBER": {
+   "d": "2026-12-11",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WMS": {
+   "d": "2026-12-11",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ZG": {
    "d": "2026-12-11",
    "lvl": 0,
    "acc": 0
