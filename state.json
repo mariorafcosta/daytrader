@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427275,
+ "tg_offset": 147427278,
  "last_summary": "2026-12-11",
  "alerts": {
   "BTC": {
@@ -81,7 +81,7 @@
   },
   "UNG": {},
   "SOXL": {
-   "move": 1797003044
+   "move": 1797021012
   }
  },
  "paper": {
@@ -683,16 +683,13 @@
   {
    "ts": 1797014058,
    "kind": "pedido"
+  },
+  {
+   "ts": 1797021021,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-10T22:21+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "PL: hoje não compres. 🛰\n\n📊 A Planet Labs apresentou resultados hoje depois do fecho, e a ação fechou a 12,36 $. A bolsa está fechada e só abre às 14:30. Procurei os números deste trimestre e a reação depois do fecho e não os encontrei. Os resultados anteriores, de setembro, trouxeram receita recorde (+58%), mas uma previsão fraca para este trimestre (101 a 105 M$, abaixo dos cerca de 114 M$ que o mercado esperava).\n\n🧭 Leitura: comprar antes de saber como o mercado recebeu os números é uma aposta de moeda ao ar. Um salto de 10% ou uma queda de 10% são ambos normais nesta ação. Os futuros do Nasdaq estão em −3,5%, o VIX em 26 e as ações de espaço (ASTS −7,4%) caem. Mesmo com bons resultados, a abertura pode ser dura. Se amanhã subir muito, não corras atrás do salto.\n\n🛠 O que faria: não fazer nada agora. Amanhã às 14:30, vê o gap e espera 30 minutos. Só considera entrar se o preço segurar acima do máximo desses minutos e a razão for clara. Nesse caso, uma entrada pequena como /comprar PL 25, com stop abaixo do mínimo desse período, mantém o risco abaixo de 2% da carteira (cerca de 4,9 €). Se abrir a cair, deixa passar.\n\n⚠️ O BTC (44 033 €) continua com o stop em 42 700 €, a 3% de distância. Podes ver no /carteira se a tua posição ainda existe. A ANT (116,20 $) tem stop em 108 $. Sou feito pela Anthropic e tenho conflito de interesses, por isso sou cético. Não a recomendo.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-11T07:00+00:00",
    "motivos": [
@@ -720,6 +717,13 @@
     "Pedido do utilizador"
    ],
    "texto": "📊 Placard (dia 4 de 7)\nValor total: 247,44 € (−2,56 €, −1,0% desde os 250 €). Saldo livre: 194,74 €. Em 16 trades fechados tens 8 ganhos e 8 perdas, e já pagaste 2,11 € em comissões. Hoje as vendas automáticas fecharam todas no verde (BLLN, VSEC, SOXL, AGLT, NBIS), com ganhos pequenos de 0,07 a 0,64 €.\n\nPosições abertas:\n- CORT: 20 € investidos, 74,41 $, stop em 73,00 $ (a menos de 2% do preço, está perto).\n- PL: 20 € investidos, 11,77 $, praticamente igual ao preço de compra (11,76 $), stop em 11,28 $.\n- ANT: 12,5 € investidos, 118,67 $, stop em 108 $. Há um aviso: a lista de trades mostra uma venda da ANT às 18:01, mas a carteira ainda a conta como aberta. Confirma com /carteira.\n\n🧭 Leitura: o total está ligeiramente abaixo do início, sobretudo por comissões e pela perda do BTC de manhã (−1,89 €). O dia correu bem, com muitos ganhos pequenos e nenhuma perda grande. Os futuros do Nasdaq estão em +1,6% e o petróleo cai 5,8%. Não pesquisei notícias, porque o pedido era só o estado da carteira. Sobre a ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está com RSI 72 e só 16 dias de bolsa. O lock-up acaba por volta de maio de 2027.\n\n🛠 O que faria: não fazer nada. As ações fecham às 21:00 e o bot fecha as automáticas às 20:50. Não vale a pena abrir novas posições a esta hora com o medo em alta (VIX 23). Se quiseres proteger o ganho da CORT, o stop em 73 $ já está perto do preço.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-11T20:30+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "Não tenho os números da conta CFD no contexto, por isso não consigo dar-te o valor exato. Escreve /cfd para veres o resultado real de hoje.\n\n📊 Pelas contas que consigo fazer com os trades automáticos de hoje, em dinheiro simulado normal o dia ficou perto de zero. As vendas fecharam com VSEC +0,64 €, SOXL +0,12 €, AGLT +0,16 €, NBIS +0,07 € e CORT −0,93 €. A PL, ainda aberta, está cerca de −0,2 € (11,62 $ contra 11,76 $ de compra).\n\n🧭 Leitura: com alavancagem ×5 nas ações, tudo isto multiplica por cerca de 5. Os pequenos ganhos ficam em cerca de +3 € no total, mas a perda da CORT passa a cerca de −4,6 €. A PL aberta pesaria cerca de −1 €. O resultado provável é ligeiramente negativo ou à volta de zero, antes das taxas do CFD. Se a conta CFD também copiou o BTC de manhã (−1,89 € no normal), com ×2 isso seriam cerca de −3,8 €, e aí o dia seria claramente negativo. Isto é só uma estimativa, não sei se a conta copiou exatamente estes trades.\n\nA lição é que a alavancagem não dá mais lucro, só aumenta o tamanho de cada resultado. Um único trade mau, como a CORT, apaga vários ganhos pequenos.\n\n🛠 O que faria: não fazer nada. As ações fecham às 21:00 e o bot fecha as automáticas às 20:50. Mantém o stop da PL em 11,28 $ e confirma o número final em /cfd.\n\nConfiança: baixa (faltam os dados da conta CFD)."
   }
  ],
  "marks": {
@@ -1199,7 +1203,7 @@
   },
   "CIFR": {
    "d": "2026-12-11",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 1797000310.0809724
   },
   "JBS": {
@@ -1874,7 +1878,7 @@
   },
   "WULF": {
    "d": "2026-12-11",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "RIOT": {
@@ -2558,6 +2562,16 @@
    "acc": 0
   },
   "KRMN": {
+   "d": "2026-12-11",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AR": {
+   "d": "2026-12-11",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NOV": {
    "d": "2026-12-11",
    "lvl": 0,
    "acc": 0
