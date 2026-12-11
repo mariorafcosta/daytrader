@@ -1071,7 +1071,7 @@ def auto_open(state, sym, kind, why, strategy, stop_pct, trail_now):
 
 
 def check_scoreboard(state):
-    """21:05 — placar do dia: as 4 formas de jogar lado a lado."""
+    """21:05 — placar do dia: as 4 formas de jogar lado a lado, com o total da semana."""
     t = now_local()
     if t.weekday() >= 5 or (t.hour, t.minute) < (21, 5) or t.hour >= 23:
         return
@@ -1081,30 +1081,45 @@ def check_scoreboard(state):
     a["score_done"] = True
     day = t.date().isoformat()
     p = state["paper"]
-    sells = [x for x in p["trades"] if x["side"] == "venda" and x["t"].startswith(day)]
+    all_sells = [x for x in p["trades"] if x["side"] == "venda"]
     buys = [x for x in p["trades"] if x["side"] == "compra" and x["t"].startswith(day) and x.get("auto")]
 
-    def line(label, xs):
-        if not xs:
-            return f"{label}: sem jogadas"
-        tot = sum(x["pnl"] for x in xs)
-        return f"{label}: {len(xs)} fechos · {sum(1 for x in xs if x['pnl'] > 0)} ganhos · <b>{money(tot)}</b>"
+    # (rótulo da linha, nome curto, todos os fechos desde o início do teste)
+    strategies = [
+        ("🤖 Aceleração", "aceleração", [x for x in all_sells if x.get("auto") in ("acel", True)]),
+        ("🎯 Gap de resultados", "gap", [x for x in all_sells if x.get("auto") == "gap"]),
+        ("⚡ Conta rápida", "rápida", fast_acct(state)["trades"]),
+        ("📈 CFD ×5/×2", "CFD", cfd_acct(state)["trades"]),
+        ("👤 Tu (manual)", None, [x for x in all_sells if not x.get("auto")]),
+    ]
 
-    rows = [line("🤖 Aceleração", [x for x in sells if x.get("auto") in ("acel", True)]),
-            line("🎯 Gap de resultados", [x for x in sells if x.get("auto") == "gap"]),
-            line("⚡ Conta rápida", [x for x in fast_acct(state)["trades"] if x["t"].startswith(day)]),
-            line("📈 CFD ×5/×2", [x for x in cfd_acct(state)["trades"] if x["t"].startswith(day)]),
-            line("👤 Tu (manual)", [x for x in sells if not x.get("auto")])]
+    def line(label, today, week):
+        # cada conta começou num dia diferente: mostra desde quando conta o total
+        since = min(x["t"][:10] for x in week)[8:10] + "/" + min(x["t"][:10] for x in week)[5:7] if week else ""
+        wk = (f" · desde {since}: {len(week)} fechos, <b>{money(sum(x['pnl'] for x in week))}</b>"
+              if week else "")
+        if not today:
+            return f"{label}: hoje sem jogadas{wk}"
+        tot = sum(x["pnl"] for x in today)
+        return (f"{label}: hoje {len(today)} fechos · {sum(1 for x in today if x['pnl'] > 0)} ganhos · "
+                f"<b>{money(tot)}</b>{wk}")
+
+    rows, day_res, week_res = [], [], []
+    for label, short, week in strategies:
+        today = [x for x in week if x["t"].startswith(day)]
+        rows.append(line(label, today, week))
+        if short and today:
+            day_res.append((short, sum(x["pnl"] for x in today)))
+        if short and week:
+            week_res.append((short, sum(x["pnl"] for x in week)))
     total, _ = portfolio_value(state)
-    best = max(((lbl, sum(x["pnl"] for x in xs)) for lbl, xs in (
-        ("aceleração", [x for x in sells if x.get("auto") in ("acel", True)]),
-        ("gap", [x for x in sells if x.get("auto") == "gap"]),
-        ("rápida", [x for x in fast_acct(state)["trades"] if x["t"].startswith(day)]),
-        ("CFD", [x for x in cfd_acct(state)["trades"] if x["t"].startswith(day)])) if xs),
-        key=lambda kv: kv[1], default=None)
+    best = max(day_res, key=lambda kv: kv[1], default=None)
+    best_wk = max(week_res, key=lambda kv: kv[1], default=None)
     send("🏆 <b>Placar do dia</b>\n" + "\n".join(rows)
          + f"\n\nCompras automáticas hoje: {len(buys)}"
          + (f"\nVencedora do dia: <b>{best[0]}</b>" if best else "")
+         + (f" · no total: <b>{best_wk[0]}</b> (atenção: nem todas começaram no mesmo dia)"
+            if best_wk else "")
          + f"\nCarteira: {money(total)} ({pct_str(pct(total, START_CASH))}) · "
            f"CFD: {money(cfd_value(state))} · Rápida: {money(fast_value(state))}"
          + "\n<i>Um dia não prova nada; o que conta é o total no dia 14 (/relatorio).</i>")
