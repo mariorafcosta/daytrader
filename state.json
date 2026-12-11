@@ -627,7 +627,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-10",
-  "pre": "2026-12-10"
+  "pre": "2026-12-11"
  },
  "auto": {
   "on": true,
@@ -639,47 +639,55 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-10",
+  "dia": "2026-12-11",
   "saltos": [
    {
-    "sym": "MBX",
-    "chg": 62.87,
-    "price": 79.79
-   },
-   {
-    "sym": "AVAV",
-    "chg": 32.47,
-    "price": 138.62
-   },
-   {
-    "sym": "CHWY",
-    "chg": 27.22,
-    "price": 26.17
-   },
-   {
-    "sym": "MOD",
-    "chg": 23.08,
-    "price": 251.78
-   },
-   {
-    "sym": "NAVN",
-    "chg": 14.78,
-    "price": 33.0
-   },
-   {
     "sym": "BIRK",
-    "chg": -13.08,
-    "price": 27.935
+    "chg": -23.85,
+    "price": 24.75,
+    "resultados": false
    },
    {
-    "sym": "KRMN",
-    "chg": 12.93,
-    "price": 34.5
+    "sym": "UEC",
+    "chg": -14.33,
+    "price": 5.14,
+    "resultados": false
    },
    {
-    "sym": "VAC",
-    "chg": 12.5,
-    "price": 122.835
+    "sym": "SOXL",
+    "chg": -13.25,
+    "price": 31.2723,
+    "resultados": false
+   },
+   {
+    "sym": "POWL",
+    "chg": -12.79,
+    "price": 146.0,
+    "resultados": false
+   },
+   {
+    "sym": "VKTX",
+    "chg": 12.25,
+    "price": 39.23,
+    "resultados": false
+   },
+   {
+    "sym": "INIO",
+    "chg": -11.83,
+    "price": 12.9,
+    "resultados": false
+   },
+   {
+    "sym": "CIEN",
+    "chg": -11.64,
+    "price": 233.5,
+    "resultados": false
+   },
+   {
+    "sym": "TEM",
+    "chg": -11.63,
+    "price": 55.01,
+    "resultados": false
    }
   ]
  }
