@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427270,
+ "tg_offset": 147427274,
  "last_summary": "2026-12-11",
  "alerts": {
   "BTC": {
@@ -109,10 +109,10 @@
     "qty": 1.8322814269238148,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 11.26225,
+    "stop": 11.28125,
     "auto": "acel",
     "entry": 11.760000228881836,
-    "peak": 11.855,
+    "peak": 11.875,
     "opened": 1797009101,
     "trail_after_half": false
    }
@@ -461,14 +461,8 @@
   ],
   "final_sent": false,
   "fast": {
-   "cash": 190.3271265151049,
+   "cash": 210.52437898830163,
    "positions": {
-    "SOXL": {
-     "amount": 20.0,
-     "entry": 34.1796989440918,
-     "kind": "stock",
-     "opened": 1797006643
-    },
     "PL": {
      "amount": 20.0,
      "entry": 11.760000228881836,
@@ -511,6 +505,12 @@
      "t": "2026-12-11T16:45+00:00",
      "sym": "SNDK",
      "pnl": 0.2516604162556271,
+     "why": "2 h"
+    },
+    {
+     "t": "2026-12-11T18:31+00:00",
+     "sym": "SOXL",
+     "pnl": 0.19725247319671385,
      "why": "2 h"
     }
    ]
@@ -581,18 +581,6 @@
  },
  "pending_wake": [],
  "wakes": [
-  {
-   "ts": 1796743873,
-   "kind": "evento"
-  },
-  {
-   "ts": 1796748055,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796751656,
-   "kind": "evento"
-  },
   {
    "ts": 1796761894,
    "kind": "pedido"
@@ -692,16 +680,13 @@
   {
    "ts": 1797003057,
    "kind": "evento"
+  },
+  {
+   "ts": 1797014058,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-10T21:16+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📉 Fecho do dia: dia vermelho. BTC 44 091 € (−4,5% em 24h), SOL −3,9%, ETH −1,9%. Nas ações, MSTR −8,2%, AMD −7,0%, COIN −6,4%, NVDA −5,5%, PLTR −4,0% e ANT −2,1%. Os futuros do Nasdaq estão em −3,3% e os do S&P 500 em −3,0%. O medo cripto está em 5 e o VIX em 26,4.\n\n🧭 Leitura: pesquisei a causa da queda dos futuros e não a encontrei. Só apareceram notícias antigas de vendas em IA e chips, sem nada de hoje. É venda geral de risco, que atinge cripto e tecnológicas ao mesmo tempo. O ouro também cai 2,3%, por isso não é fuga para um refúgio. A China não explica: trégua comercial prorrogada, Hang Seng −0,6%, Xangai +0,4%. Com futuros assim, amanhã a abertura americana pode ser dura.\n\n📒 Trades de hoje: às 18:38 vendeste DNTH, SOL, ETH e BTC, todos com perdas pequenas (cerca de −2,5 € no total). Foi disciplinado: cortaste antes de a queda se agravar e a perda ficou limitada. O balanço do teste é 0 ganhos e 7 perdas, e as comissões já somam 1,43 €. Comprar a ETH ontem, com tendência de descida, foi o erro. Lição: com medo extremo, o preço pode continuar a cair. Esperar por confirmação custa menos do que comprar cedo. A lista de posições mostra ainda o BTC, apesar de teres vendido às 18:38. Confirma com /carteira.\n\n🛠 O que faria: não fazer nada. Tens 145 € livres, mas não compres a apanhar a queda. A ANT tem stop em 108 $ (7% abaixo) e mantém-se. Se o BTC ainda estiver aí, o stop em 42 700 € fica.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Tem só 15 dias de bolsa, é muito volátil e o lock-up acaba por volta de maio de 2027. Não a recomendo.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-10T22:21+00:00",
    "motivos": [
@@ -729,6 +714,13 @@
     "SOXL mexeu +4,3% numa hora"
    ],
    "texto": "📈 SOXL subiu 4,3% numa hora e está +7,2% no dia, a 32,77 $. Na pré-abertura estava em −13%, por isso é uma recuperação depois de cair 15,7% ontem. AMD +2,7% e ANT +2,4% na última hora. O Nasdaq futuro está em +0,2%, mas o petróleo cai 6,9%. As companhias aéreas disparam: ULCC +15%, ALK +14%, UAL +10,6%.\n\n🧭 Leitura: pesquisei e não encontrei notícia de hoje que explique o salto da SOXL. Parece um ressalto técnico depois de uma queda forte, não uma mudança de tendência. A SOXL é ×3 e as regras dão \"não comprar\" (tendência descendente). As aéreas sobem provavelmente porque o petróleo cai, que é o seu maior custo. Não consegui confirmar isso em notícias, por isso não sugiro correr atrás delas. Depois de +10 a +15% num dia, o risco de devolver parte é alto. As 5 posições automáticas abertas às 14:45 estão perto do preço de compra, e os stops estão colocados. A VSEC subiu cerca de 3% e a SNDK cerca de 2,5%. Não vejo razão para vender nenhuma já. Tenho conflito de interesses com a ANT, por ser feita pela Anthropic, por isso sou cético. Está com RSI 72 (sobrecomprada), tem só 16 dias de bolsa e o lock-up acaba por volta de maio de 2027. Mantém o stop em 108 $.\n\n🛠 O que faria: não fazer nada. Tens 93 € livres, mas hoje há medo (VIX 25) e a recuperação da SOXL pode desfazer-se. Se quiseres comprar algo, espera por uma recuperação que se mantenha acima do máximo da manhã.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-11T18:34+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "📊 Placard (dia 4 de 7)\nValor total: 247,44 € (−2,56 €, −1,0% desde os 250 €). Saldo livre: 194,74 €. Em 16 trades fechados tens 8 ganhos e 8 perdas, e já pagaste 2,11 € em comissões. Hoje as vendas automáticas fecharam todas no verde (BLLN, VSEC, SOXL, AGLT, NBIS), com ganhos pequenos de 0,07 a 0,64 €.\n\nPosições abertas:\n- CORT: 20 € investidos, 74,41 $, stop em 73,00 $ (a menos de 2% do preço, está perto).\n- PL: 20 € investidos, 11,77 $, praticamente igual ao preço de compra (11,76 $), stop em 11,28 $.\n- ANT: 12,5 € investidos, 118,67 $, stop em 108 $. Há um aviso: a lista de trades mostra uma venda da ANT às 18:01, mas a carteira ainda a conta como aberta. Confirma com /carteira.\n\n🧭 Leitura: o total está ligeiramente abaixo do início, sobretudo por comissões e pela perda do BTC de manhã (−1,89 €). O dia correu bem, com muitos ganhos pequenos e nenhuma perda grande. Os futuros do Nasdaq estão em +1,6% e o petróleo cai 5,8%. Não pesquisei notícias, porque o pedido era só o estado da carteira. Sobre a ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está com RSI 72 e só 16 dias de bolsa. O lock-up acaba por volta de maio de 2027.\n\n🛠 O que faria: não fazer nada. As ações fecham às 21:00 e o bot fecha as automáticas às 20:50. Não vale a pena abrir novas posições a esta hora com o medo em alta (VIX 23). Se quiseres proteger o ganho da CORT, o stop em 73 $ já está perto do preço.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2487,6 +2479,11 @@
    "acc": 0
   },
   "RNG": {
+   "d": "2026-12-11",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ITUB": {
    "d": "2026-12-11",
    "lvl": 0,
    "acc": 0
