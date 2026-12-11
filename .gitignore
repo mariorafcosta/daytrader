@@ -4,3 +4,5 @@ __pycache__/
 .wake
 CLAUDE.local.md
 servidor/segredos.ps1
+simulador_cache/
+simulador_resultado.txt
