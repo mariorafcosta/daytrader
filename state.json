@@ -1,10 +1,10 @@
 {
- "tg_offset": 147427278,
+ "tg_offset": 147427279,
  "last_summary": "2026-12-12",
  "alerts": {
   "BTC": {
    "brk_dn": 1796999874,
-   "brk_up": 1797038648
+   "brk_up": 1797066776
   },
   "ETH": {
    "brk_dn": 1796999813,
@@ -948,6 +948,12 @@
    "sym": "BTC",
    "v": "esperar",
    "price": 43403.4
+  },
+  {
+   "ts": 1797066797,
+   "sym": "BTC",
+   "v": "esperar",
+   "price": 44322.1
   }
  ],
  "radar_marks": {
