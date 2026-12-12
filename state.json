@@ -583,30 +583,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1796799768,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796801269,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796810332,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796818178,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796826233,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796826814,
-   "kind": "evento"
-  },
-  {
    "ts": 1796827264,
    "kind": "agendado"
   },
@@ -677,16 +653,13 @@
   {
    "ts": 1797058857,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797086445,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-11T15:31+00:00",
-   "motivos": [
-    "SOXL mexeu +4,3% numa hora"
-   ],
-   "texto": "📈 SOXL subiu 4,3% numa hora e está +7,2% no dia, a 32,77 $. Na pré-abertura estava em −13%, por isso é uma recuperação depois de cair 15,7% ontem. AMD +2,7% e ANT +2,4% na última hora. O Nasdaq futuro está em +0,2%, mas o petróleo cai 6,9%. As companhias aéreas disparam: ULCC +15%, ALK +14%, UAL +10,6%.\n\n🧭 Leitura: pesquisei e não encontrei notícia de hoje que explique o salto da SOXL. Parece um ressalto técnico depois de uma queda forte, não uma mudança de tendência. A SOXL é ×3 e as regras dão \"não comprar\" (tendência descendente). As aéreas sobem provavelmente porque o petróleo cai, que é o seu maior custo. Não consegui confirmar isso em notícias, por isso não sugiro correr atrás delas. Depois de +10 a +15% num dia, o risco de devolver parte é alto. As 5 posições automáticas abertas às 14:45 estão perto do preço de compra, e os stops estão colocados. A VSEC subiu cerca de 3% e a SNDK cerca de 2,5%. Não vejo razão para vender nenhuma já. Tenho conflito de interesses com a ANT, por ser feita pela Anthropic, por isso sou cético. Está com RSI 72 (sobrecomprada), tem só 16 dias de bolsa e o lock-up acaba por volta de maio de 2027. Mantém o stop em 108 $.\n\n🛠 O que faria: não fazer nada. Tens 93 € livres, mas hoje há medo (VIX 25) e a recuperação da SOXL pode desfazer-se. Se quiseres comprar algo, espera por uma recuperação que se mantenha acima do máximo da manhã.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-11T18:34+00:00",
    "motivos": [
@@ -714,6 +687,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Sábado, as ações estão fechadas até segunda às 14:30. A carteira vale 247,22 € e tens 233,73 € livres. O BTC está nos 44 143 € (+1,6% em 24h) e o ETH nos 1 356 € (+1,0%). O medo no cripto é extremo (índice 7). A AVAX subiu 5,9% para 5,48 €. Futuros do Nasdaq +1,2% e petróleo −6,1%.\n\n🧭 Leitura: pesquisei a AVAX e o petróleo e não encontrei notícia de dezembro que explique estes movimentos. Por isso não sei a causa. A AVAX continua abaixo das médias de 20 e 50 dias e a subida de 10,5% em 7 dias pode ser só um salto técnico. A PEPE tem preço 0,00 por causa dos decimais, e a DOT não tem notícia própria. Com medo extremo as entradas podem ficar mais baratas, mas a tendência de fundo ainda é negativa. A ANT subiu 4,8% (RSI 73, só 16 dias de bolsa). Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora.\n\n🛠 O que faria: não fazer nada, porque não há razão clara para comprar. Como a ANT está esticada, aperta o stop, que continua em 108 $: /stop ANT 114\n\nConfiança: média.\n\n🌏 China e Ásia: a noite foi fraca. O Hang Seng caiu 0,9% e Xangai 0,7%. O Nikkei caiu 3,8% e a Austrália 2,4%. As notícias falam de esperanças de novos estímulos em Pequim a diminuir (o minério caiu) e de tensão com Bruxelas por causa do novo plano comercial. Não vi nada de cripto, chips ou Tesla em particular. Impacto concreto: ligeiro peso no apetite pelo risco na abertura de segunda. O futuro do Nasdaq positivo contraria isso, por isso não tiro conclusões."
+  },
+  {
+   "quando": "2026-12-12T14:40+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Hoje é sábado e Wall Street não abriu. Abre segunda às 14:30, por isso não há abertura para analisar. Os valores das ações são os do fecho de sexta, e os futuros do Nasdaq (+1,2%) também não são de uma sessão ativa.\n\nO que mexe agora é o cripto, que negoceia todo o fim de semana. O BTC está nos 44 619 € (+5,0% em 24h) e o ETH nos 1 366 € (+3,9%). A AVAX subiu 5,0% para 5,41 € e a PEPE 4,9%. O índice de medo no cripto está em 7, medo extremo. Na sexta, a VKTX fechou −5,6% e a ANT subiu 4,8%.\n\n🧭 Leitura: não pesquisei notícias, porque sem sessão aberta não há movimento de abertura a explicar. Por isso não conheço a causa da subida do cripto. Com medo extremo, subidas de 4 a 5% num dia podem ser só ressaltos e podem desfazer-se. A AVAX continua abaixo das médias de 20 e 50 dias. A ANT tem RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora.\n\n🛠 O que faria: não fazer nada. Não há candidata clara a compra, e correr atrás de um salto de fim de semana é arriscado. A ANT continua com o stop em 108 $, longe do preço de 121,64 $. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -732,7 +712,7 @@
  "slots_done": {
   "21:15": "2026-12-11",
   "07:00": "2026-12-12",
-  "14:40": "2026-12-11"
+  "14:40": "2026-12-12"
  },
  "day_start": {
   "date": "2026-12-12",
