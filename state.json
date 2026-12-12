@@ -583,18 +583,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1796827264,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1796848978,
-   "kind": "evento"
-  },
-  {
-   "ts": 1796850934,
-   "kind": "agendado"
-  },
-  {
    "ts": 1796886051,
    "kind": "agendado"
   },
@@ -657,16 +645,13 @@
   {
    "ts": 1797086445,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797110164,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-11T18:34+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "📊 Placard (dia 4 de 7)\nValor total: 247,44 € (−2,56 €, −1,0% desde os 250 €). Saldo livre: 194,74 €. Em 16 trades fechados tens 8 ganhos e 8 perdas, e já pagaste 2,11 € em comissões. Hoje as vendas automáticas fecharam todas no verde (BLLN, VSEC, SOXL, AGLT, NBIS), com ganhos pequenos de 0,07 a 0,64 €.\n\nPosições abertas:\n- CORT: 20 € investidos, 74,41 $, stop em 73,00 $ (a menos de 2% do preço, está perto).\n- PL: 20 € investidos, 11,77 $, praticamente igual ao preço de compra (11,76 $), stop em 11,28 $.\n- ANT: 12,5 € investidos, 118,67 $, stop em 108 $. Há um aviso: a lista de trades mostra uma venda da ANT às 18:01, mas a carteira ainda a conta como aberta. Confirma com /carteira.\n\n🧭 Leitura: o total está ligeiramente abaixo do início, sobretudo por comissões e pela perda do BTC de manhã (−1,89 €). O dia correu bem, com muitos ganhos pequenos e nenhuma perda grande. Os futuros do Nasdaq estão em +1,6% e o petróleo cai 5,8%. Não pesquisei notícias, porque o pedido era só o estado da carteira. Sobre a ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está com RSI 72 e só 16 dias de bolsa. O lock-up acaba por volta de maio de 2027.\n\n🛠 O que faria: não fazer nada. As ações fecham às 21:00 e o bot fecha as automáticas às 20:50. Não vale a pena abrir novas posições a esta hora com o medo em alta (VIX 23). Se quiseres proteger o ganho da CORT, o stop em 73 $ já está perto do preço.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-11T20:30+00:00",
    "motivos": [
@@ -694,6 +679,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Hoje é sábado e Wall Street não abriu. Abre segunda às 14:30, por isso não há abertura para analisar. Os valores das ações são os do fecho de sexta, e os futuros do Nasdaq (+1,2%) também não são de uma sessão ativa.\n\nO que mexe agora é o cripto, que negoceia todo o fim de semana. O BTC está nos 44 619 € (+5,0% em 24h) e o ETH nos 1 366 € (+3,9%). A AVAX subiu 5,0% para 5,41 € e a PEPE 4,9%. O índice de medo no cripto está em 7, medo extremo. Na sexta, a VKTX fechou −5,6% e a ANT subiu 4,8%.\n\n🧭 Leitura: não pesquisei notícias, porque sem sessão aberta não há movimento de abertura a explicar. Por isso não conheço a causa da subida do cripto. Com medo extremo, subidas de 4 a 5% num dia podem ser só ressaltos e podem desfazer-se. A AVAX continua abaixo das médias de 20 e 50 dias. A ANT tem RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora.\n\n🛠 O que faria: não fazer nada. Não há candidata clara a compra, e correr atrás de um salto de fim de semana é arriscado. A ANT continua com o stop em 108 $, longe do preço de 121,64 $. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-12T21:16+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Fecho de sábado: sem sessão e sem trades hoje. A carteira vale 247,22 € (−1,1% desde o início), com 233,73 € livres. O BTC está nos 44 420 € (+2,5% em 24h) e o índice de medo no cripto continua em 7. Ontem a SOXL fechou +10,4%, a ANT +4,8% e a VKTX −5,6%.\n\n🧭 Balanço dos trades de sexta: 18 fechados, 8 ganhos e 10 perdas, com 2,16 € de comissões. As compras automáticas deram lucros pequenos (SOXL +0,12 €, AGLT +0,16 €, NBIS +0,07 €). A CORT perdeu 0,93 €, a maior perda do dia. Boa disciplina: posições pequenas, e a tua venda parcial da ANT rendeu +1,6 € no total. Aprendizagem: com tantas perdas e comissões, o modo automático vive de ganhos pequenos e só compensa se as perdas ficarem controladas.\n\nPara segunda: os futuros do Nasdaq (+1,2%) e do petróleo (−5,8%) têm pouca liquidez ao fim de semana, por isso não valem como sinal. A SOXL é um ETF ×3, e depois de +10% o risco de devolver parte é alto. A ANT tem RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético.\n\n🛠 O que faria: não fazer nada até à abertura de segunda e não correr atrás da SOXL. A ANT ainda tem o stop em 108 $, a 11% do preço. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -710,7 +702,7 @@
   "SOXL:24h": 1797004557
  },
  "slots_done": {
-  "21:15": "2026-12-11",
+  "21:15": "2026-12-12",
   "07:00": "2026-12-12",
   "14:40": "2026-12-12"
  },
