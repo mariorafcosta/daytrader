@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427278,
- "last_summary": "2026-12-11",
+ "last_summary": "2026-12-12",
  "alerts": {
   "BTC": {
    "brk_dn": 1796999874,
@@ -583,22 +583,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1796764864,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1796768139,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796771868,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796799627,
-   "kind": "agendado"
-  },
-  {
    "ts": 1796799768,
    "kind": "pedido"
   },
@@ -689,16 +673,13 @@
   {
    "ts": 1797023735,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797058857,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-11T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📉 Wall Street abriu há 10 minutos com ligeira queda nas grandes e queda maior nas mais arriscadas.\nTSLA 346,35 $ (−0,4%), NVDA 124,78 $ (−0,6%), AMD 404,72 $ (−0,6%), ANT 115,11 $ (−0,8%), PLTR −2,8%, COIN −2,4%, MSTR −3,4%. Pior: CRWV −5,7%, IONQ −5,3%, SMCI −3,7%. Os futuros do Nasdaq estão em +0,4%, mas o petróleo cai 5,8%. O BTC está em 42 607 € (−4,4%), e o teu stop em 42 700 € vendeu-o às 14:37, com perda de 1,89 €.\n\n🧭 Leitura: a pré-abertura mostrava a VKTX a +12%. Agora está em 40,54 $, perto do início da sessão, e o salto foi-se desfazendo. Pesquisei a causa e só encontrei notícias antigas, de setembro (dados do VK2735). Não sei porque mexeu esta semana. Com RSI 84 e sem razão clara, não sugiro. Ontem o SOXL já tinha caído 15%, e o medo continua (VIX 26, cripto em 5). De noite a Ásia caiu (Nikkei −3,8%), por receios com tecnologia e IA, não por causa de Pequim. Os primeiros 30 minutos são os mais voláteis.\n\n🛠 O que faria: não fazer nada. Hoje não vejo boas candidatas. Se quiseres observar, espera até às 15:10 e vê se algo segura acima do máximo dos primeiros 30 minutos. Mantém o stop da ANT em 108 $. Tenho conflito de interesses com a ANT, por ser feito pela Anthropic, por isso sou cético. Tem só 16 dias de bolsa e o lock-up termina por volta de maio de 2027. Tens 193 € livres, sem pressa.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-11T15:31+00:00",
    "motivos": [
@@ -726,6 +707,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Fecho do dia 4 de 7. A carteira vale 247,22 € (−2,78 €, −1,1% desde os 250 €). Tens 233,73 € livres. Hoje as vendas automáticas ficaram quase todas no verde com ganhos pequenos. A exceção foi a CORT, com −0,93 €. A PL fechou a −0,08 €. Nos 18 trades fechados tens 8 ganhos e 10 perdas, e já pagaste 2,16 € em comissões.\n\nMercado: o Nasdaq futuro está +1,1% e o petróleo −5,9%. Na Ásia o Nikkei caiu 3,8% e a Austrália 2,3%, com receios no setor tecnológico. Não encontrei notícia específica que explique a VKTX. Fechou −5,6%, depois de estar +12% na pré-abertura. O salto desfez-se, o que é um mau sinal. O cripto está em medo extremo (5). A PEPE e a DOT não têm notícia própria. O preço da PEPE aparece como 0,00 por causa dos decimais.\n\n🧭 Leitura: o resultado do dia é pequeno e disciplinado, sem perdas grandes. A lição da CORT é que um trade mau apaga vários ganhos de 0,1 a 0,2 €. A ANT subiu 4,8% com RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O lock-up acaba por volta de maio de 2027. Aviso: a lista mostra a ANT vendida às 18:01, mas a carteira ainda a tem aberta. Confirma com /carteira.\n\n🛠 O que faria: não fazer nada. A bolsa está fechada e não há razão clara para comprar PEPE, DOT ou VKTX. Se mantiveres a ANT, aperta o stop para proteger o ganho: /stop ANT 112\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-12T07:01+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Sábado, as ações estão fechadas até segunda às 14:30. A carteira vale 247,22 € e tens 233,73 € livres. O BTC está nos 44 143 € (+1,6% em 24h) e o ETH nos 1 356 € (+1,0%). O medo no cripto é extremo (índice 7). A AVAX subiu 5,9% para 5,48 €. Futuros do Nasdaq +1,2% e petróleo −6,1%.\n\n🧭 Leitura: pesquisei a AVAX e o petróleo e não encontrei notícia de dezembro que explique estes movimentos. Por isso não sei a causa. A AVAX continua abaixo das médias de 20 e 50 dias e a subida de 10,5% em 7 dias pode ser só um salto técnico. A PEPE tem preço 0,00 por causa dos decimais, e a DOT não tem notícia própria. Com medo extremo as entradas podem ficar mais baratas, mas a tendência de fundo ainda é negativa. A ANT subiu 4,8% (RSI 73, só 16 dias de bolsa). Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora.\n\n🛠 O que faria: não fazer nada, porque não há razão clara para comprar. Como a ANT está esticada, aperta o stop, que continua em 108 $: /stop ANT 114\n\nConfiança: média.\n\n🌏 China e Ásia: a noite foi fraca. O Hang Seng caiu 0,9% e Xangai 0,7%. O Nikkei caiu 3,8% e a Austrália 2,4%. As notícias falam de esperanças de novos estímulos em Pequim a diminuir (o minério caiu) e de tensão com Bruxelas por causa do novo plano comercial. Não vi nada de cripto, chips ou Tesla em particular. Impacto concreto: ligeiro peso no apetite pelo risco na abertura de segunda. O futuro do Nasdaq positivo contraria isso, por isso não tiro conclusões."
   }
  ],
  "marks": {
@@ -743,12 +731,12 @@
  },
  "slots_done": {
   "21:15": "2026-12-11",
-  "07:00": "2026-12-11",
+  "07:00": "2026-12-12",
   "14:40": "2026-12-11"
  },
  "day_start": {
-  "date": "2026-12-11",
-  "equity": 246.08232428511343
+  "date": "2026-12-12",
+  "equity": 247.21673358908697
  },
  "opinions": [
   {
