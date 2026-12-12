@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427279,
+ "tg_offset": 147427280,
  "last_summary": "2026-12-12",
  "alerts": {
   "BTC": {
@@ -13,7 +13,7 @@
   },
   "SOL": {
    "brk_dn": 1796999813,
-   "brk_up": 1797050762
+   "brk_up": 1797074129
   },
   "XRP": {
    "brk_up": 1796820595,
@@ -954,6 +954,12 @@
    "sym": "BTC",
    "v": "esperar",
    "price": 44322.1
+  },
+  {
+   "ts": 1797074206,
+   "sym": "SOL",
+   "v": "esperar",
+   "price": 53.9
   }
  ],
  "radar_marks": {
