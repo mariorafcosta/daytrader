@@ -583,22 +583,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1796886051,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1796886285,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796907181,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1796913670,
-   "kind": "agendado"
-  },
-  {
    "ts": 1796916868,
    "kind": "evento"
   },
@@ -653,16 +637,13 @@
   {
    "ts": 1797145240,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797172877,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-11T21:16+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho do dia 4 de 7. A carteira vale 247,22 € (−2,78 €, −1,1% desde os 250 €). Tens 233,73 € livres. Hoje as vendas automáticas ficaram quase todas no verde com ganhos pequenos. A exceção foi a CORT, com −0,93 €. A PL fechou a −0,08 €. Nos 18 trades fechados tens 8 ganhos e 10 perdas, e já pagaste 2,16 € em comissões.\n\nMercado: o Nasdaq futuro está +1,1% e o petróleo −5,9%. Na Ásia o Nikkei caiu 3,8% e a Austrália 2,3%, com receios no setor tecnológico. Não encontrei notícia específica que explique a VKTX. Fechou −5,6%, depois de estar +12% na pré-abertura. O salto desfez-se, o que é um mau sinal. O cripto está em medo extremo (5). A PEPE e a DOT não têm notícia própria. O preço da PEPE aparece como 0,00 por causa dos decimais.\n\n🧭 Leitura: o resultado do dia é pequeno e disciplinado, sem perdas grandes. A lição da CORT é que um trade mau apaga vários ganhos de 0,1 a 0,2 €. A ANT subiu 4,8% com RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O lock-up acaba por volta de maio de 2027. Aviso: a lista mostra a ANT vendida às 18:01, mas a carteira ainda a tem aberta. Confirma com /carteira.\n\n🛠 O que faria: não fazer nada. A bolsa está fechada e não há razão clara para comprar PEPE, DOT ou VKTX. Se mantiveres a ANT, aperta o stop para proteger o ganho: /stop ANT 112\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-12T07:01+00:00",
    "motivos": [
@@ -690,6 +671,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "☀️ Domingo, Wall Street fechada. Os valores das ações são os do fecho de sexta, e o cripto está calmo. O BTC está nos 44 812 € (+1,6% em 24h) e o ETH nos 1 376 € (+1,5%). O medo no cripto continua em 7 (extremo). Na sexta, a SOXL subiu 10,4%, a ANT 4,8%, a CRWV caiu 7,2% e a VKTX 5,6%.\n\n🧭 Leitura: a CRWV está sob pressão desde 4/12, por dúvidas sobre a OpenAI e sobre o financiamento dos centros de dados. Nesta semana a CoreWeave também vendeu ações à Jane Street, o que dilui os acionistas. Não encontrei a causa dos −5,6% da VKTX nem dos −3,8% do Nikkei. Os futuros (Nasdaq +1,2%, petróleo −5,8%) negoceiam com pouca liquidez ao fim de semana, por isso não valem como sinal. A SOXL é um ETF ×3 e, depois de +10%, o risco de devolver parte é alto. A ANT tem RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora.\n\n🌏 China e Ásia: a noite foi de queda, com o Hang Seng a −0,9% e Xangai a −0,7%. Também caíram o Nikkei (−3,8%) e a Austrália (−2,4%), e não encontrei a causa. Nas notícias chinesas, só a de que Pequim convocou a GM por um projeto que barra carros chineses nos EUA tem ligação à tua lista, e é uma tensão comercial que pode pesar na TSLA. Para o cripto, não há notícia relevante da China. Hoje não mexe nos teus ativos, e a Ásia só volta a contar na segunda.\n\n🛠 O que faria: não fazer nada. Não há sessão de ações e correr atrás de saltos de fim de semana é arriscado. A ANT tem o stop em 108 $, a 11% do preço. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-13T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "🔔 Domingo: Wall Street está fechada, por isso não houve abertura. Os preços das ações são os do fecho de sexta e só voltam a mexer amanhã às 14:30.\n\n📊 O que há de novo: o BTC está nos 44 470 € (−0,4% em 24h) e o ETH nos 1 375 € (+0,6%). O medo no cripto continua em 7. O DOT subiu 2,5%, mas é um movimento pequeno e sem notícia que o explique. Os futuros do Nasdaq (+1,2%) e do petróleo (−5,8%) negoceiam com pouca liquidez ao fim de semana, por isso não os uso como sinal.\n\n🧭 Leitura: não há candidatas a compra hoje. Na sexta, os maiores saltos foram a SOXL (+10,4%), um ETF ×3 que tende a devolver parte depois de um dia assim, e a ANT (+4,8%). Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético quanto à ANT. Tem RSI 73 e só 16 dias de bolsa. A CRWV (−7,2%) e a VKTX (−5,6%) caíram sem que eu tenha encontrado uma razão nova para comprar. Não pesquisei notícias novas, porque nada mudou desde a análise das 07:00.\n\n🛠 O que faria: não fazer nada. Esperar pela abertura de segunda e, se houver gaps, não comprar nos primeiros 15 a 30 minutos. O stop da ANT continua nos 108 $. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -708,7 +696,7 @@
  "slots_done": {
   "21:15": "2026-12-12",
   "07:00": "2026-12-13",
-  "14:40": "2026-12-12"
+  "14:40": "2026-12-13"
  },
  "day_start": {
   "date": "2026-12-13",
