@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427285,
+ "tg_offset": 147427286,
  "last_summary": "2026-12-14",
  "alerts": {
   "BTC": {
@@ -920,6 +920,12 @@
    "sym": "SOL",
    "v": "esperar",
    "price": 53.9
+  },
+  {
+   "ts": 1797258065,
+   "sym": "SOXL",
+   "v": "evitar",
+   "price": 33.72999954223633
   }
  ],
  "radar_marks": {},
