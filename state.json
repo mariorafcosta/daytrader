@@ -926,7 +926,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-11",
-  "pre": "2026-12-11"
+  "pre": "2026-12-14"
  },
  "auto": {
   "on": true,
@@ -938,54 +938,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-11",
+  "dia": "2026-12-14",
   "saltos": [
    {
-    "sym": "BIRK",
-    "chg": -23.85,
-    "price": 24.75,
+    "sym": "GME",
+    "chg": -17.58,
+    "price": 20.7953,
     "resultados": false
    },
    {
-    "sym": "UEC",
-    "chg": -14.33,
-    "price": 5.14,
+    "sym": "ULCC",
+    "chg": 15.4,
+    "price": 9.29,
+    "resultados": false
+   },
+   {
+    "sym": "AGLT",
+    "chg": 14.08,
+    "price": 10.4152,
+    "resultados": false
+   },
+   {
+    "sym": "IREN",
+    "chg": -11.64,
+    "price": 12.1402,
+    "resultados": false
+   },
+   {
+    "sym": "ALK",
+    "chg": 11.52,
+    "price": 39.1,
     "resultados": false
    },
    {
     "sym": "SOXL",
-    "chg": -13.25,
-    "price": 31.2723,
+    "chg": 11.42,
+    "price": 34.05,
     "resultados": false
    },
    {
-    "sym": "POWL",
-    "chg": -12.79,
-    "price": 146.0,
+    "sym": "UAL",
+    "chg": 11.11,
+    "price": 113.5,
     "resultados": false
    },
    {
-    "sym": "VKTX",
-    "chg": 12.25,
-    "price": 39.23,
-    "resultados": false
-   },
-   {
-    "sym": "INIO",
-    "chg": -11.83,
-    "price": 12.9,
-    "resultados": false
-   },
-   {
-    "sym": "CIEN",
-    "chg": -11.64,
-    "price": 233.5,
-    "resultados": false
-   },
-   {
-    "sym": "TEM",
-    "chg": -11.63,
-    "price": 55.01,
+    "sym": "ALGT",
+    "chg": 10.68,
+    "price": 95.43,
     "resultados": false
    }
   ]
