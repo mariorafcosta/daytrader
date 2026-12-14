@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427315,
+ "tg_offset": 147427316,
  "last_summary": "2026-12-14",
  "alerts": {
   "BTC": {
@@ -3172,7 +3172,7 @@
    "MAAS",
    "BRVE"
   ],
-  "score_done": false,
+  "score_done": true,
   "gap_done": true,
   "cash_told": false
  },
