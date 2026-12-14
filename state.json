@@ -636,7 +636,7 @@
     "auto": "acel"
    }
   ],
-  "final_sent": false,
+  "final_sent": true,
   "fast": {
    "cash": 249.16201835158046,
    "positions": {},
