@@ -583,10 +583,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797000071,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797003057,
    "kind": "evento"
   },
@@ -637,16 +633,13 @@
   {
    "ts": 1797247195,
    "kind": "pedido"
+  },
+  {
+   "ts": 1797259274,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-13T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "🔔 Domingo: Wall Street está fechada, por isso não houve abertura. Os preços das ações são os do fecho de sexta e só voltam a mexer amanhã às 14:30.\n\n📊 O que há de novo: o BTC está nos 44 470 € (−0,4% em 24h) e o ETH nos 1 375 € (+0,6%). O medo no cripto continua em 7. O DOT subiu 2,5%, mas é um movimento pequeno e sem notícia que o explique. Os futuros do Nasdaq (+1,2%) e do petróleo (−5,8%) negoceiam com pouca liquidez ao fim de semana, por isso não os uso como sinal.\n\n🧭 Leitura: não há candidatas a compra hoje. Na sexta, os maiores saltos foram a SOXL (+10,4%), um ETF ×3 que tende a devolver parte depois de um dia assim, e a ANT (+4,8%). Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético quanto à ANT. Tem RSI 73 e só 16 dias de bolsa. A CRWV (−7,2%) e a VKTX (−5,6%) caíram sem que eu tenha encontrado uma razão nova para comprar. Não pesquisei notícias novas, porque nada mudou desde a análise das 07:00.\n\n🛠 O que faria: não fazer nada. Esperar pela abertura de segunda e, se houver gaps, não comprar nos primeiros 15 a 30 minutos. O stop da ANT continua nos 108 $. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-13T21:15+00:00",
    "motivos": [
@@ -674,6 +667,13 @@
     "Pedido do utilizador"
    ],
    "texto": "Respondo primeiro ao texto que colaste. Parece um post promocional e não é prova de nada.\n\n📊 O que diz o post: +1 575 $ em dezembro, 187 trades, 11 dias positivos em 13. Falta o essencial: o tamanho da conta (sem isso, 1 575 $ não diz nada), as comissões, o slippage e se o dinheiro é real ou simulado. Não há extratos nem auditoria. A secção final, com servidor Hetzner e a lista de ferramentas, lê-se como publicidade.\n\n🧭 A minha leitura:\n- A estrutura é razoável (stops por ATR, risco de 0,5–0,75% por trade, pausa por drawdown). Isso é uma boa prática, não é uma prova de lucro.\n- Perder só 2 dias em 13 é invulgar. Costuma indicar um período favorável ou uma amostra curta.\n- Hoje o BTC está em 43 563 € (−1,7% em 24h) e o medo cripto está em 6. Em tendência descendente, estratégias de tendência e momentum sofrem.\n- Os teus 18 trades de teste: 8 ganhos, 10 perdas e 2,16 € em comissões. Aprender disciplina e controlar o risco vale mais do que copiar um bot.\n\n🛠 O que faria: não fazer nada. Mantém a ANT com o stop em 114: /stop ANT 114. Wall Street só abre às 14:30 e a Oracle apresenta resultados à noite.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-14T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Wall Street abriu há 10 minutos, com subidas moderadas e os futuros do Nasdaq a +0,18%:\nTSLA 368,79 $ (+5,6%), NVDA +1,4%, AMD +1,8%, PLTR +1,1%, COIN +1,6%, MSTR +3,9%, ANT 121,08 $ (−0,5%).\nNos teus focos: CRWV +6,6% (no máximo do dia), OKLO +4,7%.\nNa pré-abertura, o SOXL subia 11%. Agora sobe só 2,9%, por isso o salto desfez-se em grande parte.\n\n🧭 Leitura: não encontrei a causa dos saltos da TSLA, da CRWV e da OKLO. Pesquisei e não há notícia clara de hoje. Sem razão clara, não corro atrás deles. A Oracle apresenta resultados hoje depois do fecho, e isso pode mexer muito com a CRWV, a NVDA e a AMD amanhã. O VIX está em 23 e o medo cripto em 6. Nos primeiros 30 minutos os preços oscilam muito.\n\n🌏 A Ásia esteve calma (Nikkei +1,9%, Hang Seng +0,5%). O Pequim reforçou o apoio ao mercado, o que é um ligeiro positivo para as tecnológicas, sem impacto concreto hoje.\n\n🛠 O que faria: não fazer nada, hoje não há boas candidatas. É o último dia do teste e uma comissão só piora o resultado. Se quiseres vigiar algo, espera até às 15:10 para ver se a TSLA segura acima do máximo dos primeiros 30 minutos. Mantém a ANT com o stop em 108. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético: o RSI está em 74 e a ação só tem 17 dias de bolsa.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -692,7 +692,7 @@
  "slots_done": {
   "21:15": "2026-12-13",
   "07:00": "2026-12-14",
-  "14:40": "2026-12-13"
+  "14:40": "2026-12-14"
  },
  "day_start": {
   "date": "2026-12-14",
@@ -1202,7 +1202,7 @@
   "NET": {
    "d": "2026-12-14",
    "lvl": 0,
-   "acc": 0
+   "acc": 1797259305.6525187
   },
   "GMED": {
    "d": "2026-12-14",
@@ -1282,7 +1282,7 @@
   "FIGR": {
    "d": "2026-12-14",
    "lvl": 0,
-   "acc": 0
+   "acc": 1797259180.231812
   },
   "ARQT": {
    "d": "2026-12-14",
@@ -1317,7 +1317,7 @@
   "QBTS": {
    "d": "2026-12-14",
    "lvl": 0,
-   "acc": 0
+   "acc": 1797259118.7335658
   },
   "TDW": {
    "d": "2026-12-14",
@@ -1437,7 +1437,7 @@
   "NBIS": {
    "d": "2026-12-14",
    "lvl": 0,
-   "acc": 0
+   "acc": 1797259180.231812
   },
   "NFLX": {
    "d": "2026-12-14",
@@ -1561,8 +1561,8 @@
   },
   "ORKA": {
    "d": "2026-12-14",
-   "lvl": 15,
-   "acc": 0
+   "lvl": 20,
+   "acc": 1797259057.5264056
   },
   "BMY": {
    "d": "2026-12-14",
@@ -1656,7 +1656,7 @@
   },
   "XE": {
    "d": "2026-12-14",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "SLS": {
@@ -2120,6 +2120,81 @@
    "acc": 0
   },
   "PINS": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWST": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BBY": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GILD": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ARIS": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DHT": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INCY": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ASO": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NWL": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NEM": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AGI": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AMPL": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SFM": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "USLM": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CLS": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OGC": {
    "d": "2026-12-14",
    "lvl": 0,
    "acc": 0
