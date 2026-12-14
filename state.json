@@ -861,14 +861,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797014058,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1797021021,
-   "kind": "pedido"
-  },
-  {
    "ts": 1797023735,
    "kind": "agendado"
   },
@@ -927,16 +919,13 @@
   {
    "ts": 1797273111,
    "kind": "pedido"
+  },
+  {
+   "ts": 1797281784,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-14T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Wall Street abriu há 10 minutos, com subidas moderadas e os futuros do Nasdaq a +0,18%:\nTSLA 368,79 $ (+5,6%), NVDA +1,4%, AMD +1,8%, PLTR +1,1%, COIN +1,6%, MSTR +3,9%, ANT 121,08 $ (−0,5%).\nNos teus focos: CRWV +6,6% (no máximo do dia), OKLO +4,7%.\nNa pré-abertura, o SOXL subia 11%. Agora sobe só 2,9%, por isso o salto desfez-se em grande parte.\n\n🧭 Leitura: não encontrei a causa dos saltos da TSLA, da CRWV e da OKLO. Pesquisei e não há notícia clara de hoje. Sem razão clara, não corro atrás deles. A Oracle apresenta resultados hoje depois do fecho, e isso pode mexer muito com a CRWV, a NVDA e a AMD amanhã. O VIX está em 23 e o medo cripto em 6. Nos primeiros 30 minutos os preços oscilam muito.\n\n🌏 A Ásia esteve calma (Nikkei +1,9%, Hang Seng +0,5%). O Pequim reforçou o apoio ao mercado, o que é um ligeiro positivo para as tecnológicas, sem impacto concreto hoje.\n\n🛠 O que faria: não fazer nada, hoje não há boas candidatas. É o último dia do teste e uma comissão só piora o resultado. Se quiseres vigiar algo, espera até às 15:10 para ver se a TSLA segura acima do máximo dos primeiros 30 minutos. Mantém a ANT com o stop em 108. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético: o RSI está em 74 e a ação só tem 17 dias de bolsa.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-14T14:43+00:00",
    "motivos": [
@@ -964,6 +953,13 @@
     "Pedido do utilizador"
    ],
    "texto": "📊 Dia 7 de 7. A carteira vale 246,80 € contra 250 € no início, ou seja, −1,3% (−3,20 €). Fechaste 24 trades: 11 ganhos e 13 perdas. As comissões custaram 2,57 €.\n\n🧭 A minha leitura:\n1. Sem comissões, o resultado seria quase zero. O bot não ganhou nem perdeu dinheiro de forma relevante. As comissões explicam quase todo o prejuízo.\n2. Perseguir saltos é quase uma moeda ao ar. Ganhos e perdas foram pequenos, à volta de ±1 € cada. Hoje, por exemplo, LYCA +1,18 € e ANT +1,67 €, mas SNDK −0,93 €, MAAS −0,72 € e ORKA −0,72 €. Muitos desses saltos não tinham causa clara.\n3. Quanto mais se negoceia, mais comissões se pagam. Em montantes pequenos, isso pesa.\n4. Sete dias são uma amostra minúscula. Não prova que a estratégia funciona nem que falha. Não tires daqui conclusões para dinheiro real.\n5. O que correu bem foi a disciplina. Os stops funcionaram, nenhuma perda foi grande e não houve alavancagem.\n\n🛠 O que faria: não fazer nada. As posições PRM, XE e VKTX fecham sozinhas às 20:50. XE e PRM estão colados aos stops, e a Oracle apresenta resultados depois do fecho. Comprar agora só acrescentaria comissões e risco.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-14T20:56+00:00",
+   "motivos": [
+    "SOXL mexeu −8,5% em 24h"
+   ],
+   "texto": "📊 A SOXL (chips ×3) cai 8,8% em 24h, para 31,12 $. Em 7 dias já perde 34,6%. Hoje chegou a subir 11% na pré-abertura e devolveu tudo. A CRWV perde 2,9% (39,54 $). A VKTX sobe 4,4%. Os futuros do Nasdaq estão em −0,76%. O VIX está em 24,2.\n\n🧭 A minha leitura: pesquisei e não encontrei notícia de hoje que explique a queda. Os resultados da pesquisa eram de outras datas. Tecnicamente, a SOXL multiplica por 3 os movimentos dos chips. NVDA −2,4% e AMD −2,1% dão uma queda ×3 de cerca de 7 a 8%, por isso o movimento é coerente. Sem causa clara, é só pressão geral nos chips. A Oracle apresenta resultados depois do fecho e costuma mexer com o setor de IA e a CRWV. Convém não ter nada aberto nessa janela. Esta noite a Ásia não traz nada relevante: o Xi falou em cooperação com os EUA no G20, o que é neutro.\n\nOs ETFs alavancados desfazem-se com a volatilidade e não servem para apanhar facas a cair. A VKTX está sobrecomprada (RSI 75) e sem causa visível.\n\n🛠 O que faria: não fazer nada. Estás 100% em saldo livre, o que é o ideal antes da Oracle. A bolsa fecha às 21:00 e o teste acaba hoje. Comprar agora só acrescentaria comissões.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -977,7 +973,7 @@
   "RGTI:1h": 1797268270,
   "IONQ:1h": 1797268333,
   "ASTS:1h": 1797262745,
-  "SOXL:24h": 1797004557,
+  "SOXL:24h": 1797281770,
   "CRWV:24h": 1797259371,
   "CRWV:1h": 1797263631,
   "VKTX:1h": 1797265545,
@@ -3117,6 +3113,41 @@
    "acc": 0
   },
   "VIRT": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TXR": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CVSA": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "JBS": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FN": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALGM": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CRDO": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LFTO": {
    "d": "2026-12-14",
    "lvl": 0,
    "acc": 0
