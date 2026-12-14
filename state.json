@@ -861,10 +861,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797023735,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797058857,
    "kind": "agendado"
   },
@@ -923,16 +919,13 @@
   {
    "ts": 1797281784,
    "kind": "evento"
+  },
+  {
+   "ts": 1797282955,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-14T14:43+00:00",
-   "motivos": [
-    "CRWV mexeu +8,8% em 24h"
-   ],
-   "texto": "📊 A CoreWeave (CRWV) sobe 8,5% em 24h, para 44,2 $, perto do máximo do dia (44,38 $). Mas em 7 dias ainda perde 19%. Os futuros do Nasdaq estão em +0,18% e a OKLO sobe 5,6%. O VIX está em 23 e o medo cripto em 6.\n\n🧭 A minha leitura: pesquisei a causa do salto e não encontrei nenhuma notícia datada de hoje que o explique. Vi só artigos antigos ou sem data. A hipótese mais provável é a espera pelos resultados da Oracle, que saem hoje depois do fecho. A Oracle é cliente e parceira do setor de cloud para IA, por isso pode mexer muito com a CRWV, a NVDA e a AMD amanhã, para cima ou para baixo. Sem causa confirmada, isto é só uma subida de expectativa, e depois de um salto destes o risco de devolver parte é alto. As regras automáticas dizem para não comprar CRWV: tendência de fundo negativa. A OKLO está na mesma situação, com −15,7% em 7 dias.\n\nCripto: o DOT subiu 1,3%, mas a tendência é negativa. Nada a fazer.\n\n🌏 A Ásia não mexe nada hoje. Pequim reforçou o apoio ao mercado e os títulos de veículos elétricos chineses subiram, mas não vejo impacto concreto nos teus ativos.\n\n🛠 O que faria: não fazer nada. Não comprar CRWV nem OKLO, porque comprar antes dos resultados da Oracle é uma aposta, não uma análise. É o último dia do teste e cada comissão só piora o resultado. Mantém a ANT com o stop em 108. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. A ANT tem o RSI em 74 e só 17 dias de bolsa.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-14T16:25+00:00",
    "motivos": [
@@ -960,6 +953,13 @@
     "SOXL mexeu −8,5% em 24h"
    ],
    "texto": "📊 A SOXL (chips ×3) cai 8,8% em 24h, para 31,12 $. Em 7 dias já perde 34,6%. Hoje chegou a subir 11% na pré-abertura e devolveu tudo. A CRWV perde 2,9% (39,54 $). A VKTX sobe 4,4%. Os futuros do Nasdaq estão em −0,76%. O VIX está em 24,2.\n\n🧭 A minha leitura: pesquisei e não encontrei notícia de hoje que explique a queda. Os resultados da pesquisa eram de outras datas. Tecnicamente, a SOXL multiplica por 3 os movimentos dos chips. NVDA −2,4% e AMD −2,1% dão uma queda ×3 de cerca de 7 a 8%, por isso o movimento é coerente. Sem causa clara, é só pressão geral nos chips. A Oracle apresenta resultados depois do fecho e costuma mexer com o setor de IA e a CRWV. Convém não ter nada aberto nessa janela. Esta noite a Ásia não traz nada relevante: o Xi falou em cooperação com os EUA no G20, o que é neutro.\n\nOs ETFs alavancados desfazem-se com a volatilidade e não servem para apanhar facas a cair. A VKTX está sobrecomprada (RSI 75) e sem causa visível.\n\n🛠 O que faria: não fazer nada. Estás 100% em saldo livre, o que é o ideal antes da Oracle. A bolsa fecha às 21:00 e o teste acaba hoje. Comprar agora só acrescentaria comissões.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-14T21:16+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Fecho do dia 7 de 7: a carteira vale 246,78 €, contra 250 € no início (−1,3%). Está tudo em saldo livre. Fechaste 27 trades: 11 ganhos e 16 perdas. As comissões custaram 2,66 €. A SOXL caiu 10% (30,71 $), o NVDA 3% e o AMD 2,6%. Os futuros do Nasdaq estão em −1,16%.\n\n🧭 A minha leitura:\n1. Pesquisei a causa da queda da SOXL e não encontrei notícia de hoje. É uma queda dos chips ×3, coerente com NVDA e AMD a perder 2 a 3%.\n2. Trades de hoje: ANT +1,67 € e BRVE +0,62 €. As perdas foram SNDK −0,93 €, ORKA −0,72 € e MAAS −0,72 €, e PRM, XE e VKTX perderam cerca de 0,19 € cada.\n3. Disciplina boa: stops a funcionar, perdas pequenas, sem alavancagem e posições fechadas às 20:50. O erro foi perseguir saltos sem causa clara e pagar comissões em cada um.\n4. Para aprender: sete dias são uma amostra pequena e não provam nada. Ainda assim, o saldo ficou perto de zero antes de comissões.\n5. Cripto está em medo extremo (índice 6). O DOT tem RSI 27, mas continua em tendência de queda.\n\n🛠 O que faria: não fazer nada. As ações estão fechadas e a Oracle apresenta resultados esta noite. Pode mexer com os chips e a IA na abertura, com os futuros já em queda.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -980,7 +980,7 @@
   "VKTX:24h": 1797265993
  },
  "slots_done": {
-  "21:15": "2026-12-13",
+  "21:15": "2026-12-14",
   "07:00": "2026-12-14",
   "14:40": "2026-12-14"
  },
