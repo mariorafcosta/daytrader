@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427283,
+ "tg_offset": 147427284,
  "last_summary": "2026-12-14",
  "alerts": {
   "BTC": {
@@ -45,7 +45,7 @@
   },
   "PEPE": {
    "brk_up": 1797215001,
-   "brk_dn": 1797099994,
+   "brk_dn": 1797247095,
    "move": 1797010540
   },
   "SUI": {
@@ -629,16 +629,13 @@
   {
    "ts": 1797231684,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797247075,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-12T21:16+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho de sábado: sem sessão e sem trades hoje. A carteira vale 247,22 € (−1,1% desde o início), com 233,73 € livres. O BTC está nos 44 420 € (+2,5% em 24h) e o índice de medo no cripto continua em 7. Ontem a SOXL fechou +10,4%, a ANT +4,8% e a VKTX −5,6%.\n\n🧭 Balanço dos trades de sexta: 18 fechados, 8 ganhos e 10 perdas, com 2,16 € de comissões. As compras automáticas deram lucros pequenos (SOXL +0,12 €, AGLT +0,16 €, NBIS +0,07 €). A CORT perdeu 0,93 €, a maior perda do dia. Boa disciplina: posições pequenas, e a tua venda parcial da ANT rendeu +1,6 € no total. Aprendizagem: com tantas perdas e comissões, o modo automático vive de ganhos pequenos e só compensa se as perdas ficarem controladas.\n\nPara segunda: os futuros do Nasdaq (+1,2%) e do petróleo (−5,8%) têm pouca liquidez ao fim de semana, por isso não valem como sinal. A SOXL é um ETF ×3, e depois de +10% o risco de devolver parte é alto. A ANT tem RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético.\n\n🛠 O que faria: não fazer nada até à abertura de segunda e não correr atrás da SOXL. A ANT ainda tem o stop em 108 $, a 11% do preço. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-13T07:01+00:00",
    "motivos": [
@@ -666,6 +663,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "🌅 Bom dia. Os futuros do Nasdaq estão a +0,55% e os do S&P 500 a +0,68%, por isso a abertura às 14:30 deve ser calma ou positiva. O BTC está nos 43 982 € (−2% em 24h) e o medo cripto continua em 6, extremo. Sexta, a CRWV caiu 7,2% e a VKTX 5,6%. A SOXL subiu 10,4% e a ANT 4,8%.\n\n🧭 Leitura: não encontrei a causa dos recuos da CRWV e da VKTX em sexta. As pesquisas só devolveram quedas antigas. Na CRWV, a pressão habitual é a dívida e o custo do financiamento da IA. Hoje é dia de resultados da Oracle, depois do fecho: o mercado espera 1,88 $ por ação e cerca de 21,3 mil milhões $ de receita, com foco no capex e no financiamento. Pode mexer com CRWV, NVDA, AMD e SMCI amanhã, para os dois lados. A SOXL é ×3 e tende a devolver parte depois de um dia de +10%. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético quanto à ANT: RSI 73 e só 16 dias de bolsa. O lock-up acaba por volta de maio de 2027.\n\n🌏 China e Ásia: noite positiva. O Nikkei subiu 1,9%, o Hang Seng 0,6% e Xangai 0,1%. Houve esperança de mais apoio do governo às marcas chinesas de veículos elétricos e atenção ao G20. Nada de regulação cripto nem de restrições aos chips. Efeito para os teus ativos: pequeno, ligeiramente positivo para o apetite pelo risco e talvez para a TSLA. Sem ligação direta à cripto.\n\n🛠 O que faria: não fazer nada. Esperar 30 minutos depois das 14:30 e, com a Oracle à noite, evitar apostas grandes em IA. Para proteger o ganho da ANT: /stop ANT 114\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-14T11:18+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "Não consegui abrir o link do Reddit. O acesso a reddit.com está bloqueado no meu ambiente, por isso não sei o que o post diz. Não vou inventar. Se colares aqui o texto ou os pontos principais, incluo-os no próximo update.\n\n📊 O que mudou desde as 07:00 (são 11:17, Wall Street fechada, os preços das ações são os de sexta):\n- BTC 43 581 € (−1,6% em 24h), ETH 1 352 € (−1,4%). O medo cripto está em 6, extremo.\n- Os futuros do Nasdaq estão a +0,18% e os do S&P a +0,34%. A abertura às 14:30 deve ser calma.\n- A Oracle apresenta resultados hoje depois do fecho. Pode mexer com CRWV, NVDA e AMD amanhã.\n\n🧭 Leitura: nada de novo que justifique agir. Sobre os teus focos:\n- ANT: RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético.\n- VKTX: RSI 76 e −5,6% na sexta. Não conheço a causa.\n- SOXL: ×3, subiu 10% na sexta, por isso pode devolver parte do ganho.\n- CRWV: −7,2%, em tendência descendente.\n\nPosts de day trading no Reddit costumam ser opiniões e histórias de sucesso, não dados verificados. Mesmo que o post seja bom, os teus 18 trades mostram que o teu problema são as comissões e o excesso de operações.\n\n🛠 O que faria: não fazer nada. Esperar 30 minutos depois das 14:30 e evitar apostas grandes em IA antes da Oracle. Para proteger o ganho da ANT: /stop ANT 114\n\nConfiança: média."
   }
  ],
  "marks": {
