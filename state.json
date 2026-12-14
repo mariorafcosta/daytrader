@@ -633,13 +633,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-12T14:40+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Hoje é sábado e Wall Street não abriu. Abre segunda às 14:30, por isso não há abertura para analisar. Os valores das ações são os do fecho de sexta, e os futuros do Nasdaq (+1,2%) também não são de uma sessão ativa.\n\nO que mexe agora é o cripto, que negoceia todo o fim de semana. O BTC está nos 44 619 € (+5,0% em 24h) e o ETH nos 1 366 € (+3,9%). A AVAX subiu 5,0% para 5,41 € e a PEPE 4,9%. O índice de medo no cripto está em 7, medo extremo. Na sexta, a VKTX fechou −5,6% e a ANT subiu 4,8%.\n\n🧭 Leitura: não pesquisei notícias, porque sem sessão aberta não há movimento de abertura a explicar. Por isso não conheço a causa da subida do cripto. Com medo extremo, subidas de 4 a 5% num dia podem ser só ressaltos e podem desfazer-se. A AVAX continua abaixo das médias de 20 e 50 dias. A ANT tem RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora.\n\n🛠 O que faria: não fazer nada. Não há candidata clara a compra, e correr atrás de um salto de fim de semana é arriscado. A ANT continua com o stop em 108 $, longe do preço de 121,64 $. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
-  },
-  {
    "quando": "2026-12-12T21:16+00:00",
    "motivos": [
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
@@ -666,6 +659,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "🌙 Fecho de domingo: Wall Street esteve fechada e não houve trades hoje. A carteira de teste vale 247,22 € (−1,1% desde os 250 €), com 233,73 € livres e só a ANT aberta (12,50 €, stop em 108 $). O BTC está nos 44 476 € (+0,1% em 24h) e o ETH nos 1 372 € (+1,0%). O medo no cripto continua em 7, extremo.\n\n🧭 Balanço do teste (dia 6 de 7): 18 trades fechados, 8 ganhos e 10 perdas, com 2,16 € de comissões. As comissões já pesam quase tanto como o prejuízo total. As compras automáticas de sexta ficaram quase todas perto de zero (SOXL +0,12 €, AGLT +0,16 €, PL −0,08 €), exceto a CORT (−0,93 €). Lição: muitas operações pequenas, com ganhos pequenos, dão pouco depois das comissões. A disciplina com os stops funcionou, e o prejuízo máximo por trade ficou controlado.\n\nOs preços das ações são os do fecho de sexta, e os futuros ao fim de semana têm pouca liquidez. A ANT tem RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O lock-up termina por volta de maio de 2027.\n\n🛠 O que faria: não fazer nada. Na segunda, esperar pelos primeiros 30 minutos de sessão (14:30) antes de qualquer compra. O stop da ANT está a 11% do preço. Se quiseres proteger o ganho: /stop ANT 114\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-14T07:01+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "🌅 Bom dia. Os futuros do Nasdaq estão a +0,55% e os do S&P 500 a +0,68%, por isso a abertura às 14:30 deve ser calma ou positiva. O BTC está nos 43 982 € (−2% em 24h) e o medo cripto continua em 6, extremo. Sexta, a CRWV caiu 7,2% e a VKTX 5,6%. A SOXL subiu 10,4% e a ANT 4,8%.\n\n🧭 Leitura: não encontrei a causa dos recuos da CRWV e da VKTX em sexta. As pesquisas só devolveram quedas antigas. Na CRWV, a pressão habitual é a dívida e o custo do financiamento da IA. Hoje é dia de resultados da Oracle, depois do fecho: o mercado espera 1,88 $ por ação e cerca de 21,3 mil milhões $ de receita, com foco no capex e no financiamento. Pode mexer com CRWV, NVDA, AMD e SMCI amanhã, para os dois lados. A SOXL é ×3 e tende a devolver parte depois de um dia de +10%. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético quanto à ANT: RSI 73 e só 16 dias de bolsa. O lock-up acaba por volta de maio de 2027.\n\n🌏 China e Ásia: noite positiva. O Nikkei subiu 1,9%, o Hang Seng 0,6% e Xangai 0,1%. Houve esperança de mais apoio do governo às marcas chinesas de veículos elétricos e atenção ao G20. Nada de regulação cripto nem de restrições aos chips. Efeito para os teus ativos: pequeno, ligeiramente positivo para o apetite pelo risco e talvez para a TSLA. Sem ligação direta à cripto.\n\n🛠 O que faria: não fazer nada. Esperar 30 minutos depois das 14:30 e, com a Oracle à noite, evitar apostas grandes em IA. Para proteger o ganho da ANT: /stop ANT 114\n\nConfiança: média."
   }
  ],
  "marks": {
