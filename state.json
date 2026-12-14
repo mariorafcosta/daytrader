@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427292,
+ "tg_offset": 147427296,
  "last_summary": "2026-12-14",
  "alerts": {
   "BTC": {
@@ -91,7 +91,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 133.72719536931126,
+  "cash": 134.91216498703747,
   "positions": {
    "ANT": {
     "qty": 0.11966919346399192,
@@ -114,10 +114,10 @@
     "qty": 0.6724400325885497,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 31.65875,
+    "stop": 31.75375,
     "auto": "acel",
     "entry": 31.940000534057617,
-    "peak": 33.325,
+    "peak": 33.425,
     "opened": 1797259557,
     "trail_after_half": false
    },
@@ -132,17 +132,6 @@
     "opened": 1797259558,
     "trail_after_half": false
    },
-   "LYCA": {
-    "qty": 0.44791938807642595,
-    "cost": 20.0,
-    "kind": "stock",
-    "stop": 48.564,
-    "auto": "acel",
-    "entry": 47.95000076293945,
-    "peak": 51.12,
-    "opened": 1797259558,
-    "trail_after_half": false
-   },
    "SNDK": {
     "qty": 0.23004522586376977,
     "cost": 20.0,
@@ -152,6 +141,17 @@
     "entry": 93.36309814453125,
     "peak": 94.02,
     "opened": 1797259559,
+    "trail_after_half": false
+   },
+   "VKTX": {
+    "qty": 0.5316104066469235,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 38.7011,
+    "auto": "acel",
+    "entry": 40.38999938964844,
+    "peak": 40.738,
+    "opened": 1797265615,
     "trail_after_half": false
    }
   },
@@ -567,11 +567,32 @@
     "eur": 20.0,
     "fee": 0.03,
     "auto": "acel"
+   },
+   {
+    "t": "2026-12-14T16:26+00:00",
+    "side": "venda",
+    "sym": "LYCA",
+    "qty": 0.44791938807642595,
+    "price": 50.91999816894531,
+    "eur": 21.21679480994113,
+    "fee": 0.031825192214911695,
+    "pnl": 1.184969617726221,
+    "auto": "acel"
+   },
+   {
+    "t": "2026-12-14T16:26+00:00",
+    "side": "compra",
+    "sym": "VKTX",
+    "qty": 0.5316104066469235,
+    "price": 40.38999938964844,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel"
    }
   ],
   "final_sent": false,
   "fast": {
-   "cash": 210.27827974294482,
+   "cash": 190.27827974294482,
    "positions": {
     "ORKA": {
      "amount": 20.0,
@@ -584,6 +605,12 @@
      "entry": 31.940000534057617,
      "kind": "stock",
      "opened": 1797259557
+    },
+    "VKTX": {
+     "amount": 20.0,
+     "entry": 40.38999938964844,
+     "kind": "stock",
+     "opened": 1797265615
     }
    },
    "trades": [
@@ -656,7 +683,7 @@
    ]
   },
   "cfd": {
-   "cash": 155.221565436223,
+   "cash": 161.21551196124864,
    "positions": {
     "ORKA": {
      "margin": 20.0,
@@ -679,19 +706,19 @@
      "kind": "stock",
      "opened": 1797259558
     },
-    "LYCA": {
-     "margin": 20.0,
-     "lev": 5,
-     "entry": 47.95000076293945,
-     "kind": "stock",
-     "opened": 1797259558
-    },
     "SNDK": {
      "margin": 20.0,
      "lev": 5,
      "entry": 93.36309814453125,
      "kind": "stock",
      "opened": 1797259559
+    },
+    "VKTX": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 40.38999938964844,
+     "kind": "stock",
+     "opened": 1797265615
     }
    },
    "trades": [
@@ -750,16 +777,19 @@
      "pnl": -0.32755393733678845,
      "margin": 20.0,
      "forced": false
+    },
+    {
+     "t": "2026-12-14T16:26+00:00",
+     "sym": "LYCA",
+     "pnl": 5.993946525025651,
+     "margin": 20.0,
+     "forced": false
     }
    ]
   }
  },
  "pending_wake": [],
  "wakes": [
-  {
-   "ts": 1797003057,
-   "kind": "evento"
-  },
   {
    "ts": 1797014058,
    "kind": "pedido"
@@ -815,23 +845,17 @@
   {
    "ts": 1797259383,
    "kind": "evento"
+  },
+  {
+   "ts": 1797265524,
+   "kind": "pedido"
+  },
+  {
+   "ts": 1797265558,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-14T07:01+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "🌅 Bom dia. Os futuros do Nasdaq estão a +0,55% e os do S&P 500 a +0,68%, por isso a abertura às 14:30 deve ser calma ou positiva. O BTC está nos 43 982 € (−2% em 24h) e o medo cripto continua em 6, extremo. Sexta, a CRWV caiu 7,2% e a VKTX 5,6%. A SOXL subiu 10,4% e a ANT 4,8%.\n\n🧭 Leitura: não encontrei a causa dos recuos da CRWV e da VKTX em sexta. As pesquisas só devolveram quedas antigas. Na CRWV, a pressão habitual é a dívida e o custo do financiamento da IA. Hoje é dia de resultados da Oracle, depois do fecho: o mercado espera 1,88 $ por ação e cerca de 21,3 mil milhões $ de receita, com foco no capex e no financiamento. Pode mexer com CRWV, NVDA, AMD e SMCI amanhã, para os dois lados. A SOXL é ×3 e tende a devolver parte depois de um dia de +10%. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético quanto à ANT: RSI 73 e só 16 dias de bolsa. O lock-up acaba por volta de maio de 2027.\n\n🌏 China e Ásia: noite positiva. O Nikkei subiu 1,9%, o Hang Seng 0,6% e Xangai 0,1%. Houve esperança de mais apoio do governo às marcas chinesas de veículos elétricos e atenção ao G20. Nada de regulação cripto nem de restrições aos chips. Efeito para os teus ativos: pequeno, ligeiramente positivo para o apetite pelo risco e talvez para a TSLA. Sem ligação direta à cripto.\n\n🛠 O que faria: não fazer nada. Esperar 30 minutos depois das 14:30 e, com a Oracle à noite, evitar apostas grandes em IA. Para proteger o ganho da ANT: /stop ANT 114\n\nConfiança: média."
-  },
-  {
-   "quando": "2026-12-14T11:18+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "Não consegui abrir o link do Reddit. O acesso a reddit.com está bloqueado no meu ambiente, por isso não sei o que o post diz. Não vou inventar. Se colares aqui o texto ou os pontos principais, incluo-os no próximo update.\n\n📊 O que mudou desde as 07:00 (são 11:17, Wall Street fechada, os preços das ações são os de sexta):\n- BTC 43 581 € (−1,6% em 24h), ETH 1 352 € (−1,4%). O medo cripto está em 6, extremo.\n- Os futuros do Nasdaq estão a +0,18% e os do S&P a +0,34%. A abertura às 14:30 deve ser calma.\n- A Oracle apresenta resultados hoje depois do fecho. Pode mexer com CRWV, NVDA e AMD amanhã.\n\n🧭 Leitura: nada de novo que justifique agir. Sobre os teus focos:\n- ANT: RSI 73 e só 16 dias de bolsa. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético.\n- VKTX: RSI 76 e −5,6% na sexta. Não conheço a causa.\n- SOXL: ×3, subiu 10% na sexta, por isso pode devolver parte do ganho.\n- CRWV: −7,2%, em tendência descendente.\n\nPosts de day trading no Reddit costumam ser opiniões e histórias de sucesso, não dados verificados. Mesmo que o post seja bom, os teus 18 trades mostram que o teu problema são as comissões e o excesso de operações.\n\n🛠 O que faria: não fazer nada. Esperar 30 minutos depois das 14:30 e evitar apostas grandes em IA antes da Oracle. Para proteger o ganho da ANT: /stop ANT 114\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-14T11:20+00:00",
    "motivos": [
@@ -852,6 +876,20 @@
     "CRWV mexeu +8,8% em 24h"
    ],
    "texto": "📊 A CoreWeave (CRWV) sobe 8,5% em 24h, para 44,2 $, perto do máximo do dia (44,38 $). Mas em 7 dias ainda perde 19%. Os futuros do Nasdaq estão em +0,18% e a OKLO sobe 5,6%. O VIX está em 23 e o medo cripto em 6.\n\n🧭 A minha leitura: pesquisei a causa do salto e não encontrei nenhuma notícia datada de hoje que o explique. Vi só artigos antigos ou sem data. A hipótese mais provável é a espera pelos resultados da Oracle, que saem hoje depois do fecho. A Oracle é cliente e parceira do setor de cloud para IA, por isso pode mexer muito com a CRWV, a NVDA e a AMD amanhã, para cima ou para baixo. Sem causa confirmada, isto é só uma subida de expectativa, e depois de um salto destes o risco de devolver parte é alto. As regras automáticas dizem para não comprar CRWV: tendência de fundo negativa. A OKLO está na mesma situação, com −15,7% em 7 dias.\n\nCripto: o DOT subiu 1,3%, mas a tendência é negativa. Nada a fazer.\n\n🌏 A Ásia não mexe nada hoje. Pequim reforçou o apoio ao mercado e os títulos de veículos elétricos chineses subiram, mas não vejo impacto concreto nos teus ativos.\n\n🛠 O que faria: não fazer nada. Não comprar CRWV nem OKLO, porque comprar antes dos resultados da Oracle é uma aposta, não uma análise. É o último dia do teste e cada comissão só piora o resultado. Mantém a ANT com o stop em 108. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. A ANT tem o RSI em 74 e só 17 dias de bolsa.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-14T16:25+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "💬 Sim, eu venderia a LYCA agora.\n\n📊 A LYCA está a 50,92 $, com +17,9% hoje e +18,5% em 7 dias. O bot comprou a 47,95 $, por isso ganhas cerca de 1,2 €. O stop está em 48,56 $, só 4,6% abaixo do preço.\n\n🧭 Pesquisei e não encontrei a causa deste salto. Só vi a entrada em bolsa a 23/10 a 18 $ e dados clínicos iniciais de fase 1 (amostra pequena, 6 doentes). Os resultados seguintes só chegam em 2027. A ação tem 36 dias de bolsa e o RSI está em 80, ou seja, subiu depressa demais. Depois de +20% num dia sem razão clara, o risco de devolver parte é alto. Hoje é o último dia do teste, e as posições automáticas fecham às 20:50 de qualquer forma. Vender agora garante o ganho em vez de depender do fecho.\n\n🛠 O que faria: /vender LYCA\n\nSe preferires arriscar mais, deixa a posição com o stop em 48,56 $. Nesse caso podes subi-lo com /stop LYCA 50. Como o salto não tem causa, eu não apostava nisso.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-14T16:26+00:00",
+   "motivos": [
+    "VKTX mexeu +4,4% numa hora"
+   ],
+   "texto": "📊 A Viking (VKTX) sobe 4,4% na última hora e 6,2% em 24h, para 40,47 $. Em 7 dias ganha 17,3%. O volume está alto. O Nasdaq futuro está em +0,75%, o que ajuda o mercado em geral.\n\n🧭 A minha leitura: pesquisei e não encontrei notícia de hoje que explique a subida. As últimas que vi são de outubro (arranque da fase 3 do VK2735 oral e uma subida de capital em setembro). Sem causa clara e com o RSI em 76 (sobrecomprado), é uma subida que pode devolver parte. Não tenho razão para a perseguir.\n\nAs tuas posições automáticas, que fecham às 20:50:\n- ORKA: 112,91 $, abaixo dos 115,58 $ de compra. O stop (111,23 $) está só 1,5% abaixo, por isso pode ser ativado.\n- XE: 8,69 $, quase ao preço de compra. O stop está em 8,39 $.\n- PRM: +4,4%. LYCA: +6,2%, sem causa clara para o salto, como disse antes.\n\nA Oracle apresenta resultados hoje depois do fecho. Não convém levar posições abertas para essa janela, e as automáticas já fecham antes.\n\n🛠 O que faria: não comprar VKTX. É o último dia e cada comissão só piora o resultado. Se ainda não vendeste a LYCA e queres garantir o ganho: /vender LYCA\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -867,7 +905,8 @@
   "ASTS:1h": 1797262745,
   "SOXL:24h": 1797004557,
   "CRWV:24h": 1797259371,
-  "CRWV:1h": 1797263631
+  "CRWV:1h": 1797263631,
+  "VKTX:1h": 1797265545
  },
  "slots_done": {
   "21:15": "2026-12-13",
@@ -2750,6 +2789,16 @@
    "d": "2026-12-14",
    "lvl": 0,
    "acc": 0
+  },
+  "AMLX": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
+  },
+  "REZI": {
+   "d": "2026-12-14",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -2760,13 +2809,14 @@
  "auto": {
   "on": true,
   "day": "2026-12-14",
-  "n": 5,
+  "n": 6,
   "syms": [
    "ORKA",
    "PRM",
    "XE",
    "LYCA",
-   "SNDK"
+   "SNDK",
+   "VKTX"
   ],
   "score_done": false,
   "gap_done": true,
@@ -2826,11 +2876,11 @@
   ]
  },
  "undo": {
-  "ts": 1797259559,
-  "n": 40,
+  "ts": 1797265615,
+  "n": 42,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 153.72719536931126,
+   "cash": 154.91216498703747,
    "positions": {
     "ANT": {
      "qty": 0.11966919346399192,
@@ -2842,10 +2892,10 @@
      "qty": 0.18582522381138555,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 109.80128441,
+     "stop": 111.23075,
      "auto": "acel",
      "entry": 115.5802993774414,
-     "peak": 115.5802993774414,
+     "peak": 117.085,
      "opened": 1797259557,
      "trail_after_half": false
     },
@@ -2853,10 +2903,10 @@
      "qty": 0.6724400325885497,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 30.34300051,
+     "stop": 31.73,
      "auto": "acel",
      "entry": 31.940000534057617,
-     "peak": 31.940000534057617,
+     "peak": 33.4,
      "opened": 1797259557,
      "trail_after_half": false
     },
@@ -2864,22 +2914,22 @@
      "qty": 2.4644560670056044,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 8.27925014,
+     "stop": 8.38755,
      "auto": "acel",
      "entry": 8.71500015258789,
-     "peak": 8.71500015258789,
+     "peak": 8.829,
      "opened": 1797259558,
      "trail_after_half": false
     },
-    "LYCA": {
-     "qty": 0.44791938807642595,
+    "SNDK": {
+     "qty": 0.23004522586376977,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 45.55250072,
+     "stop": 89.319,
      "auto": "acel",
-     "entry": 47.95000076293945,
-     "peak": 47.95000076293945,
-     "opened": 1797259558,
+     "entry": 93.36309814453125,
+     "peak": 94.02,
+     "opened": 1797259559,
      "trail_after_half": false
     }
    },
@@ -3285,11 +3335,32 @@
      "eur": 20.0,
      "fee": 0.03,
      "auto": "acel"
+    },
+    {
+     "t": "2026-12-14T14:45+00:00",
+     "side": "compra",
+     "sym": "SNDK",
+     "qty": 0.23004522586376977,
+     "price": 93.36309814453125,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel"
+    },
+    {
+     "t": "2026-12-14T16:26+00:00",
+     "side": "venda",
+     "sym": "LYCA",
+     "qty": 0.44791938807642595,
+     "price": 50.91999816894531,
+     "eur": 21.21679480994113,
+     "fee": 0.031825192214911695,
+     "pnl": 1.184969617726221,
+     "auto": "acel"
     }
    ],
    "final_sent": false,
    "fast": {
-    "cash": 170.5803462010169,
+    "cash": 210.27827974294482,
     "positions": {
      "ORKA": {
       "amount": 20.0,
@@ -3302,18 +3373,6 @@
       "entry": 31.940000534057617,
       "kind": "stock",
       "opened": 1797259557
-     },
-     "XE": {
-      "amount": 20.0,
-      "entry": 8.71500015258789,
-      "kind": "stock",
-      "opened": 1797259558
-     },
-     "LYCA": {
-      "amount": 20.0,
-      "entry": 47.95000076293945,
-      "kind": "stock",
-      "opened": 1797259558
      }
     },
     "trades": [
@@ -3364,11 +3423,29 @@
       "sym": "AGLT",
       "pnl": 0.12445824747946332,
       "why": "2 h"
+     },
+     {
+      "t": "2026-12-14T14:56+00:00",
+      "sym": "XE",
+      "pnl": -0.6901495067156647,
+      "why": "stop −3%"
+     },
+     {
+      "t": "2026-12-14T15:56+00:00",
+      "sym": "SNDK",
+      "pnl": -0.6659885658325616,
+      "why": "stop −3%"
+     },
+     {
+      "t": "2026-12-14T15:58+00:00",
+      "sym": "LYCA",
+      "pnl": 1.0540716144761193,
+      "why": "alvo +5%"
      }
     ]
    },
    "cfd": {
-    "cash": 175.221565436223,
+    "cash": 181.21551196124864,
     "positions": {
      "ORKA": {
       "margin": 20.0,
@@ -3391,12 +3468,12 @@
       "kind": "stock",
       "opened": 1797259558
      },
-     "LYCA": {
+     "SNDK": {
       "margin": 20.0,
       "lev": 5,
-      "entry": 47.95000076293945,
+      "entry": 93.36309814453125,
       "kind": "stock",
-      "opened": 1797259558
+      "opened": 1797259559
      }
     },
     "trades": [
@@ -3453,6 +3530,13 @@
       "t": "2026-12-11T20:50+00:00",
       "sym": "PL",
       "pnl": -0.32755393733678845,
+      "margin": 20.0,
+      "forced": false
+     },
+     {
+      "t": "2026-12-14T16:26+00:00",
+      "sym": "LYCA",
+      "pnl": 5.993946525025651,
       "margin": 20.0,
       "forced": false
      }
