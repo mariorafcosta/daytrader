@@ -922,13 +922,7 @@
    "price": 53.9
   }
  ],
- "radar_marks": {
-  "ZEC": {
-   "d": "2026-12-13",
-   "lvl": 0,
-   "acc": 0
-  }
- },
+ "radar_marks": {},
  "queued": [],
  "ext_done": {
   "post": "2026-12-11",
@@ -936,7 +930,7 @@
  },
  "auto": {
   "on": true,
-  "day": "2026-12-13",
+  "day": "2026-12-14",
   "n": 0,
   "syms": [],
   "score_done": false,
