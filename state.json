@@ -147,10 +147,10 @@
     "qty": 0.6542001676559487,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 31.6825,
+    "stop": 31.8725,
     "auto": "acel",
     "entry": 32.79999923706055,
-    "peak": 33.35,
+    "peak": 33.55,
     "opened": 1797268459,
     "trail_after_half": false
    }
