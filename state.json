@@ -88,7 +88,7 @@
   },
   "UNG": {},
   "SOXL": {
-   "move": 1797348631
+   "move": 1797361503
   }
  },
  "paper": {
@@ -143,10 +143,10 @@
     "qty": 0.2350695595864492,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 93.024,
+    "stop": 94.03195,
     "auto": "acel",
     "entry": 91.49500274658203,
-    "peak": 97.92,
+    "peak": 98.981,
     "opened": 1797355328,
     "trail_after_half": false
    }
