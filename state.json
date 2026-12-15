@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427316,
+ "tg_offset": 147427317,
  "last_summary": "2026-12-15",
  "alerts": {
   "BTC": {
@@ -862,10 +862,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797058857,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797086445,
    "kind": "agendado"
   },
@@ -928,16 +924,13 @@
   {
    "ts": 1797318021,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797319299,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-14T16:26+00:00",
-   "motivos": [
-    "VKTX mexeu +4,4% numa hora"
-   ],
-   "texto": "📊 A Viking (VKTX) sobe 4,4% na última hora e 6,2% em 24h, para 40,47 $. Em 7 dias ganha 17,3%. O volume está alto. O Nasdaq futuro está em +0,75%, o que ajuda o mercado em geral.\n\n🧭 A minha leitura: pesquisei e não encontrei notícia de hoje que explique a subida. As últimas que vi são de outubro (arranque da fase 3 do VK2735 oral e uma subida de capital em setembro). Sem causa clara e com o RSI em 76 (sobrecomprado), é uma subida que pode devolver parte. Não tenho razão para a perseguir.\n\nAs tuas posições automáticas, que fecham às 20:50:\n- ORKA: 112,91 $, abaixo dos 115,58 $ de compra. O stop (111,23 $) está só 1,5% abaixo, por isso pode ser ativado.\n- XE: 8,69 $, quase ao preço de compra. O stop está em 8,39 $.\n- PRM: +4,4%. LYCA: +6,2%, sem causa clara para o salto, como disse antes.\n\nA Oracle apresenta resultados hoje depois do fecho. Não convém levar posições abertas para essa janela, e as automáticas já fecham antes.\n\n🛠 O que faria: não comprar VKTX. É o último dia e cada comissão só piora o resultado. Se ainda não vendeste a LYCA e queres garantir o ganho: /vender LYCA\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-14T18:32+00:00",
    "motivos": [
@@ -965,6 +958,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Cripto continua a cair: ETH 1 264,75 € (−8,1% em 24h), BTC 40 719 € (−7,5%). O medo extremo está em 5 e o RSI do ETH em 29. A SOXL cai 10% (30,71 $) e a VKTX sobe 4,1% (39,69 $). Os futuros do Nasdaq sobem 0,64%, depois de ontem terem fechado em queda.\n\n🧭 A minha leitura: pesquisei as causas e não encontrei notícia de hoje, nem para cripto, nem para a VKTX, nem para a Oracle. Não consegui confirmar como correram os resultados da Oracle de ontem. A SOXL multiplica por 3 os chips, por isso é coerente com NVDA −3% e AMD −2,6%. Um ressalto dos futuros não chega para apanhar uma queda de 35% em 7 dias. O ETH está sobrevendido, mas a tendência continua negativa. A VKTX está sobrecomprada (RSI 75) e sem causa visível. Hoje apresentam resultados HEI, NDSN, WOR e BHP, que não mexem com os teus ativos.\n\n🛠 O que faria: não fazer nada. Estás 100% em saldo livre (246,78 €) e a perder 1,3% no teste. Comprar um ressalto sem confirmação só acrescenta comissões. Se quiseres mesmo testar o ETH, o máximo seria /comprar ETH 25 e depois /stop ETH 1150. Não o recomendo.\n\nConfiança: média.\n\n🌏 China e Ásia: noite fraca e sem choque. Hang Seng −0,57%, Nikkei −0,83%, Austrália −0,41% e Xangai +0,05%. A economia chinesa ficou abaixo do esperado e o índice do dólar está forte, o que pesa nas cripto, como se viu em BTC e XRP. O Xi falou em cooperação com os EUA, o que é neutro. Hong Kong fecha às 08:00 e pode ainda mexer nas cripto esta manhã."
+  },
+  {
+   "quando": "2026-12-15T07:21+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "📊 Sobre o «crash» do mercado imobiliário: pesquisei e não encontrei nenhuma notícia de colapso na China, em Portugal ou nos EUA. Quase tudo o que apareceu era do Brasil. Aí as ações imobiliárias caíram cerca de 15% este ano, mas é stress, não colapso. Sobre China e Portugal não apareceu nada útil.\n\n🧭 A minha leitura: o único sinal chinês que tenho é que os dados de novembro mostraram mais um mês de economia fraca. Não consegui confirmar se o imobiliário chinês piorou. Se houvesse um crash a sério, afetaria os teus ativos de forma indireta, por aversão ao risco. Isso pesaria nas cripto e nas tecnológicas. Hoje o que se vê no mercado é medo (cripto 5, VIX 24,6), e não há prova de que venha do imobiliário. Os futuros do Nasdaq sobem 0,78%, o que não sugere pânico.\n\n🛠 O que faria: não fazer nada. Estás 100% em saldo livre (246,78 €) e o teste acaba hoje. Comprar por causa de um receio que não consegui confirmar só traria comissões. Se vires uma notícia concreta, manda-ma e eu analiso.\n\nConfiança: baixa. Foi uma só pesquisa e os resultados eram sobretudo do Brasil."
   }
  ],
  "marks": {
