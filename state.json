@@ -32,7 +32,7 @@
   },
   "COIN": {
    "vol": 1796829176,
-   "move": 1797004557
+   "move": 1797348631
   },
   "MSTR": {
    "move": 1796916723
@@ -42,7 +42,7 @@
    "move": 1797269285
   },
   "ANT": {
-   "move": 1797277542
+   "move": 1797348631
   },
   "PEPE": {
    "brk_up": 1797215001,
@@ -73,14 +73,14 @@
    "move": 1797262233
   },
   "ASTS": {
-   "move": 1797275050
+   "move": 1797348631
   },
   "OKLO": {
    "move": 1797277920
   },
   "SMCI": {},
   "CRWV": {
-   "move": 1797262233
+   "move": 1797348631
   },
   "VKTX": {
    "move": 1797265223,
@@ -88,7 +88,7 @@
   },
   "UNG": {},
   "SOXL": {
-   "move": 1797281457
+   "move": 1797348631
   }
  },
  "paper": {
@@ -1102,16 +1102,13 @@
   {
    "ts": 1797345669,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797348646,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-14T20:56+00:00",
-   "motivos": [
-    "SOXL mexeu −8,5% em 24h"
-   ],
-   "texto": "📊 A SOXL (chips ×3) cai 8,8% em 24h, para 31,12 $. Em 7 dias já perde 34,6%. Hoje chegou a subir 11% na pré-abertura e devolveu tudo. A CRWV perde 2,9% (39,54 $). A VKTX sobe 4,4%. Os futuros do Nasdaq estão em −0,76%. O VIX está em 24,2.\n\n🧭 A minha leitura: pesquisei e não encontrei notícia de hoje que explique a queda. Os resultados da pesquisa eram de outras datas. Tecnicamente, a SOXL multiplica por 3 os movimentos dos chips. NVDA −2,4% e AMD −2,1% dão uma queda ×3 de cerca de 7 a 8%, por isso o movimento é coerente. Sem causa clara, é só pressão geral nos chips. A Oracle apresenta resultados depois do fecho e costuma mexer com o setor de IA e a CRWV. Convém não ter nada aberto nessa janela. Esta noite a Ásia não traz nada relevante: o Xi falou em cooperação com os EUA no G20, o que é neutro.\n\nOs ETFs alavancados desfazem-se com a volatilidade e não servem para apanhar facas a cair. A VKTX está sobrecomprada (RSI 75) e sem causa visível.\n\n🛠 O que faria: não fazer nada. Estás 100% em saldo livre, o que é o ideal antes da Oracle. A bolsa fecha às 21:00 e o teste acaba hoje. Comprar agora só acrescentaria comissões.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-14T21:16+00:00",
    "motivos": [
@@ -1139,6 +1136,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Wall Street abriu verde, depois de uma manhã má nas cripto. Futuros do Nasdaq +0,94%. TSLA 377,73 $ (+4,2%), AMD +1,7%, PLTR +1,3%, ANT +3,1%. NVDA −0,9%, COIN −1,9%, MSTR −2,5%. A SOXL (chips ×3) sobe 5,6%. BTC 41 850 € (−3,7%) e ETH 1 289 € (−4,7%), com medo extremo (5).\n\n🧭 A minha leitura: pesquisei a TSLA e a Oracle (+10% no radar) e não encontrei a causa de hoje. Os artigos que apareceram eram de outras datas. Sem razão clara, não sugiro nenhuma. O ressalto parece vir dos futuros, não de notícias. As cripto e as ações ligadas a elas (COIN, MSTR) continuam a ceder, por isso não há alívio aí. A Ásia fechou em queda e o Hang Seng está perto de mínimos de 3 semanas, por receio com a IA e com a China. Os primeiros 30 minutos são os mais voláteis. O melhor é esperar que o preço segure acima do máximo dos primeiros 15 a 30 minutos. A pré-abertura (IQMX, ORKA, USAR) são saltos sem causa conhecida, por isso não os perseguiria.\n\n🛠 O que faria: não fazer nada por agora. A DOT automática (stop 0,499 €) está perto do preço e o stop trata dela. Se às 15:10 a TSLA segurar acima de 379 $, uma entrada pequena seria /comprar TSLA 25 com /stop TSLA 365. Isso arrisca cerca de 0,8 €, dentro do limite de 2%. É só uma hipótese, não uma recomendação. Não há candidatas boas já. Hoje é o último dia do teste, por isso não vale a pena forçar trades.\n\nConfiança: baixa."
+  },
+  {
+   "quando": "2026-12-15T15:31+00:00",
+   "motivos": [
+    "SOXL mexeu −4,6% numa hora"
+   ],
+   "texto": "📉 SOXL (chips ×3) cai 4,6% numa hora, para 31,31 $. NVDA −1,6%, AMD −2,2%, SMCI −2,3% e CRWV −3,2% a acompanhar. O Nasdaq aguenta (futuros −0,02%) e o VIX está em 25,6. Cripto sem alívio: BTC −4,8% em 24h, medo extremo (5).\n\n🧭 A minha leitura: pesquisei a causa e não encontrei notícia de hoje sobre chips. Os resultados eram de outras datas. Parece uma realização de lucros nos chips, amplificada pelo ×3 da SOXL. Ontem a Ásia também fechou em queda por receio com a IA, e a China teve dados fracos em novembro. Isto é uma ligação provável, mas não confirmada. A RLAY (+17%) sobe sem que eu tenha encontrado a causa de hoje. A MANE (+12%) também não tem causa confirmada. Sem razão clara, não as sugiro.\n\n🛠 Posições automáticas, todas de 20 €, com stops perto do preço:\n- RLAY: stop 21,94 $, preço 22,93 $. O RSI está em 74, por isso o risco de devolver o salto é alto. Se quiseres garantir lucro, /vender RLAY.\n- LFTO: stop 27,86 $, preço 28,03 $, quase a ser ativado. O stop trata disso.\n- DOT: stop 0,499 €, preço 0,5065 €. O stop trata disso.\n- TDW e MANE: sem notícia que as sustente. Se quiseres reduzir risco, /vender MANE.\n\nNão fazer nada de novo. Não compres SOXL a cair: é alavancada ×3 e perde valor depressa. Hoje é o último dia do teste e tens 146,78 € livres.\n\nConfiança: baixa.\n\nFontes: pesquisas web sem resultados datados de hoje."
   }
  ],
  "marks": {
@@ -1148,7 +1152,7 @@
   "MSTR:24h": 1796924858,
   "COIN:1h": 1796916853,
   "AMD:1h": 1796916921,
-  "SOXL:1h": 1797264145,
+  "SOXL:1h": 1797348631,
   "RGTI:1h": 1797268270,
   "IONQ:1h": 1797268333,
   "ASTS:1h": 1797262745,
@@ -3047,6 +3051,36 @@
    "acc": 0
   },
   "ALNY": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ERAS": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KSS": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IT": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PPLI": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FND": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWLO": {
    "d": "2026-12-15",
    "lvl": 0,
    "acc": 0
