@@ -1299,7 +1299,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-14",
-  "pre": "2026-12-14"
+  "pre": "2026-12-15"
  },
  "auto": {
   "on": true,
@@ -1313,54 +1313,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-14",
+  "dia": "2026-12-15",
   "saltos": [
    {
-    "sym": "GME",
-    "chg": -17.58,
-    "price": 20.7953,
+    "sym": "IQMX",
+    "chg": 21.69,
+    "price": 11.39,
     "resultados": false
    },
    {
-    "sym": "ULCC",
-    "chg": 15.4,
-    "price": 9.29,
+    "sym": "ORKA",
+    "chg": 19.03,
+    "price": 111.97,
     "resultados": false
    },
    {
-    "sym": "AGLT",
-    "chg": 14.08,
-    "price": 10.4152,
+    "sym": "USAR",
+    "chg": -16.61,
+    "price": 5.32,
     "resultados": false
    },
    {
-    "sym": "IREN",
-    "chg": -11.64,
-    "price": 12.1402,
+    "sym": "SLS",
+    "chg": -14.37,
+    "price": 14.18,
     "resultados": false
    },
    {
-    "sym": "ALK",
-    "chg": 11.52,
-    "price": 39.1,
+    "sym": "PRM",
+    "chg": 12.65,
+    "price": 31.825,
     "resultados": false
    },
    {
-    "sym": "SOXL",
-    "chg": 11.42,
-    "price": 34.05,
+    "sym": "XE",
+    "chg": 12.1,
+    "price": 8.71,
     "resultados": false
    },
    {
-    "sym": "UAL",
-    "chg": 11.11,
-    "price": 113.5,
+    "sym": "SKYD",
+    "chg": 9.74,
+    "price": 7.7477,
     "resultados": false
    },
    {
-    "sym": "ALGT",
-    "chg": 10.68,
-    "price": 95.43,
+    "sym": "LKFT",
+    "chg": -9.16,
+    "price": 32.03,
     "resultados": false
    }
   ]
