@@ -899,10 +899,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797086445,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797110164,
    "kind": "agendado"
   },
@@ -965,16 +961,13 @@
   {
    "ts": 1797319299,
    "kind": "pedido"
+  },
+  {
+   "ts": 1797345669,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-14T18:32+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "📊 Dia 7 de 7. A carteira vale 246,80 € contra 250 € no início, ou seja, −1,3% (−3,20 €). Fechaste 24 trades: 11 ganhos e 13 perdas. As comissões custaram 2,57 €.\n\n🧭 A minha leitura:\n1. Sem comissões, o resultado seria quase zero. O bot não ganhou nem perdeu dinheiro de forma relevante. As comissões explicam quase todo o prejuízo.\n2. Perseguir saltos é quase uma moeda ao ar. Ganhos e perdas foram pequenos, à volta de ±1 € cada. Hoje, por exemplo, LYCA +1,18 € e ANT +1,67 €, mas SNDK −0,93 €, MAAS −0,72 € e ORKA −0,72 €. Muitos desses saltos não tinham causa clara.\n3. Quanto mais se negoceia, mais comissões se pagam. Em montantes pequenos, isso pesa.\n4. Sete dias são uma amostra minúscula. Não prova que a estratégia funciona nem que falha. Não tires daqui conclusões para dinheiro real.\n5. O que correu bem foi a disciplina. Os stops funcionaram, nenhuma perda foi grande e não houve alavancagem.\n\n🛠 O que faria: não fazer nada. As posições PRM, XE e VKTX fecham sozinhas às 20:50. XE e PRM estão colados aos stops, e a Oracle apresenta resultados depois do fecho. Comprar agora só acrescentaria comissões e risco.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-14T20:56+00:00",
    "motivos": [
@@ -1002,6 +995,13 @@
     "Pedido do utilizador"
    ],
    "texto": "📊 Sobre o «crash» do mercado imobiliário: pesquisei e não encontrei nenhuma notícia de colapso na China, em Portugal ou nos EUA. Quase tudo o que apareceu era do Brasil. Aí as ações imobiliárias caíram cerca de 15% este ano, mas é stress, não colapso. Sobre China e Portugal não apareceu nada útil.\n\n🧭 A minha leitura: o único sinal chinês que tenho é que os dados de novembro mostraram mais um mês de economia fraca. Não consegui confirmar se o imobiliário chinês piorou. Se houvesse um crash a sério, afetaria os teus ativos de forma indireta, por aversão ao risco. Isso pesaria nas cripto e nas tecnológicas. Hoje o que se vê no mercado é medo (cripto 5, VIX 24,6), e não há prova de que venha do imobiliário. Os futuros do Nasdaq sobem 0,78%, o que não sugere pânico.\n\n🛠 O que faria: não fazer nada. Estás 100% em saldo livre (246,78 €) e o teste acaba hoje. Comprar por causa de um receio que não consegui confirmar só traria comissões. Se vires uma notícia concreta, manda-ma e eu analiso.\n\nConfiança: baixa. Foi uma só pesquisa e os resultados eram sobretudo do Brasil."
+  },
+  {
+   "quando": "2026-12-15T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Wall Street abriu verde, depois de uma manhã má nas cripto. Futuros do Nasdaq +0,94%. TSLA 377,73 $ (+4,2%), AMD +1,7%, PLTR +1,3%, ANT +3,1%. NVDA −0,9%, COIN −1,9%, MSTR −2,5%. A SOXL (chips ×3) sobe 5,6%. BTC 41 850 € (−3,7%) e ETH 1 289 € (−4,7%), com medo extremo (5).\n\n🧭 A minha leitura: pesquisei a TSLA e a Oracle (+10% no radar) e não encontrei a causa de hoje. Os artigos que apareceram eram de outras datas. Sem razão clara, não sugiro nenhuma. O ressalto parece vir dos futuros, não de notícias. As cripto e as ações ligadas a elas (COIN, MSTR) continuam a ceder, por isso não há alívio aí. A Ásia fechou em queda e o Hang Seng está perto de mínimos de 3 semanas, por receio com a IA e com a China. Os primeiros 30 minutos são os mais voláteis. O melhor é esperar que o preço segure acima do máximo dos primeiros 15 a 30 minutos. A pré-abertura (IQMX, ORKA, USAR) são saltos sem causa conhecida, por isso não os perseguiria.\n\n🛠 O que faria: não fazer nada por agora. A DOT automática (stop 0,499 €) está perto do preço e o stop trata dela. Se às 15:10 a TSLA segurar acima de 379 $, uma entrada pequena seria /comprar TSLA 25 com /stop TSLA 365. Isso arrisca cerca de 0,8 €, dentro do limite de 2%. É só uma hipótese, não uma recomendação. Não há candidatas boas já. Hoje é o último dia do teste, por isso não vale a pena forçar trades.\n\nConfiança: baixa."
   }
  ],
  "marks": {
@@ -1024,7 +1024,7 @@
  "slots_done": {
   "21:15": "2026-12-14",
   "07:00": "2026-12-15",
-  "14:40": "2026-12-14"
+  "14:40": "2026-12-15"
  },
  "day_start": {
   "date": "2026-12-15",
@@ -1582,7 +1582,7 @@
   "VIRT": {
    "d": "2026-12-15",
    "lvl": 0,
-   "acc": 0
+   "acc": 1797345533.6400816
   },
   "TDW": {
    "d": "2026-12-15",
@@ -1947,7 +1947,7 @@
   "KOD": {
    "d": "2026-12-15",
    "lvl": 10,
-   "acc": 0
+   "acc": 1797345411.4935317
   },
   "ABVX": {
    "d": "2026-12-15",
@@ -2370,6 +2370,111 @@
    "acc": 0
   },
   "PSLV": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QNT": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "EQIX": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NMM": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ZGN": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALGM": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INIO": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACMR": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NXPI": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CSQR": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GME": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CECO": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KTOS": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "XNCR": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RYTM": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OC": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "UHS": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NP": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OLED": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AKAM": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ONTO": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PINS": {
    "d": "2026-12-15",
    "lvl": 0,
    "acc": 0
