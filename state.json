@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427320,
+ "tg_offset": 147427321,
  "last_summary": "2026-12-15",
  "alerts": {
   "BTC": {
@@ -67,7 +67,7 @@
    "move": 1797350789
   },
   "RGTI": {
-   "move": 1797350536
+   "move": 1797368088
   },
   "RKLB": {
    "move": 1797363385
@@ -1171,16 +1171,13 @@
   {
    "ts": 1797348646,
    "kind": "evento"
+  },
+  {
+   "ts": 1797368106,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-14T21:16+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho do dia 7 de 7: a carteira vale 246,78 €, contra 250 € no início (−1,3%). Está tudo em saldo livre. Fechaste 27 trades: 11 ganhos e 16 perdas. As comissões custaram 2,66 €. A SOXL caiu 10% (30,71 $), o NVDA 3% e o AMD 2,6%. Os futuros do Nasdaq estão em −1,16%.\n\n🧭 A minha leitura:\n1. Pesquisei a causa da queda da SOXL e não encontrei notícia de hoje. É uma queda dos chips ×3, coerente com NVDA e AMD a perder 2 a 3%.\n2. Trades de hoje: ANT +1,67 € e BRVE +0,62 €. As perdas foram SNDK −0,93 €, ORKA −0,72 € e MAAS −0,72 €, e PRM, XE e VKTX perderam cerca de 0,19 € cada.\n3. Disciplina boa: stops a funcionar, perdas pequenas, sem alavancagem e posições fechadas às 20:50. O erro foi perseguir saltos sem causa clara e pagar comissões em cada um.\n4. Para aprender: sete dias são uma amostra pequena e não provam nada. Ainda assim, o saldo ficou perto de zero antes de comissões.\n5. Cripto está em medo extremo (índice 6). O DOT tem RSI 27, mas continua em tendência de queda.\n\n🛠 O que faria: não fazer nada. As ações estão fechadas e a Oracle apresenta resultados esta noite. Pode mexer com os chips e a IA na abertura, com os futuros já em queda.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-15T07:00+00:00",
    "motivos": [
@@ -1208,6 +1205,13 @@
     "SOXL mexeu −4,6% numa hora"
    ],
    "texto": "📉 SOXL (chips ×3) cai 4,6% numa hora, para 31,31 $. NVDA −1,6%, AMD −2,2%, SMCI −2,3% e CRWV −3,2% a acompanhar. O Nasdaq aguenta (futuros −0,02%) e o VIX está em 25,6. Cripto sem alívio: BTC −4,8% em 24h, medo extremo (5).\n\n🧭 A minha leitura: pesquisei a causa e não encontrei notícia de hoje sobre chips. Os resultados eram de outras datas. Parece uma realização de lucros nos chips, amplificada pelo ×3 da SOXL. Ontem a Ásia também fechou em queda por receio com a IA, e a China teve dados fracos em novembro. Isto é uma ligação provável, mas não confirmada. A RLAY (+17%) sobe sem que eu tenha encontrado a causa de hoje. A MANE (+12%) também não tem causa confirmada. Sem razão clara, não as sugiro.\n\n🛠 Posições automáticas, todas de 20 €, com stops perto do preço:\n- RLAY: stop 21,94 $, preço 22,93 $. O RSI está em 74, por isso o risco de devolver o salto é alto. Se quiseres garantir lucro, /vender RLAY.\n- LFTO: stop 27,86 $, preço 28,03 $, quase a ser ativado. O stop trata disso.\n- DOT: stop 0,499 €, preço 0,5065 €. O stop trata disso.\n- TDW e MANE: sem notícia que as sustente. Se quiseres reduzir risco, /vender MANE.\n\nNão fazer nada de novo. Não compres SOXL a cair: é alavancada ×3 e perde valor depressa. Hoje é o último dia do teste e tens 146,78 € livres.\n\nConfiança: baixa.\n\nFontes: pesquisas web sem resultados datados de hoje."
+  },
+  {
+   "quando": "2026-12-15T20:55+00:00",
+   "motivos": [
+    "RGTI mexeu +8,1% em 24h"
+   ],
+   "texto": "📈 A RGTI sobe 8,1% em 24h, para 10,78 $, e +3,5% na última hora. Está no máximo do dia. A IONQ também sobe 6,2%, por isso é um movimento do setor quântico. Os futuros do Nasdaq estão em −0,18%, o S&P em −0,81% e o VIX em 24,6.\n\n🧭 A minha leitura: pesquisei a causa e não encontrei notícia de hoje sobre a Rigetti nem sobre quânticas. Só apareceram artigos de meses anteriores. Sem razão confirmada, isto parece fluxo especulativo do setor. O RSI está em 69, perto de sobrecompra, e a tendência de fundo é negativa. A bolsa fecha às 21:00, daqui a 5 minutos. Comprar agora seria perseguir um salto sem causa e sem tempo para o stop funcionar.\n\nNas cripto, o BTC está em 42 175 € (−2,7%) e o DOT em 0,5045 € (+1%). O medo é extremo (5) e o RSI está abaixo de 26. Isso pode dar um ressalto, mas a tendência continua a descer e não há notícia que o sustente. A Ásia fechou em baixa (Hang Seng −0,45%) por dados chineses fracos e receio com a IA. Esse receio pesa nas tecnológicas e nas cripto.\n\n🛠 O que faria: não fazer nada. Não tens posições abertas e tens 245,80 € livres. Hoje é o último dia do teste. Fechar sem risco aberto é uma boa disciplina e evita decisões forçadas a 5 minutos do fecho. Se quiseres estudar a RGTI, vê amanhã se segura acima do máximo dos primeiros 30 minutos antes de pensares em entrar.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1227,7 +1231,8 @@
   "VKTX:1h": 1797349208,
   "VKTX:24h": 1797265993,
   "RKLB:1h": 1797349776,
-  "OKLO:1h": 1797350918
+  "OKLO:1h": 1797350918,
+  "RGTI:24h": 1797368088
  },
  "slots_done": {
   "21:15": "2026-12-14",
@@ -3678,6 +3683,11 @@
    "acc": 0
   },
   "TIC": {
+   "d": "2026-12-15",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BBWI": {
    "d": "2026-12-15",
    "lvl": 0,
    "acc": 0
