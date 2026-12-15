@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427316,
- "last_summary": "2026-12-14",
+ "last_summary": "2026-12-15",
  "alerts": {
   "BTC": {
    "brk_dn": 1797312829,
@@ -924,16 +924,13 @@
   {
    "ts": 1797282955,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797318021,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-14T16:25+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "💬 Sim, eu venderia a LYCA agora.\n\n📊 A LYCA está a 50,92 $, com +17,9% hoje e +18,5% em 7 dias. O bot comprou a 47,95 $, por isso ganhas cerca de 1,2 €. O stop está em 48,56 $, só 4,6% abaixo do preço.\n\n🧭 Pesquisei e não encontrei a causa deste salto. Só vi a entrada em bolsa a 23/10 a 18 $ e dados clínicos iniciais de fase 1 (amostra pequena, 6 doentes). Os resultados seguintes só chegam em 2027. A ação tem 36 dias de bolsa e o RSI está em 80, ou seja, subiu depressa demais. Depois de +20% num dia sem razão clara, o risco de devolver parte é alto. Hoje é o último dia do teste, e as posições automáticas fecham às 20:50 de qualquer forma. Vender agora garante o ganho em vez de depender do fecho.\n\n🛠 O que faria: /vender LYCA\n\nSe preferires arriscar mais, deixa a posição com o stop em 48,56 $. Nesse caso podes subi-lo com /stop LYCA 50. Como o salto não tem causa, eu não apostava nisso.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-14T16:26+00:00",
    "motivos": [
@@ -961,6 +958,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Fecho do dia 7 de 7: a carteira vale 246,78 €, contra 250 € no início (−1,3%). Está tudo em saldo livre. Fechaste 27 trades: 11 ganhos e 16 perdas. As comissões custaram 2,66 €. A SOXL caiu 10% (30,71 $), o NVDA 3% e o AMD 2,6%. Os futuros do Nasdaq estão em −1,16%.\n\n🧭 A minha leitura:\n1. Pesquisei a causa da queda da SOXL e não encontrei notícia de hoje. É uma queda dos chips ×3, coerente com NVDA e AMD a perder 2 a 3%.\n2. Trades de hoje: ANT +1,67 € e BRVE +0,62 €. As perdas foram SNDK −0,93 €, ORKA −0,72 € e MAAS −0,72 €, e PRM, XE e VKTX perderam cerca de 0,19 € cada.\n3. Disciplina boa: stops a funcionar, perdas pequenas, sem alavancagem e posições fechadas às 20:50. O erro foi perseguir saltos sem causa clara e pagar comissões em cada um.\n4. Para aprender: sete dias são uma amostra pequena e não provam nada. Ainda assim, o saldo ficou perto de zero antes de comissões.\n5. Cripto está em medo extremo (índice 6). O DOT tem RSI 27, mas continua em tendência de queda.\n\n🛠 O que faria: não fazer nada. As ações estão fechadas e a Oracle apresenta resultados esta noite. Pode mexer com os chips e a IA na abertura, com os futuros já em queda.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-15T07:00+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Cripto continua a cair: ETH 1 264,75 € (−8,1% em 24h), BTC 40 719 € (−7,5%). O medo extremo está em 5 e o RSI do ETH em 29. A SOXL cai 10% (30,71 $) e a VKTX sobe 4,1% (39,69 $). Os futuros do Nasdaq sobem 0,64%, depois de ontem terem fechado em queda.\n\n🧭 A minha leitura: pesquisei as causas e não encontrei notícia de hoje, nem para cripto, nem para a VKTX, nem para a Oracle. Não consegui confirmar como correram os resultados da Oracle de ontem. A SOXL multiplica por 3 os chips, por isso é coerente com NVDA −3% e AMD −2,6%. Um ressalto dos futuros não chega para apanhar uma queda de 35% em 7 dias. O ETH está sobrevendido, mas a tendência continua negativa. A VKTX está sobrecomprada (RSI 75) e sem causa visível. Hoje apresentam resultados HEI, NDSN, WOR e BHP, que não mexem com os teus ativos.\n\n🛠 O que faria: não fazer nada. Estás 100% em saldo livre (246,78 €) e a perder 1,3% no teste. Comprar um ressalto sem confirmação só acrescenta comissões. Se quiseres mesmo testar o ETH, o máximo seria /comprar ETH 25 e depois /stop ETH 1150. Não o recomendo.\n\nConfiança: média.\n\n🌏 China e Ásia: noite fraca e sem choque. Hang Seng −0,57%, Nikkei −0,83%, Austrália −0,41% e Xangai +0,05%. A economia chinesa ficou abaixo do esperado e o índice do dólar está forte, o que pesa nas cripto, como se viu em BTC e XRP. O Xi falou em cooperação com os EUA, o que é neutro. Hong Kong fecha às 08:00 e pode ainda mexer nas cripto esta manhã."
   }
  ],
  "marks": {
@@ -982,12 +986,12 @@
  },
  "slots_done": {
   "21:15": "2026-12-14",
-  "07:00": "2026-12-14",
+  "07:00": "2026-12-15",
   "14:40": "2026-12-14"
  },
  "day_start": {
-  "date": "2026-12-14",
-  "equity": 247.22298685175144
+  "date": "2026-12-15",
+  "equity": 246.77842327441476
  },
  "opinions": [
   {
