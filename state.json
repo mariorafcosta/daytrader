@@ -1215,16 +1215,13 @@
   {
    "ts": 1797431435,
    "kind": "evento"
+  },
+  {
+   "ts": 1797432060,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-15T15:31+00:00",
-   "motivos": [
-    "SOXL mexeu −4,6% numa hora"
-   ],
-   "texto": "📉 SOXL (chips ×3) cai 4,6% numa hora, para 31,31 $. NVDA −1,6%, AMD −2,2%, SMCI −2,3% e CRWV −3,2% a acompanhar. O Nasdaq aguenta (futuros −0,02%) e o VIX está em 25,6. Cripto sem alívio: BTC −4,8% em 24h, medo extremo (5).\n\n🧭 A minha leitura: pesquisei a causa e não encontrei notícia de hoje sobre chips. Os resultados eram de outras datas. Parece uma realização de lucros nos chips, amplificada pelo ×3 da SOXL. Ontem a Ásia também fechou em queda por receio com a IA, e a China teve dados fracos em novembro. Isto é uma ligação provável, mas não confirmada. A RLAY (+17%) sobe sem que eu tenha encontrado a causa de hoje. A MANE (+12%) também não tem causa confirmada. Sem razão clara, não as sugiro.\n\n🛠 Posições automáticas, todas de 20 €, com stops perto do preço:\n- RLAY: stop 21,94 $, preço 22,93 $. O RSI está em 74, por isso o risco de devolver o salto é alto. Se quiseres garantir lucro, /vender RLAY.\n- LFTO: stop 27,86 $, preço 28,03 $, quase a ser ativado. O stop trata disso.\n- DOT: stop 0,499 €, preço 0,5065 €. O stop trata disso.\n- TDW e MANE: sem notícia que as sustente. Se quiseres reduzir risco, /vender MANE.\n\nNão fazer nada de novo. Não compres SOXL a cair: é alavancada ×3 e perde valor depressa. Hoje é o último dia do teste e tens 146,78 € livres.\n\nConfiança: baixa.\n\nFontes: pesquisas web sem resultados datados de hoje."
-  },
   {
    "quando": "2026-12-15T20:55+00:00",
    "motivos": [
@@ -1252,6 +1249,13 @@
     "SOXL mexeu +15,3% em 24h"
    ],
    "texto": "📊 Dia 7 de 7, sem posições, 245,80 € livres. A SOXL (ETF de chips ×3) sobe 16,3% a 35,06 $. Já tinha +12% na pré-abertura. Também sobem a AMD +7,1%, a CRWV +6,7%, a ORCL +9,9% e a JBL +21% (resultados). Os futuros do Nasdaq sobem 1,44%. As cripto descem: BTC −2,9%, ETH −2,5%, SUI −4,1%. O PEPE sobe 2,3%. O medo cripto está em 6.\n\n🧭 Pesquisei a causa e não encontrei notícia confirmada de hoje. O que os dados mostram é um dia forte para IA e chips, com Jabil e Oracle a subir muito e a arrastar o setor. A SOXL é triplamente alavancada: sobe e cai três vezes mais do que os chips. Depois de +16% num dia, o risco de devolver parte é alto. A China traz um sinal positivo (acordo EUA–China de cooperação em semicondutores), mas não consegui confirmar os detalhes. O PEPE e o SUI não têm notícia que os sustente. O SUI está sobrevendido (RSI 21), mas em tendência descendente. A ETH também (RSI 29).\n\n🛠 O que faria: não fazer nada. A bolsa abriu agora, os primeiros 30 minutos são os mais voláteis e comprar um ETF ×3 depois de um salto destes é correr atrás. As regras automáticas também dizem para não comprar a SOXL. Terminar o teste sem risco aberto é uma decisão válida. Se quiseres mesmo estudá-la, só depois das 15:00, com valor pequeno, e o stop abaixo do mínimo dos primeiros 30 minutos.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-16T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Wall Street abriu forte nos chips e fraca nas cripto. O Nasdaq sobe 1,2% nos futuros.\n- AMD +5,5%, NVDA +3,4%, ANT +2,8%, PLTR +1,3%, TSLA +0,2%.\n- COIN −2,0% e MSTR −3,0%, a seguir ao BTC (−3,1%, 40 627 €). O medo cripto está em 6.\n- A JBL, a tua única posição, abriu perto de 289 $ e já está nos 273 $ (+14,8% no dia). O salto da pré-abertura (+21%) está a desfazer-se.\n\n🧭 A Jabil apresentou resultados e a procura de IA continua forte. Não consegui confirmar números precisos de hoje. A JBL já está abaixo do preço a que o bot comprou (289 $), com RSI 70, e o gap está a encolher. Isso é um sinal pior do que um gap que se mantém. Para o resto do setor (AMD, SMCI +6,8%, CRWV +7,6%, SOXL +15,6%) não encontrei causa confirmada hoje. Não é um salto com razão clara. Os primeiros 30 minutos são os mais voláteis. A China traz uma nota positiva (cooperação EUA–China em semicondutores), mas sem detalhes confirmados.\n\n🛠 O que faria: nenhuma compra hoje. Não vejo candidatas claras.\nDeixava a JBL com o stop automático em 265,91 $, que está ao nível certo. Se fechar abaixo do mínimo da abertura, o stop trata disso. Se preferires sair já: /vender JBL\nTerminar o último dia sem mais risco aberto é uma decisão válida.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1277,7 +1281,7 @@
  "slots_done": {
   "21:15": "2026-12-15",
   "07:00": "2026-12-16",
-  "14:40": "2026-12-15"
+  "14:40": "2026-12-16"
  },
  "day_start": {
   "date": "2026-12-16",
@@ -1655,7 +1659,7 @@
   "BRVE": {
    "d": "2026-12-16",
    "lvl": 0,
-   "acc": 0
+   "acc": 1797432046.4195366
   },
   "WIX": {
    "d": "2026-12-16",
@@ -1849,7 +1853,7 @@
   },
   "FRVO": {
    "d": "2026-12-16",
-   "lvl": 15,
+   "lvl": 20,
    "acc": 1797431476.3974125
   },
   "BB": {
@@ -2214,7 +2218,7 @@
   },
   "WOR": {
    "d": "2026-12-16",
-   "lvl": 10,
+   "lvl": 15,
    "acc": 0
   },
   "EXK": {
@@ -2723,6 +2727,91 @@
    "acc": 0
   },
   "HMY": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TRMB": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SKE": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "U": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BF-A": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TM": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FSM": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AYA": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALGM": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OR": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FNV": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MRNA": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SBSW": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INTU": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACMR": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FRHC": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ON": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ORKA": {
    "d": "2026-12-16",
    "lvl": 0,
    "acc": 0
