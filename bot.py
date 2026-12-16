@@ -1070,6 +1070,68 @@ def auto_open(state, sym, kind, why, strategy, stop_pct, trail_now):
     return True
 
 
+REVIEW_AT = 100   # fechos da aceleração a partir dos quais se faz a revisão do teste
+
+
+def trade_pct(x):
+    """Resultado de um fecho em % do dinheiro lá posto (já com comissões)."""
+    if "margin" in x:
+        stake = x["margin"]                        # conta CFD
+    elif "eur" in x:
+        stake = x["eur"] - x["fee"] - x["pnl"]     # carteira: o que a posição custou
+    else:
+        stake = AUTO_AMOUNT                        # conta rápida: não guarda o valor
+    return x["pnl"] / stake * 100 if stake > 0 else 0.0
+
+
+def strategy_verdict(trades):
+    """(emoji, frase) sobre uma estratégia, por regras fixas: lucro, sorte e nº de fechos."""
+    n = len(trades)
+    if n < 10:
+        return "⚪", "ainda é cedo para dizer"
+    xs = [trade_pct(x) for x in trades]
+    avg = sum(xs) / n
+    sd = (sum((x - avg) ** 2 for x in xs) / (n - 1)) ** 0.5
+    t = avg / (sd / n ** 0.5) if sd else 0.0
+    total = sum(x["pnl"] for x in trades)
+    if abs(avg) < 0.1:
+        return "🟡", "empatada: nem ganha nem perde"
+    if avg < 0 or total <= 0:
+        return "🔴", ("a correr mal, e já não parece só azar" if t <= -2
+                      else "a correr mal, mas ainda pode ser azar")
+    if total - sum(sorted(x["pnl"] for x in trades)[-2:]) <= 0:
+        return "🟡", "com lucro, mas só graças a uma ou duas jogadas"
+    if t < 2 or n < REVIEW_AT:
+        return "🟡", "a correr bem, mas ainda pode ser sorte"
+    return "🟢", "a correr bem, e já não parece só sorte"
+
+
+def scoreboard_opinion(strategies, day):
+    """A opinião do placar. O veredicto geral é o da aceleração, a estratégia em teste."""
+    by_name = {short: trades for _, short, trades in strategies if short}
+    main = by_name["aceleração"]
+    emoji, text = strategy_verdict(main)
+    out = [f"{emoji} <b>A minha opinião</b>: a aceleração está {text}."
+           if emoji != "⚪" else f"{emoji} <b>A minha opinião</b>: {text}."]
+    if main:
+        avg = sum(trade_pct(x) for x in main) / len(main)
+        out.append(f"Em média dá {pct_str(avg)} por jogada, já com comissões.")
+    auto_today = [x["pnl"] for name in ("aceleração", "gap") for x in by_name[name]
+                  if x["t"].startswith(day)]
+    if auto_today:
+        tot = sum(auto_today)
+        out.append(f"O dia foi {'bom' if tot > 0 else 'mau'} para o modo automático: {money(tot)}.")
+    for name, label in (("rápida", "Conta rápida"), ("CFD", "CFD"), ("gap", "Gap")):
+        if by_name[name]:
+            e, txt = strategy_verdict(by_name[name])
+            out.append(f"{e} {label}: {txt}.")
+    if len(main) < REVIEW_AT:
+        out.append(f"Revisão do teste: {len(main)} de {REVIEW_AT} fechos da aceleração.")
+    else:
+        out.append(f"Já há {len(main)} fechos da aceleração: está na hora de rever o teste.")
+    return "\n".join(out)
+
+
 def check_scoreboard(state):
     """21:05 — placar do dia: as 4 formas de jogar lado a lado, com o total da semana."""
     t = now_local()
@@ -1122,7 +1184,8 @@ def check_scoreboard(state):
             if best_wk else "")
          + f"\nCarteira: {money(total)} ({pct_str(pct(total, START_CASH))}) · "
            f"CFD: {money(cfd_value(state))} · Rápida: {money(fast_value(state))}"
-         + "\n<i>Um dia não prova nada; o que conta é o total no dia 14 (/relatorio).</i>")
+         + "\n\n" + scoreboard_opinion(strategies, day)
+         + "\n<i>Um dia não prova nada; o que conta é o total (/relatorio).</i>")
 
 
 def check_gap_trades(state):
