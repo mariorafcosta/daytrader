@@ -1429,16 +1429,13 @@
   {
    "ts": 1797453043,
    "kind": "evento"
+  },
+  {
+   "ts": 1797455722,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-16T14:31+00:00",
-   "motivos": [
-    "SOXL mexeu +15,3% em 24h"
-   ],
-   "texto": "📊 Dia 7 de 7, sem posições, 245,80 € livres. A SOXL (ETF de chips ×3) sobe 16,3% a 35,06 $. Já tinha +12% na pré-abertura. Também sobem a AMD +7,1%, a CRWV +6,7%, a ORCL +9,9% e a JBL +21% (resultados). Os futuros do Nasdaq sobem 1,44%. As cripto descem: BTC −2,9%, ETH −2,5%, SUI −4,1%. O PEPE sobe 2,3%. O medo cripto está em 6.\n\n🧭 Pesquisei a causa e não encontrei notícia confirmada de hoje. O que os dados mostram é um dia forte para IA e chips, com Jabil e Oracle a subir muito e a arrastar o setor. A SOXL é triplamente alavancada: sobe e cai três vezes mais do que os chips. Depois de +16% num dia, o risco de devolver parte é alto. A China traz um sinal positivo (acordo EUA–China de cooperação em semicondutores), mas não consegui confirmar os detalhes. O PEPE e o SUI não têm notícia que os sustente. O SUI está sobrevendido (RSI 21), mas em tendência descendente. A ETH também (RSI 29).\n\n🛠 O que faria: não fazer nada. A bolsa abriu agora, os primeiros 30 minutos são os mais voláteis e comprar um ETF ×3 depois de um salto destes é correr atrás. As regras automáticas também dizem para não comprar a SOXL. Terminar o teste sem risco aberto é uma decisão válida. Se quiseres mesmo estudá-la, só depois das 15:00, com valor pequeno, e o stop abaixo do mínimo dos primeiros 30 minutos.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-16T14:41+00:00",
    "motivos": [
@@ -1467,6 +1464,13 @@
     "SOXL mexeu +21,5% em 24h"
    ],
    "texto": "📊 Dia 7 de 7, 20:30. A SOXL (chips ×3) sobe 21,6% em 24h (36,67 $). A AMD faz +10%, a CRWV +14% e a SMCI +9,6%. Os futuros do Nasdaq estão em +2,3%. A JBL salta ~20% (285 $) no dia dos resultados.\n\n🧭 Pesquisei e não encontrei notícia datada de hoje que explique o salto dos chips. Também não confirmei os números da Jabil nem a causa dos saltos da ALKS (+29%) e da FRVO (+23%). Pode ser a cooperação EUA–China em semicondutores, mas não está confirmada como causa. A SOXL é ×3, por isso sobe e cai o triplo dos chips. Depois de +20% num dia, o risco de devolver parte é alto. A SLS cai 18% na pré-abertura e a LEGN está abaixo das médias. Para as duas não há causa confirmada.\n\nPosições automáticas (20 € cada), todas sem causa confirmada:\n- JBL 285 $, acima dos 289 $ de compra? Não, ainda ligeiramente abaixo. Stop 265,9 $.\n- ALKS 68,9 $, acima dos 64 $ de compra. Stop 65,4 $.\n- FRVO 16,6 $, acima dos 16,07 $ de compra. Stop 16,15 $.\n- SLS 11,6 $ na pré-abertura, perto do stop 10,49 $.\n- LEGN 16,7 $, abaixo da compra, stop 16,41 $.\n\n🛠 O que faria: não comprar nada. Não correr atrás da SOXL, da ALKS ou da FRVO. Os stops protegem e o bot fecha as ações às 20:50, por isso o teste acaba sem risco aberto. Se quiseres fechar já a mais frágil, a LEGN (tendência negativa): /vender LEGN\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-16T21:15+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Fecho do dia 7 de 7. A carteira está em 245 € (−2% desde os 250 €), toda em dinheiro e sem posições abertas. Hoje as ações automáticas fecharam às 20:50 com um resultado de cerca de −0,8 €. Os futuros do Nasdaq sobem 1,9%, mas as ações já fecharam.\n\nEm foco: RKLB −5,6% (53,79 $), ETH −2,9% (1 264 €) e ASTS +0,2% (23,02 $). A cripto continua em medo extremo (índice 6). O BTC está nos 41 054 €, −2,2% em 24h.\n\n🧭 Leitura: não confirmei a causa do recuo da RKLB nem do salto dos chips (SOXL +19%, AMD +9%). As regras automáticas dizem para não comprar RKLB e ASTS, porque estão em tendência de queda. A ETH está sobrevendida (RSI 30), mas a tendência continua negativa.\n\nBalanço dos trades de hoje:\n- Ganhos: ALKS +1,18 € e FRVO +0,55 €.\n- Perdas: GRAL −0,77 €, WOR −0,83 €, SLS −0,28 €, LEGN −0,36 € e JBL (gap) −0,28 €.\n- No total do teste: 41 trades fechados, 17 ganhos e 24 perdas. Pagaste 3,6 € de comissões, o que já explica mais de metade da perda de 5 €.\n- Disciplina: os stops funcionaram e as perdas ficaram pequenas. O ponto fraco é comprar saltos sem causa confirmada: ganhou-se pouco e perdeu-se com frequência.\n\n🛠 O que faria: não fazer nada. Terminar o teste em dinheiro é uma boa decisão e ainda não há sinal claro de entrada. Se quiseres observar a ETH, espera por um ressalto confirmado em vez de comprar a queda.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1493,7 +1497,7 @@
   "SMCI:24h": 1797446986
  },
  "slots_done": {
-  "21:15": "2026-12-15",
+  "21:15": "2026-12-16",
   "07:00": "2026-12-16",
   "14:40": "2026-12-16"
  },
