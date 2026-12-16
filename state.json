@@ -80,7 +80,7 @@
   },
   "SMCI": {},
   "CRWV": {
-   "move": 1797348631
+   "move": 1797437139
   },
   "VKTX": {
    "move": 1797349015,
@@ -88,7 +88,7 @@
   },
   "UNG": {},
   "SOXL": {
-   "move": 1797361503
+   "move": 1797437139
   }
  },
  "paper": {
@@ -1308,10 +1308,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797172877,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797196531,
    "kind": "agendado"
   },
@@ -1390,16 +1386,13 @@
   {
    "ts": 1797432060,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797437153,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-15T20:55+00:00",
-   "motivos": [
-    "RGTI mexeu +8,1% em 24h"
-   ],
-   "texto": "📈 A RGTI sobe 8,1% em 24h, para 10,78 $, e +3,5% na última hora. Está no máximo do dia. A IONQ também sobe 6,2%, por isso é um movimento do setor quântico. Os futuros do Nasdaq estão em −0,18%, o S&P em −0,81% e o VIX em 24,6.\n\n🧭 A minha leitura: pesquisei a causa e não encontrei notícia de hoje sobre a Rigetti nem sobre quânticas. Só apareceram artigos de meses anteriores. Sem razão confirmada, isto parece fluxo especulativo do setor. O RSI está em 69, perto de sobrecompra, e a tendência de fundo é negativa. A bolsa fecha às 21:00, daqui a 5 minutos. Comprar agora seria perseguir um salto sem causa e sem tempo para o stop funcionar.\n\nNas cripto, o BTC está em 42 175 € (−2,7%) e o DOT em 0,5045 € (+1%). O medo é extremo (5) e o RSI está abaixo de 26. Isso pode dar um ressalto, mas a tendência continua a descer e não há notícia que o sustente. A Ásia fechou em baixa (Hang Seng −0,45%) por dados chineses fracos e receio com a IA. Esse receio pesa nas tecnológicas e nas cripto.\n\n🛠 O que faria: não fazer nada. Não tens posições abertas e tens 245,80 € livres. Hoje é o último dia do teste. Fechar sem risco aberto é uma boa disciplina e evita decisões forçadas a 5 minutos do fecho. Se quiseres estudar a RGTI, vê amanhã se segura acima do máximo dos primeiros 30 minutos antes de pensares em entrar.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-15T21:15+00:00",
    "motivos": [
@@ -1427,6 +1420,14 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Wall Street abriu forte nos chips e fraca nas cripto. O Nasdaq sobe 1,2% nos futuros.\n- AMD +5,5%, NVDA +3,4%, ANT +2,8%, PLTR +1,3%, TSLA +0,2%.\n- COIN −2,0% e MSTR −3,0%, a seguir ao BTC (−3,1%, 40 627 €). O medo cripto está em 6.\n- A JBL, a tua única posição, abriu perto de 289 $ e já está nos 273 $ (+14,8% no dia). O salto da pré-abertura (+21%) está a desfazer-se.\n\n🧭 A Jabil apresentou resultados e a procura de IA continua forte. Não consegui confirmar números precisos de hoje. A JBL já está abaixo do preço a que o bot comprou (289 $), com RSI 70, e o gap está a encolher. Isso é um sinal pior do que um gap que se mantém. Para o resto do setor (AMD, SMCI +6,8%, CRWV +7,6%, SOXL +15,6%) não encontrei causa confirmada hoje. Não é um salto com razão clara. Os primeiros 30 minutos são os mais voláteis. A China traz uma nota positiva (cooperação EUA–China em semicondutores), mas sem detalhes confirmados.\n\n🛠 O que faria: nenhuma compra hoje. Não vejo candidatas claras.\nDeixava a JBL com o stop automático em 265,91 $, que está ao nível certo. Se fechar abaixo do mínimo da abertura, o stop trata disso. Se preferires sair já: /vender JBL\nTerminar o último dia sem mais risco aberto é uma decisão válida.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-16T16:06+00:00",
+   "motivos": [
+    "CRWV mexeu −4,4% numa hora",
+    "SOXL mexeu −4,6% numa hora"
+   ],
+   "texto": "📊 Dia 7 de 7. A CRWV desce 4,4% numa hora (43,17 $) e a SOXL 4,3% (33,50 $). Ambas estavam a subir forte de manhã: a SOXL fazia +16% e a CRWV +7%. Os futuros do Nasdaq ainda sobem 0,9%, por isso é uma devolução de ganhos, não um colapso.\n\n🧭 Pesquisei e não encontrei notícia de hoje que explique a queda. Também não confirmei a causa dos saltos da ALKS, FRVO, WOR e SLS. A leitura mais provável é realização de lucros depois de um salto grande em chips e IA. A ANT (−4,7%, 127 $) e a RKLB (−4,6%) caem também. A China não traz nada novo. A SOXL é ×3, por isso oscila três vezes mais do que os chips. Cripto continua fraca (BTC 40 020 €, medo extremo 6).\n\nAs 5 posições automáticas estão perto dos stops, todas sem causa confirmada:\n- JBL 272,5 $ (stop 265,9), abaixo dos 289 $ de compra.\n- ALKS 63,8 $ (stop 61,1).\n- FRVO 15,6 $ (stop 15,3).\n- SLS 10,8 $ (stop 10,5).\n- WOR 63,3 $ (stop 62,3).\n\n🛠 O que faria: não fazer nada. Não comprar CRWV nem SOXL: as regras automáticas dizem não, e comprar depois de um salto que está a desfazer-se é correr atrás. Os stops protegem as posições e o bot fecha as ações às 20:50. Se preferires acabar o teste sem risco, a FRVO é a mais frágil: /vender FRVO\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1436,13 +1437,13 @@
   "MSTR:24h": 1797435545,
   "COIN:1h": 1796916853,
   "AMD:1h": 1796916921,
-  "SOXL:1h": 1797348631,
+  "SOXL:1h": 1797437139,
   "RGTI:1h": 1797435037,
   "IONQ:1h": 1797350918,
   "ASTS:1h": 1797435357,
   "SOXL:24h": 1797431415,
   "CRWV:24h": 1797431476,
-  "CRWV:1h": 1797350981,
+  "CRWV:1h": 1797437139,
   "VKTX:1h": 1797349208,
   "VKTX:24h": 1797265993,
   "RKLB:1h": 1797435037,
@@ -3299,6 +3300,16 @@
    "acc": 0
   },
   "IOT": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QLYS": {
+   "d": "2026-12-16",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HUT": {
    "d": "2026-12-16",
    "lvl": 0,
    "acc": 0
