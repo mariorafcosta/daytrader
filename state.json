@@ -1423,16 +1423,13 @@
   {
    "ts": 1797437153,
    "kind": "evento"
+  },
+  {
+   "ts": 1797446552,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-15T21:15+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho do dia 7 de 7. A carteira está em 245,80 €, ou seja −1,7% face aos 250 € iniciais, sem posições abertas. Hoje o modo automático fez 7 trades e o resultado foi cerca de −1 €. As cripto ficaram em queda: BTC −2,7% (42 033 €) e DOT +0,6%. O medo cripto está em 5. Os futuros apontam para amanhã mais fraco: Nasdaq −0,78%, S&P −1,2%, e o ouro sobe 1%.\n\n🧭 Balanço franco dos trades de hoje:\n- O DOT custou −1,05 €, a pior perda do dia. Foi apanhado pelo stop numa descida sem notícia.\n- O LFTO perdeu 0,49 €.\n- O GRAL ganhou 0,54 €, o melhor trade.\n- Os outros ficaram perto de zero (RLAY, MANE, TDW, PVLA), o que mostra que os stops e o fecho às 20:50 limitaram o dano.\n\nEm 34 trades fechados, 15 ganharam e 19 perderam. As comissões somam 3,18 €, mais do que o resultado líquido de vários dias. Lição principal: perseguir saltos sem causa clara dá ganhos pequenos e perdas do mesmo tamanho, e as comissões fazem a diferença. A disciplina nos stops funcionou. O ponto fraco foi entrar em saltos cuja razão não consegui confirmar.\n\n🛠 O que faria: não fazer nada. Com futuros em queda e VIX a 25, não há razão para entrar à pressa. A RGTI (+7,4%, RSI 68) é um salto sem causa conhecida. Se quiseres estudá-la amanhã, só depois dos primeiros 30 minutos de sessão, com stop abaixo do mínimo desse período.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-16T07:00+00:00",
    "motivos": [
@@ -1461,6 +1458,13 @@
     "SOXL mexeu −4,6% numa hora"
    ],
    "texto": "📊 Dia 7 de 7. A CRWV desce 4,4% numa hora (43,17 $) e a SOXL 4,3% (33,50 $). Ambas estavam a subir forte de manhã: a SOXL fazia +16% e a CRWV +7%. Os futuros do Nasdaq ainda sobem 0,9%, por isso é uma devolução de ganhos, não um colapso.\n\n🧭 Pesquisei e não encontrei notícia de hoje que explique a queda. Também não confirmei a causa dos saltos da ALKS, FRVO, WOR e SLS. A leitura mais provável é realização de lucros depois de um salto grande em chips e IA. A ANT (−4,7%, 127 $) e a RKLB (−4,6%) caem também. A China não traz nada novo. A SOXL é ×3, por isso oscila três vezes mais do que os chips. Cripto continua fraca (BTC 40 020 €, medo extremo 6).\n\nAs 5 posições automáticas estão perto dos stops, todas sem causa confirmada:\n- JBL 272,5 $ (stop 265,9), abaixo dos 289 $ de compra.\n- ALKS 63,8 $ (stop 61,1).\n- FRVO 15,6 $ (stop 15,3).\n- SLS 10,8 $ (stop 10,5).\n- WOR 63,3 $ (stop 62,3).\n\n🛠 O que faria: não fazer nada. Não comprar CRWV nem SOXL: as regras automáticas dizem não, e comprar depois de um salto que está a desfazer-se é correr atrás. Os stops protegem as posições e o bot fecha as ações às 20:50. Se preferires acabar o teste sem risco, a FRVO é a mais frágil: /vender FRVO\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-16T18:42+00:00",
+   "motivos": [
+    "AMD mexeu +8,1% em 24h"
+   ],
+   "texto": "📊 Dia 7 de 7. A AMD sobe 8,1% em 24h (449,27 $), no máximo do dia, com volume forte. A SOXL (chips ×3) faz +15%, a SMCI +7% e a NVDA +1,6%. Os futuros do Nasdaq sobem 1,05%. A cripto continua fraca (BTC 40 239 €, medo extremo 6).\n\n🧭 Pesquisei a causa da subida da AMD e não encontrei notícia de hoje que a explique. A leitura mais provável é um movimento de todo o setor de chips: a notícia de cooperação EUA–China em semicondutores pode ajudar, mas não está confirmada como causa. Também não confirmei os números da Jabil de hoje. A AMD tem RSI 58 e tendência de fundo negativa, por isso é um salto sem razão clara. Depois de +8% num dia, o risco de devolver parte é alto. Não vale a pena correr atrás.\n\nAs tuas 5 posições automáticas (20 € cada) estão todas perto dos stops, e nenhuma tem causa confirmada:\n- JBL 271,6 $ (stop 265,9), abaixo dos 289 $ de compra.\n- ALKS 66,5 $ (stop 63,2).\n- FRVO 16,7 $ (stop 15,9).\n- SLS 10,75 $ (stop 10,49), muito perto do stop.\n- LEGN 17,06 $ (stop 16,3). As regras automáticas dizem que não compraria.\n\n🛠 O que faria: não comprar nada e deixar os stops trabalharem. O bot fecha as ações às 20:50. Se quiseres acabar o teste sem risco aberto, a mais frágil é a SLS: /vender SLS\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1482,7 +1486,8 @@
   "RKLB:1h": 1797435037,
   "OKLO:1h": 1797350918,
   "RGTI:24h": 1797368088,
-  "RKLB:24h": 1797433061
+  "RKLB:24h": 1797433061,
+  "AMD:24h": 1797446534
  },
  "slots_done": {
   "21:15": "2026-12-15",
