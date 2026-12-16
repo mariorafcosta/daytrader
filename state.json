@@ -1515,7 +1515,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-15",
-  "pre": "2026-12-15"
+  "pre": "2026-12-16"
  },
  "auto": {
   "on": true,
@@ -1527,54 +1527,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-15",
+  "dia": "2026-12-16",
   "saltos": [
    {
-    "sym": "IQMX",
-    "chg": 21.69,
-    "price": 11.39,
-    "resultados": false
+    "sym": "JBL",
+    "chg": 20.88,
+    "price": 282.22,
+    "resultados": true
    },
    {
-    "sym": "ORKA",
-    "chg": 19.03,
-    "price": 111.97,
-    "resultados": false
-   },
-   {
-    "sym": "USAR",
-    "chg": -16.61,
-    "price": 5.32,
+    "sym": "RLAY",
+    "chg": 18.47,
+    "price": 23.1974,
     "resultados": false
    },
    {
     "sym": "SLS",
-    "chg": -14.37,
-    "price": 14.18,
+    "chg": -17.98,
+    "price": 11.61,
     "resultados": false
    },
    {
-    "sym": "PRM",
-    "chg": 12.65,
-    "price": 31.825,
+    "sym": "ORCL",
+    "chg": 13.57,
+    "price": 111.98,
     "resultados": false
    },
    {
-    "sym": "XE",
-    "chg": 12.1,
-    "price": 8.71,
+    "sym": "SOXL",
+    "chg": 12.18,
+    "price": 34.4503,
     "resultados": false
    },
    {
-    "sym": "SKYD",
-    "chg": 9.74,
-    "price": 7.7477,
+    "sym": "ACI",
+    "chg": -11.58,
+    "price": 10.54,
     "resultados": false
    },
    {
-    "sym": "LKFT",
-    "chg": -9.16,
-    "price": 32.03,
+    "sym": "NET",
+    "chg": 11.31,
+    "price": 346.77,
+    "resultados": false
+   },
+   {
+    "sym": "ABVX",
+    "chg": 11.21,
+    "price": 79.26,
     "resultados": false
    }
   ]
