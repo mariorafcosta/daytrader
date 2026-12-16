@@ -76,7 +76,7 @@
    "move": 1797447615
   },
   "OKLO": {
-   "move": 1797435291
+   "move": 1797449563
   },
   "SMCI": {},
   "CRWV": {
@@ -121,10 +121,10 @@
     "qty": 1.330090214108633,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 16.036,
+    "stop": 16.055,
     "auto": "acel",
     "entry": 16.065000534057617,
-    "peak": 16.88,
+    "peak": 16.9,
     "opened": 1797432301,
     "trail_after_half": false
    },
