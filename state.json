@@ -110,10 +110,10 @@
     "qty": 0.3341344760762412,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 65.43125,
+    "stop": 65.5215,
     "auto": "acel",
     "entry": 63.95000076293945,
-    "peak": 68.875,
+    "peak": 68.97,
     "opened": 1797432300,
     "trail_after_half": false
    },
@@ -1435,13 +1435,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-16T07:00+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "Sem posições abertas, 245,80 € livres, dia 7 de 7.\n\n📊 O BTC está em 41 287 € (+0,7% em 24h) e o medo cripto está em 6, extremo. Os futuros do Nasdaq sobem 1,02% e os do S&P 0,59%, mas o VIX está em 25,4. Ontem à noite os futuros apontavam para queda, por isso há uma reviravolta. Na Ásia, o Hang Seng caiu 0,74%, o Xangai 0,08% e o Nikkei 0,28%.\n\n🧭 A minha leitura: pesquisei e não encontrei notícia de hoje sobre a RGTI (+7,4%, RSI 61) nem sobre DOT e SUI. A RGTI continua um salto sem causa conhecida. DOT e SUI estão sobrevendidos (RSI 28 e 22) mas em tendência descendente. Isso pode dar um ressalto, mas não há nada que o sustente. Os futuros positivos podem ser só um ressalto técnico.\n\n🌏 China e Ásia: o Hang Seng caiu com receio sobre a IA e a atenção virada para o encontro Trump-Xi. Não consegui confirmar detalhes desse encontro. O Xangai ficou praticamente estável. Para os teus ativos, o receio com a IA pesa sobre NVDA e AMD e, por arrasto, sobre as cripto. Não vejo notícia chinesa específica sobre cripto ou Tesla. O Hong Kong fecha por volta das 08:00, por isso ainda pode mexer na manhã cripto.\n\nResultados hoje: Jabil (antes da abertura) pode mexer nas empresas de IA e servidores, como a SMCI. Lennar reporta depois do fecho.\n\n🛠 O que faria: não fazer nada. Quer a bolsa abra mais forte, quer não, os primeiros 30 minutos são os mais voláteis e os saltos sem causa costumam desfazer-se. Hoje é o último dia do teste e terminar sem risco aberto é uma decisão válida. Se quiseres estudar a RGTI, só depois das 15:00 e com stop abaixo do mínimo dos primeiros 30 minutos.\n\nConfiança: média."
-  },
-  {
    "quando": "2026-12-16T14:31+00:00",
    "motivos": [
     "SOXL mexeu +15,3% em 24h"
@@ -1469,6 +1462,13 @@
     "AMD mexeu +8,1% em 24h"
    ],
    "texto": "📊 Dia 7 de 7. A AMD sobe 8,1% em 24h (449,27 $), no máximo do dia, com volume forte. A SOXL (chips ×3) faz +15%, a SMCI +7% e a NVDA +1,6%. Os futuros do Nasdaq sobem 1,05%. A cripto continua fraca (BTC 40 239 €, medo extremo 6).\n\n🧭 Pesquisei a causa da subida da AMD e não encontrei notícia de hoje que a explique. A leitura mais provável é um movimento de todo o setor de chips: a notícia de cooperação EUA–China em semicondutores pode ajudar, mas não está confirmada como causa. Também não confirmei os números da Jabil de hoje. A AMD tem RSI 58 e tendência de fundo negativa, por isso é um salto sem razão clara. Depois de +8% num dia, o risco de devolver parte é alto. Não vale a pena correr atrás.\n\nAs tuas 5 posições automáticas (20 € cada) estão todas perto dos stops, e nenhuma tem causa confirmada:\n- JBL 271,6 $ (stop 265,9), abaixo dos 289 $ de compra.\n- ALKS 66,5 $ (stop 63,2).\n- FRVO 16,7 $ (stop 15,9).\n- SLS 10,75 $ (stop 10,49), muito perto do stop.\n- LEGN 17,06 $ (stop 16,3). As regras automáticas dizem que não compraria.\n\n🛠 O que faria: não comprar nada e deixar os stops trabalharem. O bot fecha as ações às 20:50. Se quiseres acabar o teste sem risco aberto, a mais frágil é a SLS: /vender SLS\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-16T20:30+00:00",
+   "motivos": [
+    "SOXL mexeu +21,5% em 24h"
+   ],
+   "texto": "📊 Dia 7 de 7, 20:30. A SOXL (chips ×3) sobe 21,6% em 24h (36,67 $). A AMD faz +10%, a CRWV +14% e a SMCI +9,6%. Os futuros do Nasdaq estão em +2,3%. A JBL salta ~20% (285 $) no dia dos resultados.\n\n🧭 Pesquisei e não encontrei notícia datada de hoje que explique o salto dos chips. Também não confirmei os números da Jabil nem a causa dos saltos da ALKS (+29%) e da FRVO (+23%). Pode ser a cooperação EUA–China em semicondutores, mas não está confirmada como causa. A SOXL é ×3, por isso sobe e cai o triplo dos chips. Depois de +20% num dia, o risco de devolver parte é alto. A SLS cai 18% na pré-abertura e a LEGN está abaixo das médias. Para as duas não há causa confirmada.\n\nPosições automáticas (20 € cada), todas sem causa confirmada:\n- JBL 285 $, acima dos 289 $ de compra? Não, ainda ligeiramente abaixo. Stop 265,9 $.\n- ALKS 68,9 $, acima dos 64 $ de compra. Stop 65,4 $.\n- FRVO 16,6 $, acima dos 16,07 $ de compra. Stop 16,15 $.\n- SLS 11,6 $ na pré-abertura, perto do stop 10,49 $.\n- LEGN 16,7 $, abaixo da compra, stop 16,41 $.\n\n🛠 O que faria: não comprar nada. Não correr atrás da SOXL, da ALKS ou da FRVO. Os stops protegem e o bot fecha as ações às 20:50, por isso o teste acaba sem risco aberto. Se quiseres fechar já a mais frágil, a LEGN (tendência negativa): /vender LEGN\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1483,7 +1483,7 @@
   "IONQ:1h": 1797350918,
   "ASTS:1h": 1797435357,
   "SOXL:24h": 1797453029,
-  "CRWV:24h": 1797431476,
+  "CRWV:24h": 1797453098,
   "CRWV:1h": 1797437139,
   "VKTX:1h": 1797349208,
   "VKTX:24h": 1797265993,
