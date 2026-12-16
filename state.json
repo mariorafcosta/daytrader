@@ -110,10 +110,10 @@
     "qty": 0.3341344760762412,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 63.422,
+    "stop": 63.612,
     "auto": "acel",
     "entry": 63.95000076293945,
-    "peak": 66.76,
+    "peak": 66.96,
     "opened": 1797432300,
     "trail_after_half": false
    },
@@ -143,10 +143,10 @@
     "qty": 1.2489731916318905,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 16.302,
+    "stop": 16.31625,
     "auto": "acel",
     "entry": 17.06999969482422,
-    "peak": 17.16,
+    "peak": 17.175,
     "opened": 1797439100,
     "trail_after_half": false
    }
@@ -2680,7 +2680,7 @@
   },
   "KOD": {
    "d": "2026-12-16",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "GD": {
