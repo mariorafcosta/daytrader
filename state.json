@@ -93,7 +93,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 225.00357352005443,
+  "cash": 145.00357352005443,
   "positions": {
    "PEPE": {
     "qty": 5483071.841453345,
@@ -104,6 +104,50 @@
     "entry": 3.633e-06,
     "peak": 3.668e-06,
     "opened": 1797508401,
+    "trail_after_half": false
+   },
+   "CIFR": {
+    "qty": 2.784083544666399,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 7.41475,
+    "auto": "acel",
+    "entry": 7.670000076293945,
+    "peak": 7.805,
+    "opened": 1797518752,
+    "trail_after_half": false
+   },
+   "MRNA": {
+    "qty": 0.08473778174603173,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 241.87475,
+    "auto": "acel",
+    "entry": 252.0,
+    "peak": 254.605,
+    "opened": 1797518752,
+    "trail_after_half": false
+   },
+   "ARM": {
+    "qty": 0.11235062071242202,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 181.412,
+    "auto": "acel",
+    "entry": 190.06500244140625,
+    "peak": 190.96,
+    "opened": 1797518753,
+    "trail_after_half": false
+   },
+   "NBIS": {
+    "qty": 0.2062379747048552,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 99.57425,
+    "auto": "acel",
+    "entry": 103.54019927978516,
+    "peak": 104.815,
+    "opened": 1797518753,
     "trail_after_half": false
    }
   },
@@ -952,12 +996,77 @@
     "eur": 20.0,
     "fee": 0.08,
     "auto": "acel"
+   },
+   {
+    "t": "2026-12-17T14:45+00:00",
+    "side": "compra",
+    "sym": "CIFR",
+    "qty": 2.784083544666399,
+    "price": 7.670000076293945,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel"
+   },
+   {
+    "t": "2026-12-17T14:45+00:00",
+    "side": "compra",
+    "sym": "MRNA",
+    "qty": 0.08473778174603173,
+    "price": 252.0,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel"
+   },
+   {
+    "t": "2026-12-17T14:45+00:00",
+    "side": "compra",
+    "sym": "ARM",
+    "qty": 0.11235062071242202,
+    "price": 190.06500244140625,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel"
+   },
+   {
+    "t": "2026-12-17T14:45+00:00",
+    "side": "compra",
+    "sym": "NBIS",
+    "qty": 0.2062379747048552,
+    "price": 103.54019927978516,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel"
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 244.21354747432633,
-   "positions": {},
+   "cash": 164.21354747432633,
+   "positions": {
+    "CIFR": {
+     "amount": 20.0,
+     "entry": 7.670000076293945,
+     "kind": "stock",
+     "opened": 1797518752
+    },
+    "MRNA": {
+     "amount": 20.0,
+     "entry": 252.0,
+     "kind": "stock",
+     "opened": 1797518752
+    },
+    "ARM": {
+     "amount": 20.0,
+     "entry": 190.06500244140625,
+     "kind": "stock",
+     "opened": 1797518753
+    },
+    "NBIS": {
+     "amount": 20.0,
+     "entry": 103.54019927978516,
+     "kind": "stock",
+     "opened": 1797518753
+    }
+   },
    "trades": [
     {
      "t": "2026-12-11T15:29+00:00",
@@ -1148,7 +1257,7 @@
    ]
   },
   "cfd": {
-   "cash": 224.74174561567992,
+   "cash": 144.74174561567992,
    "positions": {
     "PEPE": {
      "margin": 20.0,
@@ -1156,6 +1265,34 @@
      "entry": 3.633e-06,
      "kind": "crypto",
      "opened": 1797508401
+    },
+    "CIFR": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 7.670000076293945,
+     "kind": "stock",
+     "opened": 1797518752
+    },
+    "MRNA": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 252.0,
+     "kind": "stock",
+     "opened": 1797518752
+    },
+    "ARM": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 190.06500244140625,
+     "kind": "stock",
+     "opened": 1797518753
+    },
+    "NBIS": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 103.54019927978516,
+     "kind": "stock",
+     "opened": 1797518753
     }
    },
    "trades": [
@@ -1934,13 +2071,13 @@
   },
   "PENG": {
    "d": "2026-12-17",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "ARM": {
    "d": "2026-12-17",
    "lvl": 10,
-   "acc": 0
+   "acc": 1797518815.900825
   },
   "FPS": {
    "d": "2026-12-17",
@@ -2381,6 +2518,41 @@
    "d": "2026-12-17",
    "lvl": 0,
    "acc": 0
+  },
+  "BRVE": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 1797518751.8498063
+  },
+  "IRON": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FER": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "JHX": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NTAP": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "JBS": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LRN": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -2391,9 +2563,13 @@
  "auto": {
   "on": true,
   "day": "2026-12-17",
-  "n": 1,
+  "n": 5,
   "syms": [
-   "PEPE"
+   "PEPE",
+   "CIFR",
+   "MRNA",
+   "ARM",
+   "NBIS"
   ],
   "score_done": false,
   "gap_done": true,
@@ -2453,12 +2629,57 @@
   ]
  },
  "undo": {
-  "ts": 1797508401,
-  "n": 81,
+  "ts": 1797518753,
+  "n": 85,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 245.00357352005443,
-   "positions": {},
+   "cash": 165.00357352005443,
+   "positions": {
+    "PEPE": {
+     "qty": 5483071.841453345,
+     "cost": 20.0,
+     "kind": "crypto",
+     "stop": 3.48e-06,
+     "auto": "acel",
+     "entry": 3.633e-06,
+     "peak": 3.668e-06,
+     "opened": 1797508401,
+     "trail_after_half": false
+    },
+    "CIFR": {
+     "qty": 2.784083544666399,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 7.28650007,
+     "auto": "acel",
+     "entry": 7.670000076293945,
+     "peak": 7.670000076293945,
+     "opened": 1797518752,
+     "trail_after_half": false
+    },
+    "MRNA": {
+     "qty": 0.08473778174603173,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 239.4,
+     "auto": "acel",
+     "entry": 252.0,
+     "peak": 252.0,
+     "opened": 1797518752,
+     "trail_after_half": false
+    },
+    "ARM": {
+     "qty": 0.11235062071242202,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 180.56175232,
+     "auto": "acel",
+     "entry": 190.06500244140625,
+     "peak": 190.06500244140625,
+     "opened": 1797518753,
+     "trail_after_half": false
+    }
+   },
    "trades": [
     {
      "t": "2026-12-07T22:52+00:00",
@@ -3294,12 +3515,71 @@
      "fee": 0.02950053706981653,
      "pnl": -0.3624758238587944,
      "auto": "acel"
+    },
+    {
+     "t": "2026-12-17T11:53+00:00",
+     "side": "compra",
+     "sym": "PEPE",
+     "qty": 5483071.841453345,
+     "price": 3.633e-06,
+     "eur": 20.0,
+     "fee": 0.08,
+     "auto": "acel"
+    },
+    {
+     "t": "2026-12-17T14:45+00:00",
+     "side": "compra",
+     "sym": "CIFR",
+     "qty": 2.784083544666399,
+     "price": 7.670000076293945,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel"
+    },
+    {
+     "t": "2026-12-17T14:45+00:00",
+     "side": "compra",
+     "sym": "MRNA",
+     "qty": 0.08473778174603173,
+     "price": 252.0,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel"
+    },
+    {
+     "t": "2026-12-17T14:45+00:00",
+     "side": "compra",
+     "sym": "ARM",
+     "qty": 0.11235062071242202,
+     "price": 190.06500244140625,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel"
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 244.65318413824045,
-    "positions": {},
+    "cash": 184.21354747432633,
+    "positions": {
+     "CIFR": {
+      "amount": 20.0,
+      "entry": 7.670000076293945,
+      "kind": "stock",
+      "opened": 1797518752
+     },
+     "MRNA": {
+      "amount": 20.0,
+      "entry": 252.0,
+      "kind": "stock",
+      "opened": 1797518752
+     },
+     "ARM": {
+      "amount": 20.0,
+      "entry": 190.06500244140625,
+      "kind": "stock",
+      "opened": 1797518753
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T15:29+00:00",
@@ -3480,12 +3760,47 @@
       "sym": "LEGN",
       "pnl": -0.0950963044141891,
       "why": "2 h"
+     },
+     {
+      "t": "2026-12-17T13:53+00:00",
+      "sym": "PEPE",
+      "pnl": -0.43963666391412093,
+      "why": "2 h"
      }
     ]
    },
    "cfd": {
-    "cash": 244.74174561567992,
-    "positions": {},
+    "cash": 164.74174561567992,
+    "positions": {
+     "PEPE": {
+      "margin": 20.0,
+      "lev": 2,
+      "entry": 3.633e-06,
+      "kind": "crypto",
+      "opened": 1797508401
+     },
+     "CIFR": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 7.670000076293945,
+      "kind": "stock",
+      "opened": 1797518752
+     },
+     "MRNA": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 252.0,
+      "kind": "stock",
+      "opened": 1797518752
+     },
+     "ARM": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 190.06500244140625,
+      "kind": "stock",
+      "opened": 1797518753
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T16:30+00:00",
