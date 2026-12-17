@@ -102,7 +102,7 @@
     "stop": 3.48e-06,
     "auto": "acel",
     "entry": 3.633e-06,
-    "peak": 3.658e-06,
+    "peak": 3.668e-06,
     "opened": 1797508401,
     "trail_after_half": false
    }
@@ -1376,18 +1376,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797231684,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1797247075,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1797247195,
-   "kind": "pedido"
-  },
-  {
    "ts": 1797259274,
    "kind": "agendado"
   },
@@ -1474,16 +1462,13 @@
   {
    "ts": 1797490818,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797508988,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-16T18:42+00:00",
-   "motivos": [
-    "AMD mexeu +8,1% em 24h"
-   ],
-   "texto": "📊 Dia 7 de 7. A AMD sobe 8,1% em 24h (449,27 $), no máximo do dia, com volume forte. A SOXL (chips ×3) faz +15%, a SMCI +7% e a NVDA +1,6%. Os futuros do Nasdaq sobem 1,05%. A cripto continua fraca (BTC 40 239 €, medo extremo 6).\n\n🧭 Pesquisei a causa da subida da AMD e não encontrei notícia de hoje que a explique. A leitura mais provável é um movimento de todo o setor de chips: a notícia de cooperação EUA–China em semicondutores pode ajudar, mas não está confirmada como causa. Também não confirmei os números da Jabil de hoje. A AMD tem RSI 58 e tendência de fundo negativa, por isso é um salto sem razão clara. Depois de +8% num dia, o risco de devolver parte é alto. Não vale a pena correr atrás.\n\nAs tuas 5 posições automáticas (20 € cada) estão todas perto dos stops, e nenhuma tem causa confirmada:\n- JBL 271,6 $ (stop 265,9), abaixo dos 289 $ de compra.\n- ALKS 66,5 $ (stop 63,2).\n- FRVO 16,7 $ (stop 15,9).\n- SLS 10,75 $ (stop 10,49), muito perto do stop.\n- LEGN 17,06 $ (stop 16,3). As regras automáticas dizem que não compraria.\n\n🛠 O que faria: não comprar nada e deixar os stops trabalharem. O bot fecha as ações às 20:50. Se quiseres acabar o teste sem risco aberto, a mais frágil é a SLS: /vender SLS\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-16T20:30+00:00",
    "motivos": [
@@ -1511,6 +1496,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Dia 7 de 7, 07:00. A carteira está em 245 €, toda em dinheiro. O BTC está nos 42 204 € (+2,6% em 24h) e a ETH nos 1 316 € (+1,8%). A PEPE sobe 7,7% em 24h. A RKLB fechou a −5,6% (53,79 $). A cripto continua em medo extremo (índice 8). Os futuros do Nasdaq sobem 1,3%.\n\n🧭 Leitura: pesquisei a RKLB e não encontrei notícia para a queda de ontem. O contexto é o de sempre: atraso do foguetão Neutron para 2027 e ações em queda de cerca de 60% desde o máximo. Também não achei causa para a PEPE. Uma subida de memecoin sem notícia costuma ser frágil. A ETH continua em tendência negativa, embora o RSI (36) não esteja esticado.\n\nHoje, depois do fecho, a Micron apresenta resultados. Costumam mexer com chips (NVDA, AMD) já amanhã. Não vale a pena antecipar a notícia.\n\n🌏 China e Ásia: o Nikkei subiu 3% com a expectativa de cooperação EUA–China em chips. Isso é um sinal positivo para NVDA e AMD, mas é só expectativa. O Hang Seng caiu 1,8% e o Xangai 0,5%. As yields chinesas a 10 anos estão em mínimos históricos, com o BofA a alertar para risco de recessão. Isso pesa no apetite pelo risco, mas a subida dos futuros americanos sugere que o mercado não está a ligar muito. Não vejo ligação direta às cripto hoje.\n\n🛠 O que faria: não fazer nada. Sem causa clara para nenhum dos saltos, e o teste acaba hoje. Uma compra agora só somaria comissões (já pagaste 3,6 €).\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-17T12:03+00:00",
+   "motivos": [
+    "PEPE mexeu +10,2% em 24h"
+   ],
+   "texto": "📊 Dia 7 de 7, 12:02. A PEPE sobe 10,2% em 24h (+4,3% na última hora), com volume normal. A posição automática de 20 € abriu às 11:53 e o stop está em 0,00000348. O BTC está nos 42 671 € (+3,8%) e a ETH nos 1 339 € (+4,4%). Toda a cripto sobe, apesar do medo extremo (índice 8). A RKLB está nos 53,79 $ (−5,6%).\n\n🧭 Leitura: pesquisei a PEPE e não encontrei notícia de hoje que explique o salto. Os resultados são de meses anteriores e atribuem subidas parecidas a especulação e liquidações de posições vendidas. Parece arrasto do mercado cripto, que sobe em bloco, e não uma razão própria da PEPE. Para a RKLB também não achei causa nova. O contexto é o atraso do Neutron e o receio de diluição, e a tendência é de queda. Os futuros do Nasdaq sobem 1,8%, o que ajuda o ambiente geral. Hoje, depois do fecho, a Micron apresenta resultados, e isso pode mexer com os chips amanhã.\n\n🛠 O que faria: manter a PEPE com o stop automático. Sem notícia a sustentar o salto, não aumentaria a posição. Se quiseres proteger o ganho, podes subir o stop: /stop PEPE 0.0000036. O teste acaba hoje e uma compra nova só soma comissões. Não compraria RKLB nem ETH.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1535,7 +1527,7 @@
   "RKLB:24h": 1797433061,
   "AMD:24h": 1797446534,
   "SMCI:24h": 1797446986,
-  "PEPE:24h": 1797487102
+  "PEPE:24h": 1797508955
  },
  "slots_done": {
   "21:15": "2026-12-16",
