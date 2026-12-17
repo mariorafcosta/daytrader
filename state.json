@@ -60,7 +60,7 @@
   },
   "DOT": {
    "brk_dn": 1797434784,
-   "brk_up": 1797207665,
+   "brk_up": 1797487163,
    "move": 1797337720
   },
   "IONQ": {
@@ -1339,10 +1339,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797196531,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797231684,
    "kind": "agendado"
   },
@@ -1433,16 +1429,13 @@
   {
    "ts": 1797455722,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797487132,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-16T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Wall Street abriu forte nos chips e fraca nas cripto. O Nasdaq sobe 1,2% nos futuros.\n- AMD +5,5%, NVDA +3,4%, ANT +2,8%, PLTR +1,3%, TSLA +0,2%.\n- COIN −2,0% e MSTR −3,0%, a seguir ao BTC (−3,1%, 40 627 €). O medo cripto está em 6.\n- A JBL, a tua única posição, abriu perto de 289 $ e já está nos 273 $ (+14,8% no dia). O salto da pré-abertura (+21%) está a desfazer-se.\n\n🧭 A Jabil apresentou resultados e a procura de IA continua forte. Não consegui confirmar números precisos de hoje. A JBL já está abaixo do preço a que o bot comprou (289 $), com RSI 70, e o gap está a encolher. Isso é um sinal pior do que um gap que se mantém. Para o resto do setor (AMD, SMCI +6,8%, CRWV +7,6%, SOXL +15,6%) não encontrei causa confirmada hoje. Não é um salto com razão clara. Os primeiros 30 minutos são os mais voláteis. A China traz uma nota positiva (cooperação EUA–China em semicondutores), mas sem detalhes confirmados.\n\n🛠 O que faria: nenhuma compra hoje. Não vejo candidatas claras.\nDeixava a JBL com o stop automático em 265,91 $, que está ao nível certo. Se fechar abaixo do mínimo da abertura, o stop trata disso. Se preferires sair já: /vender JBL\nTerminar o último dia sem mais risco aberto é uma decisão válida.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-16T16:06+00:00",
    "motivos": [
@@ -1471,6 +1464,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Fecho do dia 7 de 7. A carteira está em 245 € (−2% desde os 250 €), toda em dinheiro e sem posições abertas. Hoje as ações automáticas fecharam às 20:50 com um resultado de cerca de −0,8 €. Os futuros do Nasdaq sobem 1,9%, mas as ações já fecharam.\n\nEm foco: RKLB −5,6% (53,79 $), ETH −2,9% (1 264 €) e ASTS +0,2% (23,02 $). A cripto continua em medo extremo (índice 6). O BTC está nos 41 054 €, −2,2% em 24h.\n\n🧭 Leitura: não confirmei a causa do recuo da RKLB nem do salto dos chips (SOXL +19%, AMD +9%). As regras automáticas dizem para não comprar RKLB e ASTS, porque estão em tendência de queda. A ETH está sobrevendida (RSI 30), mas a tendência continua negativa.\n\nBalanço dos trades de hoje:\n- Ganhos: ALKS +1,18 € e FRVO +0,55 €.\n- Perdas: GRAL −0,77 €, WOR −0,83 €, SLS −0,28 €, LEGN −0,36 € e JBL (gap) −0,28 €.\n- No total do teste: 41 trades fechados, 17 ganhos e 24 perdas. Pagaste 3,6 € de comissões, o que já explica mais de metade da perda de 5 €.\n- Disciplina: os stops funcionaram e as perdas ficaram pequenas. O ponto fraco é comprar saltos sem causa confirmada: ganhou-se pouco e perdeu-se com frequência.\n\n🛠 O que faria: não fazer nada. Terminar o teste em dinheiro é uma boa decisão e ainda não há sinal claro de entrada. Se quiseres observar a ETH, espera por um ressalto confirmado em vez de comprar a queda.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-17T05:59+00:00",
+   "motivos": [
+    "PEPE mexeu +10,2% em 24h"
+   ],
+   "texto": "📊 Dia 7 de 7, 05:58. A PEPE sobe 10,2% em 24h (+1,8% na última hora), com o volume normal. O BTC está nos 42 189 € (+1,3%) e a ETH nos 1 312 € (+0,3%). A RKLB fechou a −5,6% (53,79 $). A cripto continua em medo extremo (índice 8). Os futuros do Nasdaq sobem 1,05%.\n\n🧭 Pesquisei e não encontrei notícia que explique o salto de hoje da PEPE. Só encontrei um texto de opinião de 12/12 que diz que a PEPE resistiu bem à queda do BTC. Também não encontrei a causa do recuo da RKLB. As memecoins sobem e caem a pique e com pouca liquidez. As regras automáticas dizem esperar na PEPE e na ETH, e não comprar a RKLB (tendência de queda).\n\nHoje a Micron apresenta resultados depois do fecho. Pode mexer com NVDA e AMD amanhã. Na Ásia, o Nikkei subiu 2,8% com a expectativa de cooperação EUA–China em chips, e o Hang Seng caiu 1,9%.\n\n🛠 O que faria: não fazer nada. Sem causa clara não se corre atrás de um salto. A carteira está em 245 €, toda em dinheiro, e o teste termina hoje. Abrir uma posição agora acrescenta comissões e quase nenhuma oportunidade de ganho.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1494,7 +1494,8 @@
   "RGTI:24h": 1797368088,
   "RKLB:24h": 1797433061,
   "AMD:24h": 1797446534,
-  "SMCI:24h": 1797446986
+  "SMCI:24h": 1797446986,
+  "PEPE:24h": 1797487102
  },
  "slots_done": {
   "21:15": "2026-12-16",
