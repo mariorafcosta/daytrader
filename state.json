@@ -1465,16 +1465,13 @@
   {
    "ts": 1797508988,
    "kind": "evento"
+  },
+  {
+   "ts": 1797517829,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-16T20:30+00:00",
-   "motivos": [
-    "SOXL mexeu +21,5% em 24h"
-   ],
-   "texto": "📊 Dia 7 de 7, 20:30. A SOXL (chips ×3) sobe 21,6% em 24h (36,67 $). A AMD faz +10%, a CRWV +14% e a SMCI +9,6%. Os futuros do Nasdaq estão em +2,3%. A JBL salta ~20% (285 $) no dia dos resultados.\n\n🧭 Pesquisei e não encontrei notícia datada de hoje que explique o salto dos chips. Também não confirmei os números da Jabil nem a causa dos saltos da ALKS (+29%) e da FRVO (+23%). Pode ser a cooperação EUA–China em semicondutores, mas não está confirmada como causa. A SOXL é ×3, por isso sobe e cai o triplo dos chips. Depois de +20% num dia, o risco de devolver parte é alto. A SLS cai 18% na pré-abertura e a LEGN está abaixo das médias. Para as duas não há causa confirmada.\n\nPosições automáticas (20 € cada), todas sem causa confirmada:\n- JBL 285 $, acima dos 289 $ de compra? Não, ainda ligeiramente abaixo. Stop 265,9 $.\n- ALKS 68,9 $, acima dos 64 $ de compra. Stop 65,4 $.\n- FRVO 16,6 $, acima dos 16,07 $ de compra. Stop 16,15 $.\n- SLS 11,6 $ na pré-abertura, perto do stop 10,49 $.\n- LEGN 16,7 $, abaixo da compra, stop 16,41 $.\n\n🛠 O que faria: não comprar nada. Não correr atrás da SOXL, da ALKS ou da FRVO. Os stops protegem e o bot fecha as ações às 20:50, por isso o teste acaba sem risco aberto. Se quiseres fechar já a mais frágil, a LEGN (tendência negativa): /vender LEGN\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-16T21:15+00:00",
    "motivos": [
@@ -1502,6 +1499,13 @@
     "PEPE mexeu +10,2% em 24h"
    ],
    "texto": "📊 Dia 7 de 7, 12:02. A PEPE sobe 10,2% em 24h (+4,3% na última hora), com volume normal. A posição automática de 20 € abriu às 11:53 e o stop está em 0,00000348. O BTC está nos 42 671 € (+3,8%) e a ETH nos 1 339 € (+4,4%). Toda a cripto sobe, apesar do medo extremo (índice 8). A RKLB está nos 53,79 $ (−5,6%).\n\n🧭 Leitura: pesquisei a PEPE e não encontrei notícia de hoje que explique o salto. Os resultados são de meses anteriores e atribuem subidas parecidas a especulação e liquidações de posições vendidas. Parece arrasto do mercado cripto, que sobe em bloco, e não uma razão própria da PEPE. Para a RKLB também não achei causa nova. O contexto é o atraso do Neutron e o receio de diluição, e a tendência é de queda. Os futuros do Nasdaq sobem 1,8%, o que ajuda o ambiente geral. Hoje, depois do fecho, a Micron apresenta resultados, e isso pode mexer com os chips amanhã.\n\n🛠 O que faria: manter a PEPE com o stop automático. Sem notícia a sustentar o salto, não aumentaria a posição. Se quiseres proteger o ganho, podes subir o stop: /stop PEPE 0.0000036. O teste acaba hoje e uma compra nova só soma comissões. Não compraria RKLB nem ETH.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-17T14:30+00:00",
+   "motivos": [
+    "SOXL mexeu +11,2% em 24h"
+   ],
+   "texto": "📊 Dia 7 de 7, 14:30. A bolsa acabou de abrir, por isso os preços ainda são os da abertura. A SOXL (chips com alavancagem ×3) sobe 12,3% para 40,39 $. Na pré-abertura chegou a mostrar +30%. A ETH sobe 7% em 24h (1 346 €) e a DOT 6%. A PEPE sobe 6,3%, e a tua posição automática de 20 € continua aberta. Os futuros do Nasdaq estão em +1,7%. Os chips em geral sobem: NVDA +6,2% e AMD +4,5%.\n\n🧭 Leitura: pesquisei e não encontrei notícia de hoje que explique o salto. O mais provável é uma subida geral dos chips. O Nikkei subiu 3% com chips, e a Micron apresenta resultados hoje depois do fecho. Isto é uma leitura minha, não uma causa confirmada. A SOXL multiplica por 3 o movimento dos chips, por isso sobe e cai muito depressa. Depois de +12% o risco de devolver parte é alto. A Micron é uma aposta de sim ou não: se desiludir, a SOXL pode cair 10% ou mais amanhã. A cripto sobe em bloco, ainda em medo extremo (índice 8). A ETH e a DOT mantêm tendência de fundo negativa. Na radar (ALAB, TTMI, MXL, +10-12%) não achei razão clara, por isso não sugiro.\n\n🛠 O que faria: não fazer nada. Não corro atrás da SOXL nos primeiros 30 minutos nem antes da Micron, e o teste acaba hoje. Mantenho a PEPE com o stop automático.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1515,8 +1519,8 @@
   "RGTI:1h": 1797435037,
   "IONQ:1h": 1797350918,
   "ASTS:1h": 1797435357,
-  "SOXL:24h": 1797453029,
-  "CRWV:24h": 1797453098,
+  "SOXL:24h": 1797517814,
+  "CRWV:24h": 1797517880,
   "CRWV:1h": 1797437139,
   "VKTX:1h": 1797349208,
   "VKTX:24h": 1797265993,
@@ -1526,7 +1530,8 @@
   "RKLB:24h": 1797433061,
   "AMD:24h": 1797446534,
   "SMCI:24h": 1797446986,
-  "PEPE:24h": 1797508955
+  "PEPE:24h": 1797508955,
+  "ASTS:24h": 1797517880
  },
  "slots_done": {
   "21:15": "2026-12-16",
@@ -1790,6 +1795,471 @@
    "d": "2026-12-17",
    "lvl": 0,
    "acc": 0
+  },
+  "ALKS": {
+   "d": "2026-12-17",
+   "lvl": 20,
+   "acc": 0
+  },
+  "XENE": {
+   "d": "2026-12-17",
+   "lvl": 20,
+   "acc": 0
+  },
+  "FRVO": {
+   "d": "2026-12-17",
+   "lvl": 20,
+   "acc": 1797517880.6081645
+  },
+  "JBL": {
+   "d": "2026-12-17",
+   "lvl": 20,
+   "acc": 0
+  },
+  "WOR": {
+   "d": "2026-12-17",
+   "lvl": 15,
+   "acc": 0
+  },
+  "MRNA": {
+   "d": "2026-12-17",
+   "lvl": 15,
+   "acc": 0
+  },
+  "NBIS": {
+   "d": "2026-12-17",
+   "lvl": 10,
+   "acc": 0
+  },
+  "IREN": {
+   "d": "2026-12-17",
+   "lvl": 10,
+   "acc": 0
+  },
+  "AXSM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NVTS": {
+   "d": "2026-12-17",
+   "lvl": 10,
+   "acc": 0
+  },
+  "GLXY": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WULF": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "STX": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CIFR": {
+   "d": "2026-12-17",
+   "lvl": 10,
+   "acc": 1797517941.5839472
+  },
+  "STRL": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BE": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MNSO": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 1797517941.5839472
+  },
+  "KOD": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VSH": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TTMI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WDC": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RIOT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SITM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MXL": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VICR": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TEM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PENG": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ARM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FPS": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AXTI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VRT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SMTC": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALGM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DOCN": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACMR": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWST": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TXG": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 1797517880.6081645
+  },
+  "SNDK": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ASX": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "COHR": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AGX": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GLW": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACLS": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DNKEY": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SLS": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "REPL": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 1797517880.6081645
+  },
+  "APLD": {
+   "d": "2026-12-17",
+   "lvl": 10,
+   "acc": 0
+  },
+  "HUT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BMNR": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OUST": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DELL": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "POWL": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LRCX": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QBTS": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ENLT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CRDO": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ONTO": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CORZ": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NAVN": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FORM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NVT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LEN": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MTSI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TER": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SHOP": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AAOI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AMAT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NTSK": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FA": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INTC": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WEGZY": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "STLD": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KCDMY": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DHLGY": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LQDA": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BFAM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BILI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ATAT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PHM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HAL": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CMG": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DHI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MRP": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SYY": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IRDM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SPCX": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALAB": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TSEM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MTZ": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INIO": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CAI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HNI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MU": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -1805,7 +2275,7 @@
    "PEPE"
   ],
   "score_done": false,
-  "gap_done": false,
+  "gap_done": true,
   "cash_told": false
  },
  "premarket": {
