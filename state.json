@@ -1469,16 +1469,13 @@
   {
    "ts": 1797517829,
    "kind": "evento"
+  },
+  {
+   "ts": 1797518452,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-16T21:15+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho do dia 7 de 7. A carteira está em 245 € (−2% desde os 250 €), toda em dinheiro e sem posições abertas. Hoje as ações automáticas fecharam às 20:50 com um resultado de cerca de −0,8 €. Os futuros do Nasdaq sobem 1,9%, mas as ações já fecharam.\n\nEm foco: RKLB −5,6% (53,79 $), ETH −2,9% (1 264 €) e ASTS +0,2% (23,02 $). A cripto continua em medo extremo (índice 6). O BTC está nos 41 054 €, −2,2% em 24h.\n\n🧭 Leitura: não confirmei a causa do recuo da RKLB nem do salto dos chips (SOXL +19%, AMD +9%). As regras automáticas dizem para não comprar RKLB e ASTS, porque estão em tendência de queda. A ETH está sobrevendida (RSI 30), mas a tendência continua negativa.\n\nBalanço dos trades de hoje:\n- Ganhos: ALKS +1,18 € e FRVO +0,55 €.\n- Perdas: GRAL −0,77 €, WOR −0,83 €, SLS −0,28 €, LEGN −0,36 € e JBL (gap) −0,28 €.\n- No total do teste: 41 trades fechados, 17 ganhos e 24 perdas. Pagaste 3,6 € de comissões, o que já explica mais de metade da perda de 5 €.\n- Disciplina: os stops funcionaram e as perdas ficaram pequenas. O ponto fraco é comprar saltos sem causa confirmada: ganhou-se pouco e perdeu-se com frequência.\n\n🛠 O que faria: não fazer nada. Terminar o teste em dinheiro é uma boa decisão e ainda não há sinal claro de entrada. Se quiseres observar a ETH, espera por um ressalto confirmado em vez de comprar a queda.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-17T05:59+00:00",
    "motivos": [
@@ -1506,6 +1503,13 @@
     "SOXL mexeu +11,2% em 24h"
    ],
    "texto": "📊 Dia 7 de 7, 14:30. A bolsa acabou de abrir, por isso os preços ainda são os da abertura. A SOXL (chips com alavancagem ×3) sobe 12,3% para 40,39 $. Na pré-abertura chegou a mostrar +30%. A ETH sobe 7% em 24h (1 346 €) e a DOT 6%. A PEPE sobe 6,3%, e a tua posição automática de 20 € continua aberta. Os futuros do Nasdaq estão em +1,7%. Os chips em geral sobem: NVDA +6,2% e AMD +4,5%.\n\n🧭 Leitura: pesquisei e não encontrei notícia de hoje que explique o salto. O mais provável é uma subida geral dos chips. O Nikkei subiu 3% com chips, e a Micron apresenta resultados hoje depois do fecho. Isto é uma leitura minha, não uma causa confirmada. A SOXL multiplica por 3 o movimento dos chips, por isso sobe e cai muito depressa. Depois de +12% o risco de devolver parte é alto. A Micron é uma aposta de sim ou não: se desiludir, a SOXL pode cair 10% ou mais amanhã. A cripto sobe em bloco, ainda em medo extremo (índice 8). A ETH e a DOT mantêm tendência de fundo negativa. Na radar (ALAB, TTMI, MXL, +10-12%) não achei razão clara, por isso não sugiro.\n\n🛠 O que faria: não fazer nada. Não corro atrás da SOXL nos primeiros 30 minutos nem antes da Micron, e o teste acaba hoje. Mantenho a PEPE com o stop automático.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-17T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Dia 7 de 7, 14:40. A bolsa abriu há 10 minutos e as ações abriram em alta.\n- NVDA 133,01 $ (+8,1%) e AMD 480,83 $ (+5,9%).\n- MSTR +6,4%, COIN +4,0%, TSLA +3,2%, PLTR +3,1% e ANT +1,4%.\n- Os futuros do Nasdaq estão em +1,65%.\n- A SOXL pré-abertura mostrava +30% e já recuou para +14%. O gap desfez-se cerca de metade.\n\n🧭 Leitura: pesquisei a abertura de hoje e não encontrei nenhuma notícia que a explique. É uma subida geral dos chips e da tecnologia, depois de o Nikkei ter subido 3%. A Micron apresenta resultados hoje depois do fecho. Se desiludir, os chips podem devolver tudo amanhã. Os ganhos de pré-abertura (FRVO, XENE, ALKS, JBL) não têm resultados nem causa clara. No radar (CIFR, NBIS, ARM, MRNA) também não confirmei razões. Os primeiros 30 minutos são os mais voláteis, e quem compra um gap sem esperar costuma apanhar o topo.\n\n🛠 O que faria: hoje não há boas candidatas. Não faria nada. A carteira tem 225 € livres, mas o teste acaba hoje e cada compra nova só soma comissões. Uma compra de chips antes da Micron é uma aposta de sim ou não. Mantém a PEPE com o stop automático em 0,00000348. Sem notícia a sustentar o salto, a PEPE não merece mais dinheiro. Se a SOXL ou a NVDA segurarem acima dos máximos dos primeiros 30 minutos (por volta das 15:00), voltamos a ver, mas só com stop curto.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1526,18 +1530,19 @@
   "VKTX:24h": 1797265993,
   "RKLB:1h": 1797435037,
   "OKLO:1h": 1797350918,
-  "RGTI:24h": 1797368088,
+  "RGTI:24h": 1797518625,
   "RKLB:24h": 1797433061,
   "AMD:24h": 1797446534,
   "SMCI:24h": 1797446986,
   "PEPE:24h": 1797508955,
   "ASTS:24h": 1797517880,
-  "NVDA:24h": 1797518252
+  "NVDA:24h": 1797518252,
+  "IONQ:24h": 1797518564
  },
  "slots_done": {
   "21:15": "2026-12-16",
   "07:00": "2026-12-17",
-  "14:40": "2026-12-16"
+  "14:40": "2026-12-17"
  },
  "day_start": {
   "date": "2026-12-17",
@@ -1825,7 +1830,7 @@
   "MRNA": {
    "d": "2026-12-17",
    "lvl": 15,
-   "acc": 0
+   "acc": 1797518503.7880738
   },
   "NBIS": {
    "d": "2026-12-17",
@@ -1864,7 +1869,7 @@
   },
   "CIFR": {
    "d": "2026-12-17",
-   "lvl": 10,
+   "lvl": 15,
    "acc": 1797517941.5839472
   },
   "STRL": {
@@ -2323,6 +2328,56 @@
    "acc": 0
   },
   "ALM": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HRMY": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HTHT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INFQ": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SMMT": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NOK": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BLCO": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACN": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CBRS": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 1797518625.7306776
+  },
+  "ORCL": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SOFI": {
    "d": "2026-12-17",
    "lvl": 0,
    "acc": 0
