@@ -143,10 +143,10 @@
     "qty": 1.8749027820367237,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 11.2385,
+    "stop": 11.248,
     "auto": "acel",
     "entry": 11.399999618530273,
-    "peak": 11.83,
+    "peak": 11.84,
     "opened": 1797520833,
     "trail_after_half": false
    }
@@ -1712,13 +1712,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-17T05:59+00:00",
-   "motivos": [
-    "PEPE mexeu +10,2% em 24h"
-   ],
-   "texto": "📊 Dia 7 de 7, 05:58. A PEPE sobe 10,2% em 24h (+1,8% na última hora), com o volume normal. O BTC está nos 42 189 € (+1,3%) e a ETH nos 1 312 € (+0,3%). A RKLB fechou a −5,6% (53,79 $). A cripto continua em medo extremo (índice 8). Os futuros do Nasdaq sobem 1,05%.\n\n🧭 Pesquisei e não encontrei notícia que explique o salto de hoje da PEPE. Só encontrei um texto de opinião de 12/12 que diz que a PEPE resistiu bem à queda do BTC. Também não encontrei a causa do recuo da RKLB. As memecoins sobem e caem a pique e com pouca liquidez. As regras automáticas dizem esperar na PEPE e na ETH, e não comprar a RKLB (tendência de queda).\n\nHoje a Micron apresenta resultados depois do fecho. Pode mexer com NVDA e AMD amanhã. Na Ásia, o Nikkei subiu 2,8% com a expectativa de cooperação EUA–China em chips, e o Hang Seng caiu 1,9%.\n\n🛠 O que faria: não fazer nada. Sem causa clara não se corre atrás de um salto. A carteira está em 245 €, toda em dinheiro, e o teste termina hoje. Abrir uma posição agora acrescenta comissões e quase nenhuma oportunidade de ganho.\n\nConfiança: média."
-  },
-  {
    "quando": "2026-12-17T07:00+00:00",
    "motivos": [
     "Análise da manhã: como está o mercado e o que farias hoje"
@@ -1745,6 +1738,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Dia 7 de 7, 14:40. A bolsa abriu há 10 minutos e as ações abriram em alta.\n- NVDA 133,01 $ (+8,1%) e AMD 480,83 $ (+5,9%).\n- MSTR +6,4%, COIN +4,0%, TSLA +3,2%, PLTR +3,1% e ANT +1,4%.\n- Os futuros do Nasdaq estão em +1,65%.\n- A SOXL pré-abertura mostrava +30% e já recuou para +14%. O gap desfez-se cerca de metade.\n\n🧭 Leitura: pesquisei a abertura de hoje e não encontrei nenhuma notícia que a explique. É uma subida geral dos chips e da tecnologia, depois de o Nikkei ter subido 3%. A Micron apresenta resultados hoje depois do fecho. Se desiludir, os chips podem devolver tudo amanhã. Os ganhos de pré-abertura (FRVO, XENE, ALKS, JBL) não têm resultados nem causa clara. No radar (CIFR, NBIS, ARM, MRNA) também não confirmei razões. Os primeiros 30 minutos são os mais voláteis, e quem compra um gap sem esperar costuma apanhar o topo.\n\n🛠 O que faria: hoje não há boas candidatas. Não faria nada. A carteira tem 225 € livres, mas o teste acaba hoje e cada compra nova só soma comissões. Uma compra de chips antes da Micron é uma aposta de sim ou não. Mantém a PEPE com o stop automático em 0,00000348. Sem notícia a sustentar o salto, a PEPE não merece mais dinheiro. Se a SOXL ou a NVDA segurarem acima dos máximos dos primeiros 30 minutos (por volta das 15:00), voltamos a ver, mas só com stop curto.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-17T16:06+00:00",
+   "motivos": [
+    "OKLO mexeu −4,0% numa hora"
+   ],
+   "texto": "📊 Dia 7 de 7, 16:04. A OKLO (nuclear) cai 3,9% numa hora, para 19,66 $, mas continua com +5,6% em 24h. Não tens posição nela. Os futuros do Nasdaq estão em +3,3%, por isso o mercado está forte e a OKLO anda ao contrário. A carteira vale 246,70 € (saldo livre 145,92 €).\n\n🧭 Leitura: pesquisei e não encontrei notícia de hoje que explique a queda da OKLO. Só vi notícias antigas (DOE, em maio e junho). Parece recolha de lucros, sem causa confirmada. A tendência de fundo é negativa e a regra automática diz para não comprar.\n\nDas 5 posições automáticas, a KMX (+17%) e a AGLT (+15%) subiram por razões que não consegui confirmar.\n- KMX: só vi uma revisão de preço-alvo por um analista, nada confirmado.\n- AGLT: já vinha a subir este mês, sem catalisador claro. O RSI está em 80, ou seja, esticada, e a empresa é recente e muito volátil.\n\nOs stops estão bem colocados e perto do preço: ARM 181,41, NBIS 99,57, TEM 62,41, KMX 55,39 e AGLT 11,24. As ações fecham sozinhas às 20:50.\n\n🛠 O que faria: não fazer nada. Não compro a OKLO a cair sem causa, e o teste acaba hoje, por isso uma compra nova só soma comissões. Se quiseres reduzir o risco de uma reversão na AGLT, podes vendê-la com /vender AGLT, mas o stop automático já a protege.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1767,7 +1767,7 @@
   "OKLO:1h": 1797523485,
   "RGTI:24h": 1797518625,
   "RKLB:24h": 1797433061,
-  "AMD:24h": 1797446534,
+  "AMD:24h": 1797523554,
   "SMCI:24h": 1797446986,
   "PEPE:24h": 1797508955,
   "ASTS:24h": 1797517880,
@@ -2158,7 +2158,7 @@
   },
   "MXL": {
    "d": "2026-12-17",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 1797518067.3590257
   },
   "VICR": {
@@ -3037,6 +3037,16 @@
    "acc": 0
   },
   "NDSN": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CVI": {
+   "d": "2026-12-17",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MBX": {
    "d": "2026-12-17",
    "lvl": 0,
    "acc": 0
