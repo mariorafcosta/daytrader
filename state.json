@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427363,
+ "tg_offset": 147427364,
  "last_summary": "2026-12-18",
  "alerts": {
   "BTC": {
@@ -24,7 +24,7 @@
   },
   "DOGE": {
    "brk_dn": 1797431228,
-   "brk_up": 1797519259,
+   "brk_up": 1797618383,
    "move": 1797605246
   },
   "TSLA": {},
@@ -2778,6 +2778,12 @@
    "sym": "ANT",
    "v": "esperar",
    "price": 143.24000549316406
+  },
+  {
+   "ts": 1797618412,
+   "sym": "DOGE",
+   "v": "esperar",
+   "price": 0.0445161
   }
  ],
  "radar_marks": {
