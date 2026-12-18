@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427341,
- "last_summary": "2026-12-17",
+ "last_summary": "2026-12-18",
  "alerts": {
   "BTC": {
    "brk_dn": 1797561077,
@@ -1629,10 +1629,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797318021,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797319299,
    "kind": "pedido"
   },
@@ -1715,16 +1711,13 @@
   {
    "ts": 1797546217,
    "kind": "pedido"
+  },
+  {
+   "ts": 1797577293,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-17T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Dia 7 de 7, 14:40. A bolsa abriu há 10 minutos e as ações abriram em alta.\n- NVDA 133,01 $ (+8,1%) e AMD 480,83 $ (+5,9%).\n- MSTR +6,4%, COIN +4,0%, TSLA +3,2%, PLTR +3,1% e ANT +1,4%.\n- Os futuros do Nasdaq estão em +1,65%.\n- A SOXL pré-abertura mostrava +30% e já recuou para +14%. O gap desfez-se cerca de metade.\n\n🧭 Leitura: pesquisei a abertura de hoje e não encontrei nenhuma notícia que a explique. É uma subida geral dos chips e da tecnologia, depois de o Nikkei ter subido 3%. A Micron apresenta resultados hoje depois do fecho. Se desiludir, os chips podem devolver tudo amanhã. Os ganhos de pré-abertura (FRVO, XENE, ALKS, JBL) não têm resultados nem causa clara. No radar (CIFR, NBIS, ARM, MRNA) também não confirmei razões. Os primeiros 30 minutos são os mais voláteis, e quem compra um gap sem esperar costuma apanhar o topo.\n\n🛠 O que faria: hoje não há boas candidatas. Não faria nada. A carteira tem 225 € livres, mas o teste acaba hoje e cada compra nova só soma comissões. Uma compra de chips antes da Micron é uma aposta de sim ou não. Mantém a PEPE com o stop automático em 0,00000348. Sem notícia a sustentar o salto, a PEPE não merece mais dinheiro. Se a SOXL ou a NVDA segurarem acima dos máximos dos primeiros 30 minutos (por volta das 15:00), voltamos a ver, mas só com stop curto.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-17T16:06+00:00",
    "motivos": [
@@ -1752,6 +1745,13 @@
     "Pedido do utilizador"
    ],
    "texto": "📊 Tens razão, corrijo o resumo. Disse que o teste tinha acabado, mas o teste de 7 dias terminou a 14 e decidiram continuar. O contador do bot mostra «7 de 7» e eu não o consigo alterar. Hoje foi só mais um dia da fase de continuação.\n\nPonto da situação, 17/12 às 22:20:\n- A carteira vale 247,27 €, tudo em dinheiro e sem posições abertas.\n- Desde o início dá -2,73 € (-1,1%) sobre os 250 €.\n- Foram 50 trades fechados, com 22 ganhos e 28 perdas.\n- As comissões custaram 4,18 €. Sem elas, o resultado seria +1,45 €.\n- Hoje os trades automáticos deram cerca de +1,1 €. Ganharam a AGLT e a KMX, e as perdas foram pequenas.\n\n🧭 Leitura: os stops funcionaram, mas as muitas operações pequenas gastam o lucro em comissões. Os futuros do Nasdaq estão em +3,9% e as ações de chips subiram muito, mas não encontrei a causa. O cripto sobe com o medo extremo ainda em 8. Sem causa clara, não persigo estes saltos.\n\n🛠 O que faria: não fazer nada esta noite, porque as ações estão fechadas. Amanhã às 14:30, com futuros fortes, esperava 30 minutos e só comprava se o preço segurasse acima do máximo desse período, com stop abaixo do mínimo.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-18T07:01+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Sexta, 18/12, 07:00. A carteira tem 247,27 €, tudo em dinheiro. Os futuros do Nasdaq estão em −1,0% e os do S&P em −0,5%. Ontem as ações saltaram: AMD +11,7%, NVDA +12%, SOXL +25%. Em cripto, DOT sobe 4,5% e ETH 1,3% em 24h. PEPE está quase parado (−0,1%). O medo cripto continua extremo (10).\n\n🔎 A minha leitura: pesquisei e não encontrei a causa do salto dos chips nem da subida de DOT e ETH. Sem razão clara, não persigo. Depois de +12% num dia e com o futuro do Nasdaq a −1%, o risco de devolver parte à abertura é alto. DOT (RSI 76) e PEPE (RSI 80) estão sobrecomprados, por isso é mau momento para entrar. O ETH está neutro (RSI 53), mas a tendência de fundo é negativa.\n\n🌏 China e Ásia: noite calma. O Hang Seng fechou a +0,1% e Xangai a −0,35%. O Nikkei subiu 1,2%. Não há notícias da China nas últimas 24h, e não vejo impacto direto em cripto, chips ou Tesla. Hong Kong ainda está aberto até às 08:00 e não deve mexer com nada.\n\n🛠 O que faria: não fazer nada. As ações só abrem às 14:30. Se quiseres ver algo, espera pela análise das 14:40: só vale a pena olhar para um chip se segurar acima do máximo dos primeiros 30 minutos. Menos trades também significam menos comissões. Neste teste elas custaram 4,18 €.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1789,12 +1789,12 @@
  },
  "slots_done": {
   "21:15": "2026-12-17",
-  "07:00": "2026-12-17",
+  "07:00": "2026-12-18",
   "14:40": "2026-12-17"
  },
  "day_start": {
-  "date": "2026-12-17",
-  "equity": 245.00357352005443
+  "date": "2026-12-18",
+  "equity": 247.26974367773516
  },
  "opinions": [
   {
