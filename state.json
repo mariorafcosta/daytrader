@@ -2375,14 +2375,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797368106,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797369334,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797404428,
    "kind": "agendado"
   },
@@ -2461,16 +2453,13 @@
   {
    "ts": 1797625096,
    "kind": "evento"
+  },
+  {
+   "ts": 1797628573,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-17T22:23+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "📊 Tens razão, corrijo o resumo. Disse que o teste tinha acabado, mas o teste de 7 dias terminou a 14 e decidiram continuar. O contador do bot mostra «7 de 7» e eu não o consigo alterar. Hoje foi só mais um dia da fase de continuação.\n\nPonto da situação, 17/12 às 22:20:\n- A carteira vale 247,27 €, tudo em dinheiro e sem posições abertas.\n- Desde o início dá -2,73 € (-1,1%) sobre os 250 €.\n- Foram 50 trades fechados, com 22 ganhos e 28 perdas.\n- As comissões custaram 4,18 €. Sem elas, o resultado seria +1,45 €.\n- Hoje os trades automáticos deram cerca de +1,1 €. Ganharam a AGLT e a KMX, e as perdas foram pequenas.\n\n🧭 Leitura: os stops funcionaram, mas as muitas operações pequenas gastam o lucro em comissões. Os futuros do Nasdaq estão em +3,9% e as ações de chips subiram muito, mas não encontrei a causa. O cripto sobe com o medo extremo ainda em 8. Sem causa clara, não persigo estes saltos.\n\n🛠 O que faria: não fazer nada esta noite, porque as ações estão fechadas. Amanhã às 14:30, com futuros fortes, esperava 30 minutos e só comprava se o preço segurasse acima do máximo desse período, com stop abaixo do mínimo.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-18T07:01+00:00",
    "motivos": [
@@ -2498,6 +2487,13 @@
     "ASTS mexeu +4,1% numa hora"
    ],
    "texto": "📊 Sexta, 18/12, 20:18. A ASTS sobe 4,1% numa hora e 6,3% no dia (27,60 $). O setor mexe todo: RGTI +14,9%, IONQ +9,8%, OKLO +6,3%. Os futuros do Nasdaq estão a +1,6%, por isso o mercado está comprador.\n\n🔎 Leitura: pesquisei a ASTS e não achei notícia de hoje que explique o salto. Nas quânticas, a ligação mais recente que encontrei é a subida da semana de Natal, com lucros já a ser realizados. Não encontrei causa específica para hoje. Sem causa clara, isto parece fluxo do setor e não um motivo próprio.\nA ANT está a +7% (146,92 $), com RSI 81. Aviso: sou feito pela Anthropic, tenho conflito de interesses e sou mais cético com ela. Tem só 21 dias de bolsa e o stop está em 132,49 $. Não a recomendo.\nA ZEC (624 €) está em +2%, acima do stop de 599,54 €.\n\n⏰ Faltam 30 minutos para o fecho. As posições automáticas de ações fecham sozinhas às 20:50 e o teste acaba hoje. Comprar agora não deixa tempo para a tese resultar.\n\n🛠 O que faria: não fazer nada. Não perseguir a ASTS, a RGTI nem a IONQ sem causa clara e a meia hora do fecho. Mantém a ANT com o stop atual e deixa o bot fechar o que for automático.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-18T21:16+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Fecho de sexta, 18/12 (dia 7 de 7). A carteira vale 248,20 € (−0,7% desde os 250 €), com 206,59 € livres. As ações fecharam em alta: ANT +13%, RGTI +17%, IONQ +11%, PLTR +4,9% e TSLA +4,6%. Os futuros do Nasdaq estão a +1,6%. A cripto está lateral, em medo extremo (10).\n\n🔎 Leitura: pesquisei a causa dos saltos das quânticas e da ANT e não encontrei notícia de hoje. Parece fluxo do setor. A ANT tem conflito de interesses (sou feito pela Anthropic), por isso sou cético. Tem RSI 83 e só 21 dias de bolsa, e depois destas subidas é frequente devolver parte.\n\n📋 Balanço dos trades: 58 fechados, 28 ganhos e 30 perdas. Pagaste 4,77 € em comissões. Hoje o bot fez muitos ganhos pequenos de cerca de 0,35 € e algumas perdas maiores, como a MGRT (−1,85 €, vendida 4 minutos depois de comprada). A conta é parecida com um empate, e as comissões comem a vantagem. Lição: muitas entradas curtas por salto, sem causa clara, dão pouco e custam taxas. A disciplina de stops funcionou.\n\n🛠 O que faria: não abrir nada novo, porque o teste acaba hoje. Na ANT, que tem lucro de cerca de 15% sobre a compra, subia o stop para proteger o ganho: /stop ANT 145. A ZEC mantém o stop em 599,54 €.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2536,7 +2532,7 @@
   "ANT:24h": 1797625950
  },
  "slots_done": {
-  "21:15": "2026-12-17",
+  "21:15": "2026-12-18",
   "07:00": "2026-12-18",
   "14:40": "2026-12-18"
  },
