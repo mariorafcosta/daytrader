@@ -977,7 +977,8 @@ GAP_TRADE_AT = (14, 31)       # logo após a abertura
 GAP_TRADE_STOP = 0.08         # stop mais largo (8%): estes movimentos precisam de espaço
 AUTO_STOP = 0.05              # stop inicial 5% abaixo da entrada
 AUTO_TRAIL = 0.05             # stop móvel: sobe atrás do preço, 5% abaixo do máximo atingido
-AUTO_TAKE_HALF = 10.0         # a +10% vende metade e o stop passa para o preço de entrada
+AUTO_TAKE_ALL = 2.0           # a +2% vende tudo (decidido a 18/12/2026; antes vendia metade a +10%)
+AUTO_TAKE_HALF = 10.0         # a +10% vende metade e o stop passa para o preço de entrada (já não chega a acontecer)
 AUTO_STOCK_FROM = (14, 45)    # não entra nos primeiros 15 min da sessão (os mais enganadores)
 AUTO_STOCK_UNTIL = (20, 30)   # nem na última meia hora
 AUTO_STOCK_CLOSE = (20, 50)   # ações automáticas fecham antes do fecho (nada fica de um dia para o outro)
@@ -1058,8 +1059,7 @@ def auto_open(state, sym, kind, why, strategy, stop_pct, trail_now):
                  if trail_now else "o stop fica parado para dar espaço ao movimento. ")
     plan = (f"\n{stop_line(sym, pos, entry)}\n\n"
             f"<b>Plano automático</b>: {trail_txt}"
-            f"A +{num(AUTO_TAKE_HALF, 0)}% vendo metade e o resto fica protegido no preço de entrada"
-            + (" e passa a seguir o preço. " if not trail_now else ". ")
+            f"A +{num(AUTO_TAKE_ALL, 0)}% vendo tudo. "
             + ("Fecho tudo às 20:50, antes de a bolsa fechar." if kind == "stock"
                else f"Fecho tudo ao fim de {AUTO_CRYPTO_MAX_H} h.")
             + (f"\nMaré do mercado: futuro do Nasdaq {pct_str(nq)}." if nq is not None else "")
@@ -1221,7 +1221,7 @@ def check_gap_trades(state):
 
 
 def auto_manage(state, sym, pos, price):
-    """Stop móvel, venda de metade a +10% e saída por tempo. Devolve True se vendeu tudo."""
+    """Stop móvel, venda de tudo a +2% e saída por tempo. Devolve True se vendeu tudo."""
     ccy = "€" if pos.get("kind") == "crypto" else "$"
     entry = pos.get("entry") or price
     pos["peak"] = max(pos.get("peak") or entry, price)
@@ -1237,6 +1237,11 @@ def auto_manage(state, sym, pos, price):
     if pos.get("stop") and trail > pos["stop"]:
         pos["stop"] = trail
     gain = pct(price, entry) or 0
+    if gain >= AUTO_TAKE_ALL:
+        reply = do_trade(state, "s", sym)
+        text = reply[0] if isinstance(reply, tuple) else reply
+        send(f"🤖💰 <b>{sym} subiu {pct_str(gain)}</b>: chegou ao alvo de +{num(AUTO_TAKE_ALL, 0)}% e vendi tudo.\n\n" + text)
+        return True
     if not pos.get("half_taken") and gain >= AUTO_TAKE_HALF:
         reply = do_trade(state, "s", sym, frac=0.5)
         pos = state["paper"]["positions"].get(sym)
@@ -1717,7 +1722,7 @@ def handle(state, text, at):
                 f"2) <b>Gap de resultados</b>: às 14:31 compra até {GAP_TRADE_N} ações que saltaram ≥ {num(GAP_TRADE_PCT, 0)}% "
                 f"antes da abertura por causa de resultados (stop {num(GAP_TRADE_STOP * 100, 0)}%).\n"
                 f"Máx. {AUTO_MAX_OPEN} abertas e {AUTO_MAX_DAY} por dia. Saldo livre: {money(auto_free_cash(state))}\n"
-                f"Stop inicial −{num(AUTO_STOP * 100, 0)}%, sobe atrás do preço; metade vendida a +{num(AUTO_TAKE_HALF, 0)}%; "
+                f"Stop inicial −{num(AUTO_STOP * 100, 0)}%, sobe atrás do preço; vende tudo a +{num(AUTO_TAKE_ALL, 0)}%; "
                 "ações fecham às 20:50.\n"
                 f"Maré: não compra ações se o futuro do Nasdaq estiver a {pct_str(AUTO_FUT_BLOCK['stock'])} ou pior "
                 f"(cripto: {pct_str(AUTO_FUT_BLOCK['crypto'])}); abaixo de {pct_str(AUTO_FUT_TIGHT)} aperta os stops para "

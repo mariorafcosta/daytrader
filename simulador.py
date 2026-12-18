@@ -281,7 +281,7 @@ class Pos:
 
 
 def manage_acel(pos, dd, k, nqk, exit_k):
-    """As regras do bot: stop 5 %, stop móvel 5 % (3 % se o Nasdaq cair 1,5 %), metade a +10 %."""
+    """As regras do bot: stop 5 %, stop móvel 5 % (3 % se o Nasdaq cair 1,5 %), tudo a +2 % (antes: metade a +10 %)."""
     o, h, l, c = dd.o[k], dd.h[k], dd.l[k], dd.c[k]
     if nqk is not None and nqk <= bot.AUTO_FUT_TIGHT:
         pos.tight = True
@@ -290,6 +290,10 @@ def manage_acel(pos, dd, k, nqk, exit_k):
         return True
     pos.peak = max(pos.peak, h)
     pos.stop = max(pos.stop, pos.peak * (1 - (bot.AUTO_TRAIL_TIGHT if pos.tight else bot.AUTO_TRAIL)))
+    alvo = pos.entry * (1 + getattr(bot, "AUTO_TAKE_ALL", 1e9) / 100)
+    if h >= alvo:  # Vende tudo no alvo (o bot vê o preço de 10 em 10 min: pode vender um pouco acima ou abaixo)
+        pos.sell(pos.left, max(o, alvo))
+        return True
     target = pos.entry * (1 + bot.AUTO_TAKE_HALF / 100)
     if not pos.half and h >= target:
         pos.sell(0.5, max(o, target))
