@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427342,
+ "tg_offset": 147427344,
  "last_summary": "2026-12-18",
  "alerts": {
   "BTC": {
@@ -2048,6 +2048,12 @@
    "sym": "BTC",
    "v": "esperar",
    "price": 41354.3
+  },
+  {
+   "ts": 1797603477,
+   "sym": "AGLT",
+   "v": "esperar",
+   "price": 12.729999542236328
   }
  ],
  "radar_marks": {
@@ -2057,7 +2063,14 @@
    "acc": 0
   }
  },
- "queued": [],
+ "queued": [
+  {
+   "side": "b",
+   "sym": "AGLT",
+   "amount": 20.0,
+   "ts": 1797603505
+  }
+ ],
  "ext_done": {
   "post": "2026-12-17",
   "pre": "2026-12-18"
