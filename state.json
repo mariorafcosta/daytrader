@@ -1819,10 +1819,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797345669,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797348646,
    "kind": "evento"
   },
@@ -1905,16 +1901,13 @@
   {
    "ts": 1797604819,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797605768,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-17T21:17+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Dia 7 de 7, fecho. A carteira vale 247,27 €, todo em dinheiro, sem posições abertas. Em 7 dias deu -2,73 € (-1,1%). Hoje o mercado subiu em força: SOXL +25%, NVDA +12%, AMD +12%, ASTS +13%, ETH +10%. Os futuros do Nasdaq estão em +4,2%.\n\n🧭 Leitura: pesquisei a causa da subida dos chips e não a encontrei. Também não consegui confirmar o resultado da Micron, que estava marcado para hoje depois do fecho. Sem causa clara, não persigo o salto. A SOXL é ×3 e devolve muito quando o dia vira. Cripto continua em medo extremo (8), apesar de subir.\n\nTrades de hoje (todos automáticos): cerca de +1,1 € no total.\n- Ganhos: AGLT (+1,9 € nas duas metades) e KMX (+0,23 €).\n- Perdas pequenas: PEPE, ARM, NBIS e TEM.\n- Disciplina boa: os stops funcionaram, as perdas ficaram abaixo de 0,6 € e fechou tudo às 20:50.\n- No teste inteiro, 22 ganhos contra 28 perdas. As comissões (4,18 €) pesaram mais do que o prejuízo líquido (2,73 €). Lição: muitas operações pequenas pagam muito em comissões.\n\n🛠 O que faria: não fazer nada. O teste acabou e uma compra agora só somava risco e comissões. Esperar pela reação da Micron e do mercado amanhã.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-17T22:21+00:00",
    "motivos": [
@@ -1942,6 +1935,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Wall Street abriu há 10 minutos. Os chips estão a devolver o salto de ontem.\n- NVDA 136,10 $ (−1,4%), AMD 500,04 $ (−1,4%), SOXL 42,79 $ (−6,0%). No radar, MU cai 8,4% e SNDK 7,6%.\n- TSLA 382,19 $ (+1,6%), PLTR 199,51 $ (+2,4%), ANT 139,14 $ (+1,4%).\n- COIN 91,60 $ (−1,4%) e MSTR 56,43 $ (−4,0%), com o cripto em medo extremo (10).\n- Futuros do Nasdaq −0,25% e do S&P +0,07%, sem pressão forte.\n\n🔎 Leitura: a pré-abertura da SOXL estava +17% e já desfez quase tudo. É o gap que se desfaz, e não o que se aguenta. Não encontrei notícia de dia sobre os chips. Também não achei causa clara para os saltos da IONQ (+5,5%), RGTI (+6,4%) e CRWV (+5,3%).\nA AGLT subiu 24% na pré-abertura (12,95 $). A única razão que achei é o entusiasmo com robots humanoides desde a entrada em bolsa. Não vi notícia concreta de hoje. O RSI está em 80, sobrecomprado.\n\n🛠 O que faria: não fazer nada. Hoje não vejo boas candidatas, porque um salto sem causa clara não se persegue. Os primeiros 30 minutos são os mais voláteis, por isso esperar compensa. Na AGLT (comprada a 12,70 $), mantinha e subia o stop para travar risco: /stop AGLT 12.00\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-18T14:56+00:00",
+   "motivos": [
+    "SOXL mexeu −8,3% em 24h"
+   ],
+   "texto": "📊 Sexta, 18/12, 14:56. Os chips estão a devolver o salto de ontem. A SOXL cai 8,5% (41,66 $) e a pré-abertura estava a +17%. No radar, MU cai 9,6% e SNDK 9,2%. Futuros do Nasdaq a +0,06%, sem pressão.\n\nCarteira: 245,83 €, com 127 € livres. O bot abriu 5 posições automáticas de 20 € (BB, QBTS, WULF, IREN, ZEC) e tu tens a AGLT. O dia do teste é o 7 de 7.\n\n🔎 Leitura: pesquisei e não encontrei a causa de hoje. A SOXL é ×3, por isso exagera o que os chips fazem. A queda da memória (MU, SNDK) parece rotação depois do salto de ontem, mas não consegui confirmar.\n- BB: sobe 15,6%, RSI 81. Não achei notícia de hoje, só uma subida antiga ligada à Nvidia e ao QNX. Sem causa clara, pode devolver o ganho.\n- QBTS: a subida é a do setor quântico e não vi notícia concreta.\n- WULF e IREN: negativas desde a compra, abaixo da média de 20 dias.\n- ZEC: lateral, com o cripto em medo extremo (10).\n- AGLT: +24% na pré-abertura, RSI 75. Saltos destes costumam devolver parte.\n\nEstas compras foram feitas há minutos, nos 30 minutos mais voláteis. Os stops automáticos já protegem. Vender já só pagaria comissões.\n\n🛠 O que faria: não fazer nada. Não compres a SOXL a cair nem as outras do radar sem causa clara. A AGLT está acima do stop de 11,50 $. Se quiseres travar mais risco: /stop AGLT 12.00\n\nHoje é o último dia do teste. Às 20:50 as ações automáticas fecham sozinhas.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -1955,7 +1955,7 @@
   "RGTI:1h": 1797435037,
   "IONQ:1h": 1797350918,
   "ASTS:1h": 1797435357,
-  "SOXL:24h": 1797539470,
+  "SOXL:24h": 1797605754,
   "CRWV:24h": 1797539532,
   "CRWV:1h": 1797437139,
   "VKTX:1h": 1797349208,
@@ -2261,7 +2261,7 @@
   "AGLT": {
    "d": "2026-12-18",
    "lvl": 20,
-   "acc": 0
+   "acc": 1797605820.8286884
   },
   "BMNR": {
    "d": "2026-12-18",
@@ -3324,6 +3324,46 @@
    "acc": 0
   },
   "ORCL": {
+   "d": "2026-12-18",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SONO": {
+   "d": "2026-12-18",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AVPT": {
+   "d": "2026-12-18",
+   "lvl": 0,
+   "acc": 0
+  },
+  "STX": {
+   "d": "2026-12-18",
+   "lvl": 0,
+   "acc": 1797605755.0240722
+  },
+  "FORM": {
+   "d": "2026-12-18",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TSEM": {
+   "d": "2026-12-18",
+   "lvl": 0,
+   "acc": 1797605820.8286884
+  },
+  "BEAM": {
+   "d": "2026-12-18",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DGII": {
+   "d": "2026-12-18",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AMKR": {
    "d": "2026-12-18",
    "lvl": 0,
    "acc": 0
