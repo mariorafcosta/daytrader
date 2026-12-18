@@ -1020,6 +1020,8 @@ AUTO_MIN_AMOUNT = 10.0        # ...ou o saldo livre que houver, se for pelo meno
 AUTO_MAX_OPEN = 5             # no máximo 5 posições automáticas abertas ao mesmo tempo
 AUTO_MAX_DAY = 8              # no máximo 8 compras automáticas por dia
 AUTO_ACCEL_PCT = 4.0          # gatilho da aceleração (o alerta do radar continua nos 5%)
+AUTO_ACCEL_KINDS = {"stock"}  # desde 18/12/2026 só ações: nas cripto a ida e volta custa 1,6% (Kraken) e os saltos
+                              # de 15 min a 4 h tendem a voltar para trás; as cripto ficam na conta lenta de tendência
 # Estratégia "gap de resultados": na abertura, compra as ações que saltaram >= 5% (para cima
 # OU para baixo) depois de apresentarem resultados. Nos dados de 1 a 9/12 foi a que deu mais
 # (comprar na abertura e vender às 20:50: média +2%), mas são poucos casos: é para testar.
@@ -1055,7 +1057,7 @@ def auto_try_buy(state, sym, kind, chg, acc, why):
     """Compra automática quando um ativo acelera para cima, dentro de limites apertados."""
     a = auto_state(state)
     p = state["paper"]
-    if not a["on"] or acc < AUTO_ACCEL_PCT or sym in p["positions"] or sym in a["syms"]:
+    if not a["on"] or kind not in AUTO_ACCEL_KINDS or acc < AUTO_ACCEL_PCT or sym in p["positions"] or sym in a["syms"]:
         return
     if a["n"] >= AUTO_MAX_DAY or sum(1 for x in p["positions"].values() if x.get("auto")) >= AUTO_MAX_OPEN:
         return
@@ -2101,8 +2103,8 @@ def handle(state, text, at):
             a["on"] = False
         open_auto = [s for s, x in state["paper"]["positions"].items() if x.get("auto")]
         return (f"🤖 Modo automático: <b>{'ligado' if a['on'] else 'desligado'}</b>\n"
-                f"1) <b>Aceleração</b>: compra até {money(AUTO_AMOUNT)} quando um ativo acelera {num(AUTO_ACCEL_PCT, 0)}% "
-                "ou mais em pouco tempo (ações entre 14:45 e 20:30).\n"
+                f"1) <b>Aceleração</b>: compra até {money(AUTO_AMOUNT)} quando uma ação acelera {num(AUTO_ACCEL_PCT, 0)}% "
+                "ou mais em pouco tempo (entre 14:45 e 20:30; cripto não, desde 18/12: o custo de 1,6% por ida e volta não deixa).\n"
                 f"2) <b>Gap de resultados</b>: às 14:31 compra até {GAP_TRADE_N} ações que saltaram ≥ {num(GAP_TRADE_PCT, 0)}% "
                 f"antes da abertura por causa de resultados (stop {num(GAP_TRADE_STOP * 100, 0)}%).\n"
                 f"Máx. {AUTO_MAX_OPEN} abertas e {AUTO_MAX_DAY} por dia. Saldo livre: {money(auto_free_cash(state))}\n"
