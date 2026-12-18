@@ -1,0 +1,69 @@
+SIMULADOR CRIPTO (diário, em euros) · 2026-12-18 17:04
+
+Custo 0.80% por lado + 0.05% de derrapagem
+ AFINAÇÃO até 2021
+  BTC manter               +93.6%/ano · queda máx  -82.7% · Sharpe 1.26 ·   1 op. · 100% ganhas
+  BTC D20/10               +59.6%/ano · queda máx  -55.6% · Sharpe 1.22 ·  52 op. ·  56% ganhas
+  BTC MM50                 +85.0%/ano · queda máx  -68.6% · Sharpe 1.39 ·  62 op. ·  27% ganhas
+  BTC ENS                  +69.2%/ano · queda máx  -52.8% · Sharpe 1.41 ·  37 op. ·  27% ganhas
+  ETH manter               +83.2%/ano · queda máx  -93.5% · Sharpe 1.12 ·   1 op. · 100% ganhas
+  ETH D20/10              +118.9%/ano · queda máx  -42.2% · Sharpe 1.52 ·  28 op. ·  61% ganhas
+  ETH MM50                 +68.4%/ano · queda máx  -63.1% · Sharpe 1.11 ·  38 op. ·  29% ganhas
+  ETH ENS                  +70.4%/ano · queda máx  -38.1% · Sharpe 1.27 ·  25 op. ·  32% ganhas
+  10 moedas manter        +200.1%/ano · queda máx  -88.0% · Sharpe 1.67 ·  10 op. · 100% ganhas
+  10 moedas D20/10        +141.3%/ano · queda máx  -31.6% · Sharpe 1.94 · 287 op. ·  47% ganhas
+  10 moedas ENS           +116.5%/ano · queda máx  -34.1% · Sharpe 1.84 · 231 op. ·  29% ganhas
+ TESTE 2022 → hoje
+  BTC manter                -0.1%/ano · queda máx  -64.1% · Sharpe 0.25 ·   1 op. ·   0% ganhas
+  BTC D20/10                +4.4%/ano · queda máx  -52.8% · Sharpe 0.29 ·  37 op. ·  35% ganhas
+  BTC MM50                  -3.1%/ano · queda máx  -53.0% · Sharpe 0.07 ·  59 op. ·  19% ganhas
+  BTC ENS                   +0.8%/ano · queda máx  -36.3% · Sharpe 0.16 ·  30 op. ·  17% ganhas
+  ETH manter               -16.7%/ano · queda máx  -71.9% · Sharpe 0.07 ·   1 op. ·   0% ganhas
+  ETH D20/10                -2.7%/ano · queda máx  -55.8% · Sharpe 0.12 ·  36 op. ·  44% ganhas
+  ETH MM50                  +3.7%/ano · queda máx  -57.5% · Sharpe 0.30 ·  49 op. ·  22% ganhas
+  ETH ENS                   -0.7%/ano · queda máx  -38.6% · Sharpe 0.12 ·  34 op. ·  21% ganhas
+  10 moedas manter         -18.6%/ano · queda máx  -80.4% · Sharpe 0.03 ·  10 op. ·   0% ganhas
+  10 moedas D20/10          +1.0%/ano · queda máx  -47.8% · Sharpe 0.18 · 358 op. ·  34% ganhas
+  10 moedas ENS             -0.3%/ano · queda máx  -48.5% · Sharpe 0.12 · 426 op. ·  15% ganhas
+
+Custo 0.40% por lado + 0.05% de derrapagem
+ AFINAÇÃO até 2021
+  BTC manter               +93.6%/ano · queda máx  -82.7% · Sharpe 1.26 ·   1 op. · 100% ganhas
+  BTC D20/10               +69.0%/ano · queda máx  -53.7% · Sharpe 1.35 ·  52 op. ·  58% ganhas
+  BTC MM50                 +98.1%/ano · queda máx  -64.3% · Sharpe 1.52 ·  62 op. ·  29% ganhas
+  BTC ENS                  +76.8%/ano · queda máx  -50.3% · Sharpe 1.51 ·  37 op. ·  32% ganhas
+  ETH manter               +83.2%/ano · queda máx  -93.5% · Sharpe 1.12 ·   1 op. · 100% ganhas
+  ETH D20/10              +131.2%/ano · queda máx  -40.8% · Sharpe 1.60 ·  28 op. ·  61% ganhas
+  ETH MM50                 +81.3%/ano · queda máx  -60.3% · Sharpe 1.22 ·  38 op. ·  29% ganhas
+  ETH ENS                  +78.0%/ano · queda máx  -37.6% · Sharpe 1.36 ·  25 op. ·  32% ganhas
+  10 moedas manter        +200.1%/ano · queda máx  -88.0% · Sharpe 1.67 ·  10 op. · 100% ganhas
+  10 moedas D20/10        +155.2%/ano · queda máx  -29.5% · Sharpe 2.05 · 287 op. ·  48% ganhas
+  10 moedas ENS           +126.3%/ano · queda máx  -33.9% · Sharpe 1.93 · 231 op. ·  30% ganhas
+ TESTE 2022 → hoje
+  BTC manter                -0.1%/ano · queda máx  -64.1% · Sharpe 0.25 ·   1 op. ·   0% ganhas
+  BTC D20/10               +10.9%/ano · queda máx  -49.7% · Sharpe 0.50 ·  37 op. ·  38% ganhas
+  BTC MM50                  +6.7%/ano · queda máx  -48.6% · Sharpe 0.36 ·  59 op. ·  19% ganhas
+  BTC ENS                   +6.0%/ano · queda máx  -30.6% · Sharpe 0.36 ·  30 op. ·  20% ganhas
+  ETH manter               -16.7%/ano · queda máx  -71.9% · Sharpe 0.07 ·   1 op. ·   0% ganhas
+  ETH D20/10                +3.1%/ano · queda máx  -53.6% · Sharpe 0.27 ·  36 op. ·  44% ganhas
+  ETH MM50                 +12.3%/ano · queda máx  -50.5% · Sharpe 0.48 ·  49 op. ·  22% ganhas
+  ETH ENS                   +4.1%/ano · queda máx  -34.4% · Sharpe 0.28 ·  34 op. ·  26% ganhas
+  10 moedas manter         -18.6%/ano · queda máx  -80.4% · Sharpe 0.03 ·  10 op. ·   0% ganhas
+  10 moedas D20/10          +6.9%/ano · queda máx  -43.3% · Sharpe 0.37 · 358 op. ·  35% ganhas
+  10 moedas ENS             +4.3%/ano · queda máx  -44.4% · Sharpe 0.29 · 426 op. ·  17% ganhas
+
+BTC ano a ano (0,80% por lado):  manter | D20/10 | MM50 | ENS
+  2015:     +53% |     +37% |     +41% |     +48%
+  2016:    +129% |     +64% |     +99% |     +75%
+  2017:   +1143% |    +653% |    +436% |    +487%
+  2018:     -71% |     -41% |     -46% |     -31%
+  2019:     +91% |     +72% |     +56% |     +68%
+  2020:    +270% |    +128% |    +245% |    +105%
+  2021:     +68% |     -11% |    +119% |     +34%
+  2022:     -63% |     -51% |     -51% |     -33%
+  2023:    +147% |     +49% |     +53% |     +25%
+  2024:    +126% |     +86% |     +52% |     +65%
+  2025:     -18% |     -15% |     -20% |     -20%
+  2026:     -45% |      +9% |     -10% |      -8%
+
+Notas: as 10 moedas são as maiores de hoje (viés de sobrevivência: as que morreram não estão cá). Execução ao fecho diário (00:00 UTC). 'ganhas' = operações completas com lucro.

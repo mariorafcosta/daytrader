@@ -102,7 +102,7 @@ BREAKOUT_COOLDOWN = 6 * 3600
 
 START_CASH = 250.0
 TEST_DAYS = 7
-FEE = {"crypto": 0.004, "stock": 0.0015}  # 0,4% cripto (taker típico); 0,15% ações (câmbio)
+FEE = {"crypto": 0.008, "stock": 0.0015}  # 0,8% cripto (Kraken Pro, ordem imediata, escalão inicial desde 9/7/2026); 0,15% ações (câmbio)
 MIN_TRADE = 5.0
 BIG_TRADE = 100.0           # aviso se uma posição for grande demais para 250 €
 
@@ -368,14 +368,67 @@ def crypto_movers():
 _EARN_CACHE = {}
 
 
+_YH = {"crumb": None, "t": 0.0}
+
+
+def yahoo_crumb():
+    """Senha temporária que o Yahoo pede em alguns pedidos (vem com um cookie de fc.yahoo.com)."""
+    if _YH["crumb"] and time.time() - _YH["t"] < 6 * 3600:
+        return _YH["crumb"]
+    try:
+        HTTP.get("https://fc.yahoo.com", timeout=15, headers={"User-Agent": BROWSER_UA})
+    except Exception:
+        pass
+    c = HTTP.get("https://query1.finance.yahoo.com/v1/test/getcrumb", timeout=15,
+                 headers={"User-Agent": BROWSER_UA}).text.strip()
+    if not c or "<" in c or len(c) > 40:
+        raise RuntimeError("o Yahoo não deu o crumb")
+    _YH.update(crumb=c, t=time.time())
+    return c
+
+
+def earnings_yahoo(day):
+    body = {"sortType": "DESC", "entityIdType": "sp_earnings", "sortField": "intradaymarketcap",
+            "includeFields": ["ticker", "companyshortname", "startdatetime", "startdatetimetype", "intradaymarketcap"],
+            "query": {"operator": "and", "operands": [
+                {"operator": "gte", "operands": ["startdatetime", day.isoformat()]},
+                {"operator": "lt", "operands": ["startdatetime", (day + timedelta(days=1)).isoformat()]},
+                {"operator": "eq", "operands": ["region", "us"]}]},
+            "offset": 0, "size": 100}
+    r = HTTP.post("https://query1.finance.yahoo.com/v1/finance/visualization", json=body, timeout=20,
+                  params={"crumb": yahoo_crumb(), "lang": "en-US", "region": "US"}, headers={"User-Agent": BROWSER_UA})
+    doc = r.json()["finance"]["result"][0]["documents"][0]
+    cols = [c["id"] for c in doc["columns"]]
+    out = []
+    for row in doc["rows"]:
+        d = dict(zip(cols, row))
+        cap = float(d.get("intradaymarketcap") or 0)
+        if cap < RADAR_STOCK_MIN_CAP:
+            continue
+        hora = str(d.get("startdatetime") or "")[11:16]  # em UTC; a bolsa abre às 14:30 UTC no inverno
+        tipo = d.get("startdatetimetype")
+        when = ("antes" if tipo == "BMO" or (hora and hora < "14:30") else
+                "depois" if tipo == "AMC" or hora >= "20:00" else "?")
+        out.append({"sym": d["ticker"], "name": d.get("companyshortname") or "", "quando": when, "cap": cap})
+    return out
+
+
 def earnings(day):
-    """Empresas (>= 2 mil M$) que apresentam resultados nesse dia, segundo o calendário da Nasdaq."""
+    """Empresas (>= 2 mil M$) que apresentam resultados nesse dia: calendário do Yahoo (a Nasdaq bloqueia
+    o servidor desde dezembro de 2026, por isso fica só como segunda opção, com pouca espera)."""
     key = day.isoformat()
     if key in _EARN_CACHE and time.time() - _EARN_CACHE[key][0] < 3 * 3600:
         return _EARN_CACHE[key][1]
+    try:
+        out = earnings_yahoo(day)
+        out.sort(key=lambda x: -x["cap"])
+        _EARN_CACHE[key] = (time.time(), out)
+        return out
+    except Exception as e:
+        print("Calendário do Yahoo sem dados:", e)
     out = []
     try:
-        r = HTTP.get("https://api.nasdaq.com/api/calendar/earnings", params={"date": key}, timeout=20,
+        r = HTTP.get("https://api.nasdaq.com/api/calendar/earnings", params={"date": key}, timeout=8,
                      headers={"User-Agent": BROWSER_UA, "Accept": "application/json"})
         for row in (r.json().get("data") or {}).get("rows") or []:
             try:
@@ -1052,6 +1105,13 @@ def auto_open(state, sym, kind, why, strategy, stop_pct, trail_now):
     pos = p["positions"][sym]
     pos.update(auto=strategy, entry=entry, peak=entry, stop=round(entry * (1 - stop_pct), 8),
                opened=int(time.time()), trail_after_half=not trail_now)
+    # Havia notícia nas últimas 24 h? Só fica registado (não muda a compra): saltos com notícia costumam
+    # continuar e saltos sem notícia costumam voltar para trás; daqui a umas centenas de compras dá para ver
+    try:
+        noticias = headlines(sym if kind == "crypto" else f"{sym} stock", 3)
+    except Exception:
+        noticias = []
+    pos["noticia"] = p["trades"][-1]["noticia"] = bool(noticias)
     cfd_msg = cfd_open(state, sym, kind, amount, entry)
     fast_open(state, sym, kind, amount, entry)
     body = reply[0].rsplit("\n🛑", 1)[0] + (f"\n{cfd_msg}" if cfd_msg else "")
@@ -1125,6 +1185,15 @@ def scoreboard_opinion(strategies, day):
         if by_name[name]:
             e, txt = strategy_verdict(by_name[name])
             out.append(f"{e} {label}: {txt}.")
+    tag = [x for x in main if "noticia" in x]
+    if tag:
+        com = [trade_pct(x) for x in tag if x["noticia"]]
+        sem = [trade_pct(x) for x in tag if not x["noticia"]]
+        if len(com) >= 10 and len(sem) >= 10:
+            out.append(f"📰 Com notícia: {pct_str(sum(com) / len(com))} por jogada ({len(com)}) · "
+                       f"sem notícia: {pct_str(sum(sem) / len(sem))} ({len(sem)}).")
+        else:
+            out.append(f"📰 Notícias (só a registar): {len(com)} compras com notícia, {len(sem)} sem.")
     if len(main) < REVIEW_AT:
         out.append(f"Revisão do teste: {len(main)} de {REVIEW_AT} fechos da aceleração.")
     else:
@@ -1184,6 +1253,7 @@ def check_scoreboard(state):
             if best_wk else "")
          + f"\nCarteira: {money(total)} ({pct_str(pct(total, START_CASH))}) · "
            f"CFD: {money(cfd_value(state))} · Rápida: {money(fast_value(state))}"
+         + ("\n\n" + "\n".join(slow_report(state)) if state["paper"].get("slow") else "")
          + "\n\n" + scoreboard_opinion(strategies, day)
          + "\n<i>Um dia não prova nada; o que conta é o total (/relatorio).</i>")
 
@@ -1414,6 +1484,213 @@ def cfd_report(state):
             + (f", {forced} forçado(s)" if forced else "")]
 
 
+# ----------------------------------------------------------------------------
+# Contas lentas (desde 18/12/2026): as ideias com mais evidência na pesquisa, cada uma com 250 €
+# fictícios e ao lado do simples "comprar e manter". Trocam pouco, por isso pagam o custo poucas vezes.
+# Teste antes de ligar (simulador_cripto.py, 2022 a dez/2026, 0,8% por lado): tendência no BTC +4,4%/ano
+# com queda máxima −53% (manter: −0,1%/ano, −64%); nas 10 moedas +1,0%/ano, −48% (manter: −18,6%/ano, −80%).
+# ----------------------------------------------------------------------------
+SLOW_START = 250.0
+TREND_PAIRS = {"BTC": "XBTEUR", "ETH": "ETHEUR", "XRP": "XRPEUR", "SOL": "SOLEUR", "ADA": "ADAEUR",
+               "DOGE": "XDGEUR", "LTC": "LTCEUR", "LINK": "LINKEUR", "DOT": "DOTEUR", "AVAX": "AVAXEUR"}
+TREND_IN, TREND_OUT = 20, 10   # liga quando o fecho diário passa o máximo dos 20 anteriores; desliga abaixo do mínimo dos 10
+# 100 das maiores empresas americanas (lista fixa de 18/12/2026; como o teste é daqui para a frente, não há
+# o viés de só olhar para as que sobreviveram)
+MOM_UNIVERSE = [
+    "AAPL", "ABBV", "ABT", "ACN", "ADBE", "AIG", "AMD", "AMGN", "AMT", "AMZN", "AVGO", "AXP", "BA", "BAC", "BK",
+    "BKNG", "BLK", "BMY", "BRK-B", "C", "CAT", "CHTR", "CL", "CMCSA", "COF", "COP", "COST", "CRM", "CSCO", "CVS",
+    "CVX", "DE", "DHR", "DIS", "DUK", "EMR", "F", "FDX", "GD", "GE", "GILD", "GM", "GOOGL", "GS", "HD", "HON",
+    "IBM", "INTC", "INTU", "ISRG", "JNJ", "JPM", "KO", "LIN", "LLY", "LMT", "LOW", "MA", "MCD", "MDLZ", "MDT",
+    "MET", "META", "MMM", "MO", "MRK", "MS", "MSFT", "NEE", "NFLX", "NKE", "NOW", "NVDA", "ORCL", "PEP", "PFE",
+    "PG", "PLTR", "PM", "PYPL", "QCOM", "RTX", "SBUX", "SCHW", "SO", "SPG", "T", "TGT", "TMO", "TMUS", "TSLA",
+    "TXN", "UBER", "UNH", "UNP", "UPS", "USB", "V", "VZ", "WFC", "WMT", "XOM"]
+MOM_N, MOM_KEEP = 10, 30       # as 10 que mais subiram em 12 meses (sem o último); só sai quem cair do top 30
+MOM_AT = (15, 0)               # 1.º dia útil de cada mês, meia hora depois da abertura
+SLOW_ACCTS = {
+    "tendencia": "🐢 Tendência cripto (10 moedas, canal 20/10 dias)",
+    "cripto_manter": "🪙 Referência: manter as mesmas 10 moedas",
+    "momentum": "🚀 Momentum ações (10 que mais subiram em 12 meses)",
+    "spy": "📊 Referência: manter o SPY (S&P 500)",
+}
+
+
+def slow_acct(state, key):
+    return state["paper"].setdefault("slow", {}).setdefault(
+        key, {"cash": SLOW_START, "positions": {}, "trades": [], "start": now_local().date().isoformat()})
+
+
+def slow_price(sym, kind):
+    """(preço nativo, preço em €). Não usa resolve(): há tickers de ações iguais a moedas da Kraken."""
+    if kind == "crypto":
+        p = kraken(TREND_PAIRS[sym], 5)[-1][4]
+        return p, p
+    _, meta = yahoo(sym, "5m", "1d")
+    p = float(meta["regularMarketPrice"])
+    return p, p / eurusd()
+
+
+def slow_buy(state, key, sym, kind, amount):
+    a = slow_acct(state, key)
+    amount = min(amount, a["cash"])
+    if amount < 1:
+        return None
+    native, eur = slow_price(sym, kind)
+    fee = amount * FEE[kind]
+    a["cash"] -= amount
+    a["positions"][sym] = {"qty": (amount - fee) / eur, "cost": amount, "kind": kind, "entry": native,
+                           "opened": now_local().isoformat(timespec="minutes")}
+    a["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "compra", "sym": sym,
+                        "price": native, "eur": amount, "fee": fee})
+    return native
+
+
+def slow_sell(state, key, sym):
+    a = slow_acct(state, key)
+    pos = a["positions"][sym]
+    native, eur = slow_price(sym, pos["kind"])
+    gross = pos["qty"] * eur
+    fee = gross * FEE[pos["kind"]]
+    pnl = gross - fee - pos["cost"]
+    a["cash"] += gross - fee
+    del a["positions"][sym]
+    a["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "venda", "sym": sym,
+                        "price": native, "eur": gross, "fee": fee, "pnl": pnl})
+    return pnl
+
+
+def slow_value(state, key):
+    a = slow_acct(state, key)
+    total = a["cash"]
+    for sym, pos in a["positions"].items():
+        try:
+            total += pos["qty"] * slow_price(sym, pos["kind"])[1]
+        except Exception:
+            total += pos["cost"]
+    return total
+
+
+def trend_on(closes):
+    """Repete a regra em todo o histórico, como no simulador: está ligada no último fecho?"""
+    on = False
+    for i in range(TREND_IN, len(closes)):
+        if not on and closes[i] > max(closes[i - TREND_IN:i]):
+            on = True
+        elif on and closes[i] < min(closes[i - TREND_OUT:i]):
+            on = False
+    return on
+
+
+def check_trend(state):
+    """Uma vez por dia, depois de fechar a vela diária da Kraken (00:00 UTC)."""
+    utc = time.gmtime()
+    day = time.strftime("%Y-%m-%d", utc)
+    s = state["paper"].setdefault("slow", {})
+    if s.get("trend_day") == day or (utc.tm_hour == 0 and utc.tm_min < 10):
+        return
+    hold, t = slow_acct(state, "cripto_manter"), slow_acct(state, "tendencia")
+    slot = SLOW_START / len(TREND_PAIRS)
+    msgs, falhas = [], 0
+    for sym, pair in TREND_PAIRS.items():
+        try:
+            if sym not in hold.setdefault("bought", []):
+                slow_buy(state, "cripto_manter", sym, "crypto", slot)
+                hold["bought"].append(sym)
+            closes = [c[4] for c in kraken(pair, 1440)[:-1]]  # sem a vela de hoje, que ainda não fechou
+            if len(closes) < 60:
+                continue
+            want, held = trend_on(closes), sym in t["positions"]
+            if want and not held:
+                if slow_buy(state, "tendencia", sym, "crypto", slot):
+                    msgs.append(f"comprei {sym}")
+            elif held and not want:
+                msgs.append(f"vendi {sym} ({money(slow_sell(state, 'tendencia', sym))})")
+        except Exception as e:
+            falhas += 1
+            print("Tendência cripto:", sym, e)
+    if falhas > 3:
+        return  # volta a tentar no minuto seguinte
+    s["trend_day"] = day
+    if msgs:
+        send(f"🐢 <i>Tendência cripto (conta lenta): {'; '.join(msgs)}. "
+             f"Conta: {money(slow_value(state, 'tendencia'))} · manter as 10: "
+             f"{money(slow_value(state, 'cripto_manter'))}</i>")
+
+
+def check_momentum(state, snaps):
+    """1.º dia útil de cada mês, com a bolsa aberta: as 10 ações que mais subiram em 12 meses (sem o último)."""
+    t = now_local()
+    if t.weekday() >= 5 or not (MOM_AT <= (t.hour, t.minute) < (20, 30)):
+        return
+    if not any(x["open"] for x in snaps if x["kind"] == "stock"):
+        return
+    s = state["paper"].setdefault("slow", {})
+    month = t.strftime("%Y-%m")
+    if s.get("mom_month") == month or time.time() - s.get("mom_try", 0) < 1800:
+        return
+    s["mom_try"] = time.time()
+    spy = slow_acct(state, "spy")
+    if not spy.get("bought"):
+        try:
+            slow_buy(state, "spy", "SPY", "stock", SLOW_START)
+            spy["bought"] = True
+        except Exception as e:
+            print("Conta SPY:", e)
+    scores = []
+    for sym in MOM_UNIVERSE:
+        try:
+            closes = [c[4] for c in yahoo(sym, "1d", "2y")[0]]
+            if len(closes) >= 260:
+                scores.append((closes[-22] / closes[-253] - 1, sym))
+        except Exception:
+            pass
+    if len(scores) < 60:
+        print("Momentum: poucos dados,", len(scores))
+        return
+    scores.sort(reverse=True)
+    ranked = [sym for _, sym in scores]
+    m = slow_acct(state, "momentum")
+    sold, bought = [], []
+    for sym in list(m["positions"]):
+        if sym not in ranked[:MOM_KEEP]:
+            try:
+                sold.append(f"{sym} ({money(slow_sell(state, 'momentum', sym))})")
+            except Exception as e:
+                print("Momentum, venda:", sym, e)
+    for sym in ranked[:MOM_N]:
+        free = MOM_N - len(m["positions"])
+        if free <= 0:
+            break
+        if sym not in m["positions"]:
+            try:
+                if slow_buy(state, "momentum", sym, "stock", m["cash"] / free):
+                    bought.append(sym)
+            except Exception as e:
+                print("Momentum, compra:", sym, e)
+    s["mom_month"] = month
+    top = ", ".join(f"{sym} {pct_str(r * 100)}" for r, sym in scores[:5])
+    send(f"🚀 <b>Momentum ações</b> (conta lenta, revisão mensal)\n"
+         + (f"Vendi: {', '.join(sold)}\n" if sold else "")
+         + (f"Comprei: {', '.join(bought)}\n" if bought else "Sem mudanças.\n")
+         + f"As que mais subiram (12 meses sem o último): {top}\n"
+         + f"Conta: {money(slow_value(state, 'momentum'))} · SPY: {money(slow_value(state, 'spy'))}")
+
+
+def slow_report(state):
+    slow = state["paper"].get("slow")
+    if not slow:
+        return []
+    out = ["🐢 <b>Contas lentas</b> (250 € cada; cada estratégia ao lado da sua referência)"]
+    for key, label in SLOW_ACCTS.items():
+        a = slow.get(key)
+        if not a:
+            continue
+        v = slow_value(state, key)
+        sells = [x for x in a["trades"] if x["side"] == "venda"]
+        out.append(f"{label}: <b>{money(v)}</b> ({pct_str(pct(v, SLOW_START))}) · "
+                   f"{len(a['positions'])} posições · {len(sells)} fechos · desde {a['start'][8:10]}/{a['start'][5:7]}")
+    return out
+
+
 def sell(state, sym, amount, at, frac=None):
     p = state["paper"]
     pos = p["positions"].get(sym)
@@ -1437,7 +1714,8 @@ def sell(state, sym, amount, at, frac=None):
         pos["cost"] -= cost_part
     p["trades"].append({"t": now_local().isoformat(timespec="minutes"), "side": "venda",
                         "sym": sym, "qty": qty, "price": native, "eur": gross, "fee": fee,
-                        "pnl": pnl, "auto": pos.get("auto") or False})
+                        "pnl": pnl, "auto": pos.get("auto") or False,
+                        **({"noticia": pos["noticia"]} if "noticia" in pos else {})})
     cfd_msg = cfd_close(state, sym, frac, native) if pos.get("auto") else None
     ccy = "€" if kind == "crypto" else "$"
     emoji = "✅" if pnl >= 0 else "🔻"
@@ -1601,6 +1879,7 @@ def relatorio(state, final=False):
                        f"{money(sum(t['pnl'] for t in auto))} ({sum(1 for t in auto if t['pnl'] > 0)} com lucro)")
     out += cfd_report(state)
     out += fast_report(state)
+    out += slow_report(state)
     manual = [t for t in sells if not t.get("auto")]
     if manual:
         out.append(f"👤 Manual: {len(manual)} vendas, resultado {money(sum(t['pnl'] for t in manual))}")
@@ -1629,6 +1908,7 @@ HELP = (
     "/stop — vê os stops · /stop BTC 42000 — muda o stop\n"
     "/auto — modo automático (on/off)\n"
     "/cfd — conta CFD simulada (compara com o automático)\n"
+    "/lentas — contas lentas: tendência cripto e momentum ações, ao lado de comprar e manter\n"
     "/historico — últimos trades\n"
     "/relatorio — estatísticas do teste\n"
     "/precos — preços agora\n"
@@ -1687,6 +1967,15 @@ def handle(state, text, at):
         if not new:
             return f"⚠️ Tiraste o stop do {sym}. A posição fica sem proteção."
         return "✅ " + stop_line(sym, pos, price)
+    if cmd in ("lentas", "lenta"):
+        out = slow_report(state) or ["As contas lentas ainda não começaram."]
+        for key, label in SLOW_ACCTS.items():
+            a = state["paper"].get("slow", {}).get(key)
+            if a and a["positions"]:
+                out.append(f"\n{label}:\n" + ", ".join(sorted(a["positions"])))
+        out.append("\n<i>Tendência: decide uma vez por dia (00:10 UTC). Momentum: revê no 1.º dia útil de cada mês. "
+                   "O que interessa é ganhar mais do que a referência ao lado, durante meses.</i>")
+        return "\n".join(out)
     if cmd == "cfd":
         c = cfd_acct(state)
         prices = {}
@@ -1927,6 +2216,14 @@ def market_pass(state, force_summary=False):
         check_gap_trades(state)
     except Exception as e:
         print("Gap de resultados falhou:", e)
+    try:
+        check_trend(state)
+    except Exception as e:
+        print("Tendência cripto falhou:", e)
+    try:
+        check_momentum(state, snaps)
+    except Exception as e:
+        print("Momentum falhou:", e)
     try:
         check_scoreboard(state)
     except Exception as e:
