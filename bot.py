@@ -1510,6 +1510,7 @@ SLOW_ACCTS = {
     "tendencia": "🐢 Tendência cripto (10 moedas, canal 20/10 dias)",
     "cripto_manter": "🪙 Referência: manter as mesmas 10 moedas",
     "momentum": "🚀 Momentum ações (10 que mais subiram em 12 meses)",
+    "resultados": "📈 Surpresas de resultados (lucro acima do esperado, ~60 sessões)",
     "spy": "📊 Referência: manter o SPY (S&P 500)",
 }
 
@@ -1673,6 +1674,99 @@ def check_momentum(state, snaps):
          + (f"Comprei: {', '.join(bought)}\n" if bought else "Sem mudanças.\n")
          + f"As que mais subiram (12 meses sem o último): {top}\n"
          + f"Conta: {money(slow_value(state, 'momentum'))} · SPY: {money(slow_value(state, 'spy'))}")
+
+
+# Deriva depois de resultados: a evidência mais recente (2023–2026, dados do Yahoo) dá +1,7 pontos em 60 dias
+# entre as maiores e as piores surpresas, a enfraquecer em 2025–26. É a mais fraca das três: está cá para medir.
+PEAD_MIN_CAP = 10e9            # só empresas grandes (nas pequenas o custo come o efeito)
+PEAD_MIN_SURPRISE = 5.0        # lucro pelo menos 5% acima do que os analistas esperavam
+PEAD_MIN_REACTION = 1.0        # e a bolsa confirmou: subiu pelo menos 1% na sessão da reação
+PEAD_HOLD_DAYS = 84            # cerca de 60 sessões
+PEAD_N = 10
+PEAD_AT = (15, 0)
+
+
+def business_days(a, b):
+    """Dias úteis depois de a, até b inclusive."""
+    n, d = 0, a
+    while d < b:
+        d += timedelta(days=1)
+        n += d.weekday() < 5
+    return n
+
+
+def earnings_surprises(desde, ate):
+    body = {"sortType": "DESC", "entityIdType": "sp_earnings", "sortField": "intradaymarketcap",
+            "includeFields": ["ticker", "startdatetime", "startdatetimetype", "intradaymarketcap",
+                              "epsestimate", "epsactual", "epssurprisepct"],
+            "query": {"operator": "and", "operands": [
+                {"operator": "gte", "operands": ["startdatetime", desde.isoformat()]},
+                {"operator": "lt", "operands": ["startdatetime", ate.isoformat()]},
+                {"operator": "eq", "operands": ["region", "us"]},
+                {"operator": "gte", "operands": ["intradaymarketcap", PEAD_MIN_CAP]}]},
+            "offset": 0, "size": 100}
+    r = HTTP.post("https://query1.finance.yahoo.com/v1/finance/visualization", json=body, timeout=20,
+                  params={"crumb": yahoo_crumb(), "lang": "en-US", "region": "US"}, headers={"User-Agent": BROWSER_UA})
+    doc = r.json()["finance"]["result"][0]["documents"][0]
+    cols = [c["id"] for c in doc["columns"]]
+    return [dict(zip(cols, row)) for row in doc["rows"]]
+
+
+def check_pead(state, snaps):
+    """Todos os dias úteis às 15:00: compra as grandes empresas que bateram o lucro esperado e subiram com isso."""
+    t = now_local()
+    if t.weekday() >= 5 or not (PEAD_AT <= (t.hour, t.minute) < (20, 30)):
+        return
+    if not any(x["open"] for x in snaps if x["kind"] == "stock"):
+        return
+    s = state["paper"].setdefault("slow", {})
+    today = t.date()
+    if s.get("pead_day") == today.isoformat() or time.time() - s.get("pead_try", 0) < 1800:
+        return
+    s["pead_try"] = time.time()
+    a = slow_acct(state, "resultados")
+    msgs = []
+    for sym, pos in list(a["positions"].items()):
+        if (today - datetime.fromisoformat(pos["opened"]).date()).days >= PEAD_HOLD_DAYS:
+            msgs.append(f"vendi {sym} ao fim de ~60 sessões ({money(slow_sell(state, 'resultados', sym))})")
+    seen = s.setdefault("pead_seen", [])
+    for d in earnings_surprises(today - timedelta(days=7), today + timedelta(days=1)):
+        sym, quando = d.get("ticker") or "", str(d.get("startdatetime") or "")
+        key = f"{sym}:{quando[:10]}"
+        if not sym or "." in sym or key in seen or sym in a["positions"] or len(quando) < 16:
+            continue
+        # Sessão em que a bolsa reagiu: o próprio dia (antes da abertura) ou o dia útil seguinte (depois do fecho)
+        reacao = datetime.fromisoformat(quando[:10]).date()
+        tipo, hora = d.get("startdatetimetype"), quando[11:16]
+        if tipo == "AMC" or (tipo != "BMO" and hora >= "14:30"):
+            reacao += timedelta(days=1)
+            while reacao.weekday() >= 5:
+                reacao += timedelta(days=1)
+        if reacao >= today:
+            continue  # a reação ainda não acabou: volta a ver amanhã
+        seen.append(key)
+        surpresa = d.get("epssurprisepct")
+        if surpresa is None or d.get("epsactual") is None or surpresa < PEAD_MIN_SURPRISE:
+            continue
+        if business_days(reacao, today) > 3 or len(a["positions"]) >= PEAD_N:
+            continue
+        try:
+            fechos = {time.strftime("%Y-%m-%d", time.gmtime(c[0])): c[4] for c in yahoo(sym, "1d", "1mo")[0]}
+            dias = sorted(fechos)
+            i = dias.index(reacao.isoformat())
+            subida = (fechos[dias[i]] / fechos[dias[i - 1]] - 1) * 100 if i > 0 else None
+        except (ValueError, Exception) as e:
+            print("Resultados, sem preços:", sym, e)
+            continue
+        if subida is None or subida < PEAD_MIN_REACTION:
+            continue
+        if slow_buy(state, "resultados", sym, "stock", min(SLOW_START / PEAD_N, a["cash"])):
+            msgs.append(f"comprei {sym} (lucro {pct_str(surpresa)} acima do esperado; subiu {pct_str(subida)} na reação)")
+    del seen[:-600]
+    s["pead_day"] = today.isoformat()
+    if msgs:
+        send(f"📈 <i>Surpresas de resultados (conta lenta): {'; '.join(msgs)}. "
+             f"Conta: {money(slow_value(state, 'resultados'))} · SPY: {money(slow_value(state, 'spy'))}</i>")
 
 
 def slow_report(state):
@@ -1974,6 +2068,7 @@ def handle(state, text, at):
             if a and a["positions"]:
                 out.append(f"\n{label}:\n" + ", ".join(sorted(a["positions"])))
         out.append("\n<i>Tendência: decide uma vez por dia (00:10 UTC). Momentum: revê no 1.º dia útil de cada mês. "
+                   "Resultados: procura surpresas todos os dias úteis às 15:00. "
                    "O que interessa é ganhar mais do que a referência ao lado, durante meses.</i>")
         return "\n".join(out)
     if cmd == "cfd":
@@ -2224,6 +2319,10 @@ def market_pass(state, force_summary=False):
         check_momentum(state, snaps)
     except Exception as e:
         print("Momentum falhou:", e)
+    try:
+        check_pead(state, snaps)
+    except Exception as e:
+        print("Surpresas de resultados falhou:", e)
     try:
         check_scoreboard(state)
     except Exception as e:
