@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427370,
+ "tg_offset": 147427371,
  "last_summary": "2026-12-18",
  "alerts": {
   "BTC": {
@@ -2375,10 +2375,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797348646,
-   "kind": "evento"
-  },
-  {
    "ts": 1797368106,
    "kind": "evento"
   },
@@ -2461,16 +2457,13 @@
   {
    "ts": 1797605768,
    "kind": "evento"
+  },
+  {
+   "ts": 1797625096,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-17T22:21+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "📊 Dia 7 de 7, 22:20. O teste acabou com 247,27 €, todo em dinheiro e sem posições abertas. Em 7 dias deu -2,73 € (-1,1%) sobre os 250 € iniciais.\n\n🏆 Placar:\n- 50 trades fechados: 22 ganhos, 28 perdas (44% de acerto).\n- Comissões pagas: 4,18 €. Sem elas, o resultado teria sido +1,45 €.\n- Hoje: cerca de +1,1 €, com ganhos na AGLT (+1,9 €) e na KMX (+0,23 €) e perdas pequenas na PEPE, ARM, NBIS e TEM.\n\n🧭 Como correu: perdeste pouco, mas os trades automáticos não bateram as comissões. O que correu bem foram os stops, que limitaram cada perda a menos de 0,6 €. O que correu mal foi o excesso de operações pequenas, e as comissões comeram o lucro. A lição para dinheiro real é fazer menos trades e esperar por razões claras.\n\nMercado agora: os futuros do Nasdaq estão em +3,9%, mas o cripto continua em medo extremo (8). PEPE +7,5%, DOT +10,6% e ETH +8,5% em 24h. Não pesquisei notícias novas, porque as ações estão fechadas e o teste acabou. Sem causa confirmada, não persigo estes saltos.\n\n🛠 O que faria: não fazer nada. O teste terminou, e uma compra agora só somava risco e comissões.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-17T22:23+00:00",
    "motivos": [
@@ -2498,6 +2491,13 @@
     "SOXL mexeu −8,3% em 24h"
    ],
    "texto": "📊 Sexta, 18/12, 14:56. Os chips estão a devolver o salto de ontem. A SOXL cai 8,5% (41,66 $) e a pré-abertura estava a +17%. No radar, MU cai 9,6% e SNDK 9,2%. Futuros do Nasdaq a +0,06%, sem pressão.\n\nCarteira: 245,83 €, com 127 € livres. O bot abriu 5 posições automáticas de 20 € (BB, QBTS, WULF, IREN, ZEC) e tu tens a AGLT. O dia do teste é o 7 de 7.\n\n🔎 Leitura: pesquisei e não encontrei a causa de hoje. A SOXL é ×3, por isso exagera o que os chips fazem. A queda da memória (MU, SNDK) parece rotação depois do salto de ontem, mas não consegui confirmar.\n- BB: sobe 15,6%, RSI 81. Não achei notícia de hoje, só uma subida antiga ligada à Nvidia e ao QNX. Sem causa clara, pode devolver o ganho.\n- QBTS: a subida é a do setor quântico e não vi notícia concreta.\n- WULF e IREN: negativas desde a compra, abaixo da média de 20 dias.\n- ZEC: lateral, com o cripto em medo extremo (10).\n- AGLT: +24% na pré-abertura, RSI 75. Saltos destes costumam devolver parte.\n\nEstas compras foram feitas há minutos, nos 30 minutos mais voláteis. Os stops automáticos já protegem. Vender já só pagaria comissões.\n\n🛠 O que faria: não fazer nada. Não compres a SOXL a cair nem as outras do radar sem causa clara. A AGLT está acima do stop de 11,50 $. Se quiseres travar mais risco: /stop AGLT 12.00\n\nHoje é o último dia do teste. Às 20:50 as ações automáticas fecham sozinhas.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-18T20:18+00:00",
+   "motivos": [
+    "ASTS mexeu +4,1% numa hora"
+   ],
+   "texto": "📊 Sexta, 18/12, 20:18. A ASTS sobe 4,1% numa hora e 6,3% no dia (27,60 $). O setor mexe todo: RGTI +14,9%, IONQ +9,8%, OKLO +6,3%. Os futuros do Nasdaq estão a +1,6%, por isso o mercado está comprador.\n\n🔎 Leitura: pesquisei a ASTS e não achei notícia de hoje que explique o salto. Nas quânticas, a ligação mais recente que encontrei é a subida da semana de Natal, com lucros já a ser realizados. Não encontrei causa específica para hoje. Sem causa clara, isto parece fluxo do setor e não um motivo próprio.\nA ANT está a +7% (146,92 $), com RSI 81. Aviso: sou feito pela Anthropic, tenho conflito de interesses e sou mais cético com ela. Tem só 21 dias de bolsa e o stop está em 132,49 $. Não a recomendo.\nA ZEC (624 €) está em +2%, acima do stop de 599,54 €.\n\n⏰ Faltam 30 minutos para o fecho. As posições automáticas de ações fecham sozinhas às 20:50 e o teste acaba hoje. Comprar agora não deixa tempo para a tese resultar.\n\n🛠 O que faria: não fazer nada. Não perseguir a ASTS, a RGTI nem a IONQ sem causa clara e a meia hora do fecho. Mantém a ANT com o stop atual e deixa o bot fechar o que for automático.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2510,7 +2510,7 @@
   "SOXL:1h": 1797607983,
   "RGTI:1h": 1797607855,
   "IONQ:1h": 1797607855,
-  "ASTS:1h": 1797435357,
+  "ASTS:1h": 1797625082,
   "SOXL:24h": 1797605754,
   "CRWV:24h": 1797539532,
   "CRWV:1h": 1797437139,
@@ -3729,7 +3729,7 @@
   },
   "APP": {
    "d": "2026-12-18",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "TXG": {
