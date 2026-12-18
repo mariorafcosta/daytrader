@@ -2060,7 +2060,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-17",
-  "pre": "2026-12-17"
+  "pre": "2026-12-18"
  },
  "auto": {
   "on": true,
@@ -2072,54 +2072,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-17",
+  "dia": "2026-12-18",
   "saltos": [
    {
+    "sym": "AGLT",
+    "chg": 24.03,
+    "price": 12.75,
+    "resultados": false
+   },
+   {
+    "sym": "KMX",
+    "chg": 18.37,
+    "price": 58.4999,
+    "resultados": false
+   },
+   {
     "sym": "SOXL",
-    "chg": 29.99,
-    "price": 39.18,
+    "chg": 16.81,
+    "price": 42.005,
     "resultados": false
    },
    {
-    "sym": "FRVO",
-    "chg": 26.96,
-    "price": 17.14,
+    "sym": "GLXY",
+    "chg": 13.08,
+    "price": 10.2,
     "resultados": false
    },
    {
-    "sym": "XENE",
-    "chg": 26.8,
-    "price": 53.6765,
+    "sym": "CRDO",
+    "chg": 12.14,
+    "price": 103.8711,
     "resultados": false
    },
    {
-    "sym": "ALKS",
-    "chg": 26.07,
-    "price": 67.31,
+    "sym": "INIO",
+    "chg": 11.02,
+    "price": 15.42,
     "resultados": false
    },
    {
-    "sym": "JBL",
-    "chg": 22.92,
-    "price": 292.0,
+    "sym": "ALGM",
+    "chg": 10.94,
+    "price": 33.88,
     "resultados": false
    },
    {
-    "sym": "TWST",
-    "chg": 22.36,
-    "price": 124.0,
-    "resultados": false
-   },
-   {
-    "sym": "TXG",
-    "chg": 21.37,
-    "price": 74.05,
-    "resultados": false
-   },
-   {
-    "sym": "WOR",
-    "chg": 20.26,
-    "price": 65.3,
+    "sym": "ALAB",
+    "chg": 10.89,
+    "price": 230.0,
     "resultados": false
    }
   ]
