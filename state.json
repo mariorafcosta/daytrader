@@ -2464,16 +2464,13 @@
   {
    "ts": 1797646848,
    "kind": "evento"
+  },
+  {
+   "ts": 1797658315,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-18T14:56+00:00",
-   "motivos": [
-    "SOXL mexeu −8,3% em 24h"
-   ],
-   "texto": "📊 Sexta, 18/12, 14:56. Os chips estão a devolver o salto de ontem. A SOXL cai 8,5% (41,66 $) e a pré-abertura estava a +17%. No radar, MU cai 9,6% e SNDK 9,2%. Futuros do Nasdaq a +0,06%, sem pressão.\n\nCarteira: 245,83 €, com 127 € livres. O bot abriu 5 posições automáticas de 20 € (BB, QBTS, WULF, IREN, ZEC) e tu tens a AGLT. O dia do teste é o 7 de 7.\n\n🔎 Leitura: pesquisei e não encontrei a causa de hoje. A SOXL é ×3, por isso exagera o que os chips fazem. A queda da memória (MU, SNDK) parece rotação depois do salto de ontem, mas não consegui confirmar.\n- BB: sobe 15,6%, RSI 81. Não achei notícia de hoje, só uma subida antiga ligada à Nvidia e ao QNX. Sem causa clara, pode devolver o ganho.\n- QBTS: a subida é a do setor quântico e não vi notícia concreta.\n- WULF e IREN: negativas desde a compra, abaixo da média de 20 dias.\n- ZEC: lateral, com o cripto em medo extremo (10).\n- AGLT: +24% na pré-abertura, RSI 75. Saltos destes costumam devolver parte.\n\nEstas compras foram feitas há minutos, nos 30 minutos mais voláteis. Os stops automáticos já protegem. Vender já só pagaria comissões.\n\n🛠 O que faria: não fazer nada. Não compres a SOXL a cair nem as outras do radar sem causa clara. A AGLT está acima do stop de 11,50 $. Se quiseres travar mais risco: /stop AGLT 12.00\n\nHoje é o último dia do teste. Às 20:50 as ações automáticas fecham sozinhas.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-18T20:18+00:00",
    "motivos": [
@@ -2501,6 +2498,13 @@
     "ETH mexeu +10,1% em 24h"
    ],
    "texto": "📊 Sábado, 19/12, 02:20. A ETH sobe 10,1% em 24 h, para 1 462 €. É a maior subida do grupo cripto: PEPE +11,7%, SOL +8,2%, DOGE +9,4%, BTC +6,1% (44 036 €). O índice de medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a causa e não encontrei notícia de ontem que explique a subida. Parece fluxo geral do mercado cripto, com os futuros do Nasdaq a +1,7%. Depois de subir tanto, o RSI da ETH está em 72, sobrecomprado, e a média de fundo continua negativa. A liquidez de fim de semana é fraca, por isso as subidas podem desfazer-se depressa. Nas outras posições, a PEPE tem RSI 83 e a RGTI subiu 17% sem causa clara. As ações só reabrem segunda às 14:30.\n\nA ANT tem conflito de interesses, porque sou feito pela Anthropic, por isso sou cético. Subiu 13% para 155 $, com RSI 83 e só 21 dias de bolsa. O stop continua em 132,49 $, abaixo do que sugeri ontem.\n\n🛠 O que faria: não comprar ETH, PEPE nem RGTI depois destas subidas. Só protegia o ganho da ANT: /stop ANT 145\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-19T05:32+00:00",
+   "motivos": [
+    "SUI mexeu +10,1% em 24h"
+   ],
+   "texto": "📊 Sábado, 19/12, 05:30. A SUI sobe 10,1% em 24 h, para 0,573 €. Mexe-se com o resto das cripto: PEPE +10,9%, ETH +9,8%, DOGE +9,4%, SOL +8,8%, BTC +5,8% (44 015 €). O medo e ganância cripto está em 12, medo extremo. Na última hora o mercado parou: ETH -0,07%, BTC -0,09%.\n\n🔎 Leitura: pesquisei a causa da SUI e não encontrei notícia de hoje que a explique. Só apareceram artigos antigos, sem data fiável. Parece subida geral das cripto, ajudada pelos futuros do Nasdaq a +1,7%. A SUI está no máximo do dia, com RSI 65 (neutro), mas a tendência de fundo é negativa. Ao fim de semana há pouca liquidez e as subidas desfazem-se depressa.\n\nÁsia calma, sem notícia relevante para as tuas cripto. O Hang Seng subiu 0,6% e o Nikkei 1,2%.\n\nA ANT tem conflito de interesses, porque sou feito pela Anthropic, por isso sou cético. Sobe 13% e tem RSI 83. O stop está em 132,49 $. A bolsa só reabre segunda às 14:30.\n\n🛠 O que faria: não fazer nada. Não comprar SUI nem outras cripto depois de +10% sem notícia clara. Se quiseres proteger o ganho da ANT, usa o comando que já sugeri: /stop ANT 145\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2532,7 +2536,7 @@
   "ETH:24h": 1797646835,
   "DOT:24h": 1797541849,
   "OKLO:24h": 1797627129,
-  "SUI:24h": 1797541849,
+  "SUI:24h": 1797658302,
   "DOGE:24h": 1797648057,
   "AVAX:24h": 1797528353,
   "PLTR:1h": 1797607855,
