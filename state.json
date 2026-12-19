@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427376,
- "last_summary": "2026-12-18",
+ "last_summary": "2026-12-19",
  "alerts": {
   "BTC": {
    "brk_dn": 1797588419,
@@ -54,7 +54,7 @@
   },
   "SUI": {
    "brk_dn": 1797442572,
-   "brk_up": 1797640437,
+   "brk_up": 1797663766,
    "move": 1797605182
   },
   "AVAX": {
@@ -2374,10 +2374,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797404428,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797431435,
    "kind": "evento"
   },
@@ -2468,16 +2464,13 @@
   {
    "ts": 1797658315,
    "kind": "evento"
+  },
+  {
+   "ts": 1797663654,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-18T20:18+00:00",
-   "motivos": [
-    "ASTS mexeu +4,1% numa hora"
-   ],
-   "texto": "📊 Sexta, 18/12, 20:18. A ASTS sobe 4,1% numa hora e 6,3% no dia (27,60 $). O setor mexe todo: RGTI +14,9%, IONQ +9,8%, OKLO +6,3%. Os futuros do Nasdaq estão a +1,6%, por isso o mercado está comprador.\n\n🔎 Leitura: pesquisei a ASTS e não achei notícia de hoje que explique o salto. Nas quânticas, a ligação mais recente que encontrei é a subida da semana de Natal, com lucros já a ser realizados. Não encontrei causa específica para hoje. Sem causa clara, isto parece fluxo do setor e não um motivo próprio.\nA ANT está a +7% (146,92 $), com RSI 81. Aviso: sou feito pela Anthropic, tenho conflito de interesses e sou mais cético com ela. Tem só 21 dias de bolsa e o stop está em 132,49 $. Não a recomendo.\nA ZEC (624 €) está em +2%, acima do stop de 599,54 €.\n\n⏰ Faltam 30 minutos para o fecho. As posições automáticas de ações fecham sozinhas às 20:50 e o teste acaba hoje. Comprar agora não deixa tempo para a tese resultar.\n\n🛠 O que faria: não fazer nada. Não perseguir a ASTS, a RGTI nem a IONQ sem causa clara e a meia hora do fecho. Mantém a ANT com o stop atual e deixa o bot fechar o que for automático.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-18T21:16+00:00",
    "motivos": [
@@ -2505,6 +2498,13 @@
     "SUI mexeu +10,1% em 24h"
    ],
    "texto": "📊 Sábado, 19/12, 05:30. A SUI sobe 10,1% em 24 h, para 0,573 €. Mexe-se com o resto das cripto: PEPE +10,9%, ETH +9,8%, DOGE +9,4%, SOL +8,8%, BTC +5,8% (44 015 €). O medo e ganância cripto está em 12, medo extremo. Na última hora o mercado parou: ETH -0,07%, BTC -0,09%.\n\n🔎 Leitura: pesquisei a causa da SUI e não encontrei notícia de hoje que a explique. Só apareceram artigos antigos, sem data fiável. Parece subida geral das cripto, ajudada pelos futuros do Nasdaq a +1,7%. A SUI está no máximo do dia, com RSI 65 (neutro), mas a tendência de fundo é negativa. Ao fim de semana há pouca liquidez e as subidas desfazem-se depressa.\n\nÁsia calma, sem notícia relevante para as tuas cripto. O Hang Seng subiu 0,6% e o Nikkei 1,2%.\n\nA ANT tem conflito de interesses, porque sou feito pela Anthropic, por isso sou cético. Sobe 13% e tem RSI 83. O stop está em 132,49 $. A bolsa só reabre segunda às 14:30.\n\n🛠 O que faria: não fazer nada. Não comprar SUI nem outras cripto depois de +10% sem notícia clara. Se quiseres proteger o ganho da ANT, usa o comando que já sugeri: /stop ANT 145\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-19T07:01+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Sábado, 19/12, 07:00. As cripto estão paradas na última hora, depois de um dia forte: ETH +10,1% (1 466 €), DOGE +10,1%, SUI +9,5%, SOL +8,4% (56,29 €), BTC +5,5% (44 055 €). O medo e ganância cripto está em 12, medo extremo. A ANT sobe 13% para 155 $.\n\n🔎 Leitura: pesquisei a causa e não encontrei notícia verificável de ontem. Os resultados eram contraditórios ou de 2025. Parece fluxo geral de mercado, com os futuros do Nasdaq a +1,7%. Hoje é sábado, a liquidez é baixa e as subidas desfazem-se depressa. A ETH, a SOL e a PEPE têm tendência de fundo negativa. A ETH e a PEPE estão sobrecompradas, com RSI 72 e 83. A ANT tem RSI 83 e só 21 dias de bolsa.\n\nAviso sobre a ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou mais cético. É muito volátil e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. A bolsa só reabre segunda às 14:30. O stop está em 132,49 $.\n\n🌏 China e Ásia: noite calma. O Hang Seng subiu 0,6% para 22 007, o Xangai 0,1% e o Nikkei 1,2%. Hong Kong recuperou os 22 000 pontos depois de três quedas seguidas. Não há notícia chinesa, regulatória ou de chips, que mexa com as tuas cripto, a NVDA/AMD ou a TSLA. O ouro cai 1,6% e o petróleo está estável.\n\n🛠 O que faria: não fazer nada. Não compro cripto depois de +10% ao fim de semana e sem causa clara. Para proteger o ganho da ANT, o comando é o que já sugeri: /stop ANT 145\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2545,12 +2545,12 @@
  },
  "slots_done": {
   "21:15": "2026-12-18",
-  "07:00": "2026-12-18",
+  "07:00": "2026-12-19",
   "14:40": "2026-12-18"
  },
  "day_start": {
-  "date": "2026-12-18",
-  "equity": 247.26974367773516
+  "date": "2026-12-19",
+  "equity": 248.49783575596626
  },
  "opinions": [
   {
