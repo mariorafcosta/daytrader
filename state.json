@@ -2468,13 +2468,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-18T14:40+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Wall Street abriu há 10 minutos. Os chips estão a devolver o salto de ontem.\n- NVDA 136,10 $ (−1,4%), AMD 500,04 $ (−1,4%), SOXL 42,79 $ (−6,0%). No radar, MU cai 8,4% e SNDK 7,6%.\n- TSLA 382,19 $ (+1,6%), PLTR 199,51 $ (+2,4%), ANT 139,14 $ (+1,4%).\n- COIN 91,60 $ (−1,4%) e MSTR 56,43 $ (−4,0%), com o cripto em medo extremo (10).\n- Futuros do Nasdaq −0,25% e do S&P +0,07%, sem pressão forte.\n\n🔎 Leitura: a pré-abertura da SOXL estava +17% e já desfez quase tudo. É o gap que se desfaz, e não o que se aguenta. Não encontrei notícia de dia sobre os chips. Também não achei causa clara para os saltos da IONQ (+5,5%), RGTI (+6,4%) e CRWV (+5,3%).\nA AGLT subiu 24% na pré-abertura (12,95 $). A única razão que achei é o entusiasmo com robots humanoides desde a entrada em bolsa. Não vi notícia concreta de hoje. O RSI está em 80, sobrecomprado.\n\n🛠 O que faria: não fazer nada. Hoje não vejo boas candidatas, porque um salto sem causa clara não se persegue. Os primeiros 30 minutos são os mais voláteis, por isso esperar compensa. Na AGLT (comprada a 12,70 $), mantinha e subia o stop para travar risco: /stop AGLT 12.00\n\nConfiança: média."
-  },
-  {
    "quando": "2026-12-18T14:56+00:00",
    "motivos": [
     "SOXL mexeu −8,3% em 24h"
@@ -2501,6 +2494,13 @@
     "PEPE mexeu +5,1% numa hora"
    ],
    "texto": "📊 Sábado, 19/12, 00:34. A PEPE sobe 5,0% numa hora e 8,9% em 24 h. O preço é cerca de 0,0000036 €. O mercado cripto está a subir em geral: ETH +6,1% (1 434,85 €), SOL +4,8%, DOGE +5,1% e BTC +2,0% (43 083 €). O índice de medo e ganância está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a PEPE e a ETH e não encontrei notícia de hoje que explique o movimento. A PEPE já vinha a recuperar desde o mínimo de 4/12 (cerca de +40%). Parece fluxo geral das cripto, e as memecoins exageram nas subidas e nas descidas. O RSI da PEPE está em 82 e o da ETH em 71, ambos sobrecomprados. A liquidez de fim de semana é mais fraca e os saltos podem desfazer-se depressa. Na ETH, a média de fundo continua negativa.\n\nAs ações estão fechadas até segunda às 14:30. A RGTI (+17%) e a ANT (+13%) subiram na sexta sem causa clara. A ANT está em 155,07 $ com RSI 83. Aviso: sou feito pela Anthropic, tenho conflito de interesses e sou cético com ela. Tem só 21 dias de bolsa. O stop está em 132,49 $. O futuro do Nasdaq está a +1,7%, mas isso não garante nada para segunda.\n\n🛠 O que faria: não fazer nada. Não perseguir a PEPE, a ETH nem a RGTI depois de subidas fortes e com sinais de sobrecompra. Só mudava o stop da ANT, para proteger o ganho do fecho de sexta: /stop ANT 145\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-19T02:21+00:00",
+   "motivos": [
+    "ETH mexeu +10,1% em 24h"
+   ],
+   "texto": "📊 Sábado, 19/12, 02:20. A ETH sobe 10,1% em 24 h, para 1 462 €. É a maior subida do grupo cripto: PEPE +11,7%, SOL +8,2%, DOGE +9,4%, BTC +6,1% (44 036 €). O índice de medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a causa e não encontrei notícia de ontem que explique a subida. Parece fluxo geral do mercado cripto, com os futuros do Nasdaq a +1,7%. Depois de subir tanto, o RSI da ETH está em 72, sobrecomprado, e a média de fundo continua negativa. A liquidez de fim de semana é fraca, por isso as subidas podem desfazer-se depressa. Nas outras posições, a PEPE tem RSI 83 e a RGTI subiu 17% sem causa clara. As ações só reabrem segunda às 14:30.\n\nA ANT tem conflito de interesses, porque sou feito pela Anthropic, por isso sou cético. Subiu 13% para 155 $, com RSI 83 e só 21 dias de bolsa. O stop continua em 132,49 $, abaixo do que sugeri ontem.\n\n🛠 O que faria: não comprar ETH, PEPE nem RGTI depois destas subidas. Só protegia o ganho da ANT: /stop ANT 145\n\nConfiança: média."
   }
  ],
  "marks": {
