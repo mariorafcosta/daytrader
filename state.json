@@ -2468,16 +2468,13 @@
   {
    "ts": 1797663654,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797668470,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-18T21:16+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho de sexta, 18/12 (dia 7 de 7). A carteira vale 248,20 € (−0,7% desde os 250 €), com 206,59 € livres. As ações fecharam em alta: ANT +13%, RGTI +17%, IONQ +11%, PLTR +4,9% e TSLA +4,6%. Os futuros do Nasdaq estão a +1,6%. A cripto está lateral, em medo extremo (10).\n\n🔎 Leitura: pesquisei a causa dos saltos das quânticas e da ANT e não encontrei notícia de hoje. Parece fluxo do setor. A ANT tem conflito de interesses (sou feito pela Anthropic), por isso sou cético. Tem RSI 83 e só 21 dias de bolsa, e depois destas subidas é frequente devolver parte.\n\n📋 Balanço dos trades: 58 fechados, 28 ganhos e 30 perdas. Pagaste 4,77 € em comissões. Hoje o bot fez muitos ganhos pequenos de cerca de 0,35 € e algumas perdas maiores, como a MGRT (−1,85 €, vendida 4 minutos depois de comprada). A conta é parecida com um empate, e as comissões comem a vantagem. Lição: muitas entradas curtas por salto, sem causa clara, dão pouco e custam taxas. A disciplina de stops funcionou.\n\n🛠 O que faria: não abrir nada novo, porque o teste acaba hoje. Na ANT, que tem lucro de cerca de 15% sobre a compra, subia o stop para proteger o ganho: /stop ANT 145. A ZEC mantém o stop em 599,54 €.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-19T00:34+00:00",
    "motivos": [
@@ -2505,6 +2502,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Sábado, 19/12, 07:00. As cripto estão paradas na última hora, depois de um dia forte: ETH +10,1% (1 466 €), DOGE +10,1%, SUI +9,5%, SOL +8,4% (56,29 €), BTC +5,5% (44 055 €). O medo e ganância cripto está em 12, medo extremo. A ANT sobe 13% para 155 $.\n\n🔎 Leitura: pesquisei a causa e não encontrei notícia verificável de ontem. Os resultados eram contraditórios ou de 2025. Parece fluxo geral de mercado, com os futuros do Nasdaq a +1,7%. Hoje é sábado, a liquidez é baixa e as subidas desfazem-se depressa. A ETH, a SOL e a PEPE têm tendência de fundo negativa. A ETH e a PEPE estão sobrecompradas, com RSI 72 e 83. A ANT tem RSI 83 e só 21 dias de bolsa.\n\nAviso sobre a ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou mais cético. É muito volátil e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. A bolsa só reabre segunda às 14:30. O stop está em 132,49 $.\n\n🌏 China e Ásia: noite calma. O Hang Seng subiu 0,6% para 22 007, o Xangai 0,1% e o Nikkei 1,2%. Hong Kong recuperou os 22 000 pontos depois de três quedas seguidas. Não há notícia chinesa, regulatória ou de chips, que mexa com as tuas cripto, a NVDA/AMD ou a TSLA. O ouro cai 1,6% e o petróleo está estável.\n\n🛠 O que faria: não fazer nada. Não compro cripto depois de +10% ao fim de semana e sem causa clara. Para proteger o ganho da ANT, o comando é o que já sugeri: /stop ANT 145\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-19T08:21+00:00",
+   "motivos": [
+    "ETH mexeu +10,9% em 24h"
+   ],
+   "texto": "📊 Sábado, 19/12, 08:20. A ETH sobe 10,9% em 24 h, para 1 480 €. A PEPE sobe 12,2%, a SUI 10,3%, a DOGE 9,3%, a SOL 9,1% (56,43 €) e o BTC 6,2% (44 310 €). Na última hora o mercado quase não mexeu. O medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a causa e não encontrei uma notícia que explique a subida de hoje. Os artigos que apareceram falam de uma recuperação de cerca de 16% a 21% desde o mínimo de 5/12. Também dizem que os ETF de ETH levam 11 semanas seguidas de saídas de dinheiro. Parece uma recuperação geral das cripto, ajudada pelos futuros do Nasdaq a +1,7%. A ETH está no máximo do dia, com RSI 73 (sobrecomprado), e a tendência de fundo continua negativa. Ao fim de semana há pouca liquidez e as subidas desfazem-se depressa. A SOL e a PEPE têm o mesmo perfil. A PEPE tem RSI 83.\n\n⚠️ ANT: tenho conflito de interesses, porque sou feito pela Anthropic, por isso sou cético. Sobe 13% e tem RSI 83, com apenas 21 dias de bolsa. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora. A bolsa só reabre segunda às 14:30. O stop está em 132,49 $.\n\n🛠 O que faria: não fazer nada. Não compro cripto depois de +10% sem causa clara, ao fim de semana e com RSI alto. Para proteger o ganho da ANT, o comando é o que já sugeri: /stop ANT 145\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2533,7 +2537,7 @@
   "ASTS:24h": 1797627440,
   "NVDA:24h": 1797539912,
   "IONQ:24h": 1797606774,
-  "ETH:24h": 1797646835,
+  "ETH:24h": 1797668457,
   "DOT:24h": 1797541849,
   "OKLO:24h": 1797627129,
   "SUI:24h": 1797658302,
