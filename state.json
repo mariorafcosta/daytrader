@@ -2374,26 +2374,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797432060,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1797437153,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797446552,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797453043,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797455722,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797487132,
    "kind": "evento"
   },
@@ -2472,16 +2452,13 @@
   {
    "ts": 1797691251,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797714946,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-19T02:21+00:00",
-   "motivos": [
-    "ETH mexeu +10,1% em 24h"
-   ],
-   "texto": "📊 Sábado, 19/12, 02:20. A ETH sobe 10,1% em 24 h, para 1 462 €. É a maior subida do grupo cripto: PEPE +11,7%, SOL +8,2%, DOGE +9,4%, BTC +6,1% (44 036 €). O índice de medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a causa e não encontrei notícia de ontem que explique a subida. Parece fluxo geral do mercado cripto, com os futuros do Nasdaq a +1,7%. Depois de subir tanto, o RSI da ETH está em 72, sobrecomprado, e a média de fundo continua negativa. A liquidez de fim de semana é fraca, por isso as subidas podem desfazer-se depressa. Nas outras posições, a PEPE tem RSI 83 e a RGTI subiu 17% sem causa clara. As ações só reabrem segunda às 14:30.\n\nA ANT tem conflito de interesses, porque sou feito pela Anthropic, por isso sou cético. Subiu 13% para 155 $, com RSI 83 e só 21 dias de bolsa. O stop continua em 132,49 $, abaixo do que sugeri ontem.\n\n🛠 O que faria: não comprar ETH, PEPE nem RGTI depois destas subidas. Só protegia o ganho da ANT: /stop ANT 145\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-19T05:32+00:00",
    "motivos": [
@@ -2509,6 +2486,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Sábado, 19/12, 14:40. Wall Street não abriu: hoje é sábado e a bolsa só reabre segunda às 14:30. Os preços das ações são os do fecho de sexta: ANT +13% (155 $), RGTI +17% (13,21 $), PLTR +4,9%, TSLA +4,6%, NVDA +2,4%, AMD +1,1%, COIN +0,8%, MSTR +0,6%. Os futuros do Nasdaq (+1,6%) também são de sexta. Não dizem nada sobre segunda.\n\nAs cripto negoceiam e estão calmas: BTC 44 342 € (+5,2% em 24h), ETH 1 464 € (+6,6%), SOL 56,50 €, PEPE +9,9%. O medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: não há sessão para analisar, nem gaps nem compras automáticas «gap» hoje. Nas cripto, o fim de semana tem pouca liquidez e as subidas sem causa clara desfazem-se depressa. Na ANT, RGTI, ETH e PEPE, o RSI está em 71 a 83 (sobrecomprado) e a tendência de fundo é negativa, exceto na ANT. Não encontrei nada novo desde as análises de hoje de manhã.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 21 dias de bolsa, é muito volátil e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. Tens 20 € nela, com stop em 132,49 $.\n\n🛠 O que faria: não fazer nada, e não há candidatas a compra hoje. Para proteger o ganho da ANT, o comando é o que já sugeri: /stop ANT 145\nNa segunda, espera pelos primeiros 30 minutos antes de comprar qualquer salto.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-19T21:16+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Sábado, 19/12, 21:15. Fecho do dia sem sessão: a bolsa está fechada e os preços das ações são os de sexta. ANT +13% (155 $), RGTI +17% (13,21 $), IONQ +11%, PLTR +4,9%, TSLA +4,6%. As cripto subiram: BTC 44 219 € (+3,6%), ETH +4,2%, SOL +5,4%, PEPE +8,5%. O medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a causa do salto da RGTI e não encontrei notícia datada de sexta. Os artigos que apareceram são de outros períodos. Falam de apoio do governo americano à computação quântica e de um modelo da Nvidia que animou o setor. Não consigo confirmar que seja a causa de agora. Toda a quântica subiu junto (IONQ, QBTS, QNT), o que sugere um movimento do setor. Isso é mais frágil do que uma notícia da própria empresa. O RSI da RGTI e da PEPE ronda 71 a 83. Depois de saltos assim, devolver parte é comum. Os futuros do Nasdaq (+1,6%) são de sexta e não dizem nada sobre segunda.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 21 dias de bolsa, RSI 83 e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. Tens 20 €, com stop em 132,49 $.\n\n🧪 Trades de hoje: não houve nenhum, porque a bolsa estava fechada. Fazer nada foi a decisão certa. Ontem houve muitas operações automáticas pequenas, com ganhos e perdas quase a anularem-se (59 fechados, 29 ganhos e 30 perdas). As comissões (4,94 €) já pesam num capital de 250 €. A carteira está em 248,50 €.\n\n🛠 O que faria: não fazer nada. Para proteger o ganho da ANT: /stop ANT 145. Na segunda, espera pelos primeiros 30 minutos antes de comprar qualquer salto.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2549,7 +2533,7 @@
   "SOL:24h": 1797669617
  },
  "slots_done": {
-  "21:15": "2026-12-18",
+  "21:15": "2026-12-19",
   "07:00": "2026-12-19",
   "14:40": "2026-12-19"
  },
