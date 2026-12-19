@@ -2476,13 +2476,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-19T00:34+00:00",
-   "motivos": [
-    "PEPE mexeu +5,1% numa hora"
-   ],
-   "texto": "📊 Sábado, 19/12, 00:34. A PEPE sobe 5,0% numa hora e 8,9% em 24 h. O preço é cerca de 0,0000036 €. O mercado cripto está a subir em geral: ETH +6,1% (1 434,85 €), SOL +4,8%, DOGE +5,1% e BTC +2,0% (43 083 €). O índice de medo e ganância está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a PEPE e a ETH e não encontrei notícia de hoje que explique o movimento. A PEPE já vinha a recuperar desde o mínimo de 4/12 (cerca de +40%). Parece fluxo geral das cripto, e as memecoins exageram nas subidas e nas descidas. O RSI da PEPE está em 82 e o da ETH em 71, ambos sobrecomprados. A liquidez de fim de semana é mais fraca e os saltos podem desfazer-se depressa. Na ETH, a média de fundo continua negativa.\n\nAs ações estão fechadas até segunda às 14:30. A RGTI (+17%) e a ANT (+13%) subiram na sexta sem causa clara. A ANT está em 155,07 $ com RSI 83. Aviso: sou feito pela Anthropic, tenho conflito de interesses e sou cético com ela. Tem só 21 dias de bolsa. O stop está em 132,49 $. O futuro do Nasdaq está a +1,7%, mas isso não garante nada para segunda.\n\n🛠 O que faria: não fazer nada. Não perseguir a PEPE, a ETH nem a RGTI depois de subidas fortes e com sinais de sobrecompra. Só mudava o stop da ANT, para proteger o ganho do fecho de sexta: /stop ANT 145\n\nConfiança: média."
-  },
-  {
    "quando": "2026-12-19T02:21+00:00",
    "motivos": [
     "ETH mexeu +10,1% em 24h"
@@ -2509,6 +2502,13 @@
     "ETH mexeu +10,9% em 24h"
    ],
    "texto": "📊 Sábado, 19/12, 08:20. A ETH sobe 10,9% em 24 h, para 1 480 €. A PEPE sobe 12,2%, a SUI 10,3%, a DOGE 9,3%, a SOL 9,1% (56,43 €) e o BTC 6,2% (44 310 €). Na última hora o mercado quase não mexeu. O medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a causa e não encontrei uma notícia que explique a subida de hoje. Os artigos que apareceram falam de uma recuperação de cerca de 16% a 21% desde o mínimo de 5/12. Também dizem que os ETF de ETH levam 11 semanas seguidas de saídas de dinheiro. Parece uma recuperação geral das cripto, ajudada pelos futuros do Nasdaq a +1,7%. A ETH está no máximo do dia, com RSI 73 (sobrecomprado), e a tendência de fundo continua negativa. Ao fim de semana há pouca liquidez e as subidas desfazem-se depressa. A SOL e a PEPE têm o mesmo perfil. A PEPE tem RSI 83.\n\n⚠️ ANT: tenho conflito de interesses, porque sou feito pela Anthropic, por isso sou cético. Sobe 13% e tem RSI 83, com apenas 21 dias de bolsa. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora. A bolsa só reabre segunda às 14:30. O stop está em 132,49 $.\n\n🛠 O que faria: não fazer nada. Não compro cripto depois de +10% sem causa clara, ao fim de semana e com RSI alto. Para proteger o ganho da ANT, o comando é o que já sugeri: /stop ANT 145\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-19T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Sábado, 19/12, 14:40. Wall Street não abriu: hoje é sábado e a bolsa só reabre segunda às 14:30. Os preços das ações são os do fecho de sexta: ANT +13% (155 $), RGTI +17% (13,21 $), PLTR +4,9%, TSLA +4,6%, NVDA +2,4%, AMD +1,1%, COIN +0,8%, MSTR +0,6%. Os futuros do Nasdaq (+1,6%) também são de sexta. Não dizem nada sobre segunda.\n\nAs cripto negoceiam e estão calmas: BTC 44 342 € (+5,2% em 24h), ETH 1 464 € (+6,6%), SOL 56,50 €, PEPE +9,9%. O medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: não há sessão para analisar, nem gaps nem compras automáticas «gap» hoje. Nas cripto, o fim de semana tem pouca liquidez e as subidas sem causa clara desfazem-se depressa. Na ANT, RGTI, ETH e PEPE, o RSI está em 71 a 83 (sobrecomprado) e a tendência de fundo é negativa, exceto na ANT. Não encontrei nada novo desde as análises de hoje de manhã.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 21 dias de bolsa, é muito volátil e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. Tens 20 € nela, com stop em 132,49 $.\n\n🛠 O que faria: não fazer nada, e não há candidatas a compra hoje. Para proteger o ganho da ANT, o comando é o que já sugeri: /stop ANT 145\nNa segunda, espera pelos primeiros 30 minutos antes de comprar qualquer salto.\n\nConfiança: média."
   }
  ],
  "marks": {
