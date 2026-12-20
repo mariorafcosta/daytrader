@@ -2113,12 +2113,29 @@
     ]
    },
    "tendencia": {
-    "cash": 250.0,
-    "positions": {},
-    "trades": [],
+    "cash": 225.0,
+    "positions": {
+     "LTC": {
+      "qty": 0.6048780487804878,
+      "cost": 25.0,
+      "kind": "crypto",
+      "entry": 41.0,
+      "opened": "2026-12-20T00:10+00:00"
+     }
+    },
+    "trades": [
+     {
+      "t": "2026-12-20T00:10+00:00",
+      "side": "compra",
+      "sym": "LTC",
+      "price": 41.0,
+      "eur": 25.0,
+      "fee": 0.2
+     }
+    ],
     "start": "2026-12-18"
    },
-   "trend_day": "2026-12-19",
+   "trend_day": "2026-12-20",
    "mom_try": 1797613869.5676432,
    "spy": {
     "cash": 0.0,
