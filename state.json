@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427376,
- "last_summary": "2026-12-19",
+ "last_summary": "2026-12-20",
  "alerts": {
   "BTC": {
    "brk_dn": 1797735839,
@@ -2391,14 +2391,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797487132,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797490818,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797508988,
    "kind": "evento"
   },
@@ -2473,16 +2465,13 @@
   {
    "ts": 1797714946,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797750024,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-19T05:32+00:00",
-   "motivos": [
-    "SUI mexeu +10,1% em 24h"
-   ],
-   "texto": "📊 Sábado, 19/12, 05:30. A SUI sobe 10,1% em 24 h, para 0,573 €. Mexe-se com o resto das cripto: PEPE +10,9%, ETH +9,8%, DOGE +9,4%, SOL +8,8%, BTC +5,8% (44 015 €). O medo e ganância cripto está em 12, medo extremo. Na última hora o mercado parou: ETH -0,07%, BTC -0,09%.\n\n🔎 Leitura: pesquisei a causa da SUI e não encontrei notícia de hoje que a explique. Só apareceram artigos antigos, sem data fiável. Parece subida geral das cripto, ajudada pelos futuros do Nasdaq a +1,7%. A SUI está no máximo do dia, com RSI 65 (neutro), mas a tendência de fundo é negativa. Ao fim de semana há pouca liquidez e as subidas desfazem-se depressa.\n\nÁsia calma, sem notícia relevante para as tuas cripto. O Hang Seng subiu 0,6% e o Nikkei 1,2%.\n\nA ANT tem conflito de interesses, porque sou feito pela Anthropic, por isso sou cético. Sobe 13% e tem RSI 83. O stop está em 132,49 $. A bolsa só reabre segunda às 14:30.\n\n🛠 O que faria: não fazer nada. Não comprar SUI nem outras cripto depois de +10% sem notícia clara. Se quiseres proteger o ganho da ANT, usa o comando que já sugeri: /stop ANT 145\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-19T07:01+00:00",
    "motivos": [
@@ -2510,6 +2499,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Sábado, 19/12, 21:15. Fecho do dia sem sessão: a bolsa está fechada e os preços das ações são os de sexta. ANT +13% (155 $), RGTI +17% (13,21 $), IONQ +11%, PLTR +4,9%, TSLA +4,6%. As cripto subiram: BTC 44 219 € (+3,6%), ETH +4,2%, SOL +5,4%, PEPE +8,5%. O medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a causa do salto da RGTI e não encontrei notícia datada de sexta. Os artigos que apareceram são de outros períodos. Falam de apoio do governo americano à computação quântica e de um modelo da Nvidia que animou o setor. Não consigo confirmar que seja a causa de agora. Toda a quântica subiu junto (IONQ, QBTS, QNT), o que sugere um movimento do setor. Isso é mais frágil do que uma notícia da própria empresa. O RSI da RGTI e da PEPE ronda 71 a 83. Depois de saltos assim, devolver parte é comum. Os futuros do Nasdaq (+1,6%) são de sexta e não dizem nada sobre segunda.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 21 dias de bolsa, RSI 83 e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. Tens 20 €, com stop em 132,49 $.\n\n🧪 Trades de hoje: não houve nenhum, porque a bolsa estava fechada. Fazer nada foi a decisão certa. Ontem houve muitas operações automáticas pequenas, com ganhos e perdas quase a anularem-se (59 fechados, 29 ganhos e 30 perdas). As comissões (4,94 €) já pesam num capital de 250 €. A carteira está em 248,50 €.\n\n🛠 O que faria: não fazer nada. Para proteger o ganho da ANT: /stop ANT 145. Na segunda, espera pelos primeiros 30 minutos antes de comprar qualquer salto.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-20T07:00+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Domingo, 20/12, 07:00. A bolsa americana está fechada e só reabre amanhã às 14:30. Os preços das ações são os de sexta: ANT +13% (155 $), RGTI +17% (13,21 $), OKLO +8% (21,89 $). As cripto estão calmas: BTC 43 591 € (−1,1% em 24h), ETH −1,2%. O medo e ganância cripto está em 13, medo extremo.\n\n🔎 Leitura: pesquisei a causa dos saltos da RGTI e da quântica e não encontrei notícia datada de sexta. Só apareceram artigos de outros períodos. A causa continua por confirmar, e um salto de setor sem notícia própria é frágil. O RSI da ANT (83) e da RGTI (71) está sobrecomprado. Os futuros do Nasdaq (+1,6%) são de sexta e não dizem nada sobre segunda. A OKLO subiu menos e o RSI dela está neutro (51), mas a tendência de fundo é negativa.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 21 dias de bolsa, é muito volátil e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. Tens 20 € nela, com stop em 132,49 $.\n\n🌏 China e Ásia: a Ásia fechou em alta ligeira (Hang Seng +0,6%, Xangai +0,1%, Nikkei +1,2%). Os títulos das notícias sobre Xi Jinping e quedas de Hong Kong não têm data e não consegui confirmá-los. Não encontrei nada de novo que mexa com as tuas cripto, os chips ou a Tesla. Com Hong Kong e Xangai calmas, o efeito direto na segunda é pequeno.\n\n🛠 O que faria: não fazer nada. As ações não negoceiam hoje e as cripto não dão boa entrada com medo extremo e pouca liquidez de domingo. Para proteger o ganho da ANT: /stop ANT 145. Na segunda, espera pelos primeiros 30 minutos antes de comprar qualquer salto.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2551,11 +2547,11 @@
  },
  "slots_done": {
   "21:15": "2026-12-19",
-  "07:00": "2026-12-19",
+  "07:00": "2026-12-20",
   "14:40": "2026-12-19"
  },
  "day_start": {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "equity": 248.49783575596626
  },
  "opinions": [
