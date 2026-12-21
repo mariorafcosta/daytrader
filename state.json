@@ -98,7 +98,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 146.40175029574482,
+  "cash": 126.40175029574482,
   "positions": {
    "ANT": {
     "qty": 0.14923592455099538,
@@ -110,10 +110,10 @@
     "qty": 0.6804216316631643,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 30.30975,
+    "stop": 30.32875,
     "auto": "acel",
     "entry": 31.44499969482422,
-    "peak": 31.905,
+    "peak": 31.925,
     "opened": 1797864356,
     "trail_after_half": false,
     "noticia": true
@@ -151,6 +151,18 @@
     "entry": 13.255000114440918,
     "peak": 13.478,
     "opened": 1797865183,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "AGLT": {
+    "qty": 1.4417168820359194,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 14.1075,
+    "auto": "acel",
+    "entry": 14.835000038146973,
+    "peak": 14.85,
+    "opened": 1797866591,
     "trail_after_half": false,
     "noticia": true
    }
@@ -1483,11 +1495,22 @@
     "pnl": 0.35210991681415393,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-21T15:23+00:00",
+    "side": "compra",
+    "sym": "AGLT",
+    "qty": 1.4417168820359194,
+    "price": 14.835000038146973,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 125.82565861296959,
+   "cash": 105.82565861296959,
    "positions": {
     "PRAX": {
      "amount": 20.0,
@@ -1524,6 +1547,12 @@
      "entry": 13.255000114440918,
      "kind": "stock",
      "opened": 1797865183
+    },
+    "AGLT": {
+     "amount": 20.0,
+     "entry": 14.835000038146973,
+     "kind": "stock",
+     "opened": 1797866592
     }
    },
    "trades": [
@@ -1812,7 +1841,7 @@
    ]
   },
   "cfd": {
-   "cash": 173.471903371888,
+   "cash": 153.471903371888,
    "positions": {
     "NKE": {
      "margin": 20.0,
@@ -1841,6 +1870,13 @@
      "entry": 13.255000114440918,
      "kind": "stock",
      "opened": 1797865183
+    },
+    "AGLT": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 14.835000038146973,
+     "kind": "stock",
+     "opened": 1797866592
     }
    },
    "trades": [
@@ -4145,6 +4181,21 @@
    "d": "2026-12-21",
    "lvl": 0,
    "acc": 0
+  },
+  "XNCR": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QLYS": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "T": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4155,7 +4206,7 @@
  "auto": {
   "on": true,
   "day": "2026-12-21",
-  "n": 7,
+  "n": 8,
   "syms": [
    "XE",
    "PRAX",
@@ -4163,7 +4214,8 @@
    "NKE",
    "MU",
    "NTRA",
-   "RIVN"
+   "RIVN",
+   "AGLT"
   ],
   "score_done": false,
   "gap_done": true,
@@ -4223,11 +4275,11 @@
   ]
  },
  "undo": {
-  "ts": 1797866335,
-  "n": 126,
+  "ts": 1797866591,
+  "n": 127,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 126.04964037893066,
+   "cash": 146.40175029574482,
    "positions": {
     "ANT": {
      "qty": 0.14923592455099538,
@@ -4235,26 +4287,14 @@
      "kind": "stock",
      "stop": 132.48814501
     },
-    "KOD": {
-     "qty": 0.18103853603314468,
-     "cost": 20.0,
-     "kind": "stock",
-     "stop": 114.5415,
-     "auto": "acel",
-     "entry": 118.18399810791016,
-     "peak": 120.57,
-     "opened": 1797864355,
-     "trail_after_half": false,
-     "noticia": true
-    },
     "NKE": {
      "qty": 0.6804216316631643,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 30.2575,
+     "stop": 30.32875,
      "auto": "acel",
      "entry": 31.44499969482422,
-     "peak": 31.85,
+     "peak": 31.925,
      "opened": 1797864356,
      "trail_after_half": false,
      "noticia": true
@@ -5612,6 +5652,18 @@
      "fee": 0.03,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-21T15:18+00:00",
+     "side": "venda",
+     "sym": "KOD",
+     "qty": 0.18103853603314468,
+     "price": 120.56999969482422,
+     "eur": 20.382683942728246,
+     "fee": 0.03057402591409237,
+     "pnl": 0.35210991681415393,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
@@ -5941,15 +5993,8 @@
     ]
    },
    "cfd": {
-    "cash": 151.65301619163245,
+    "cash": 173.471903371888,
     "positions": {
-     "KOD": {
-      "margin": 20.0,
-      "lev": 5,
-      "entry": 118.18399810791016,
-      "kind": "stock",
-      "opened": 1797864355
-     },
      "NKE": {
       "margin": 20.0,
       "lev": 5,
@@ -6320,6 +6365,13 @@
       "t": "2026-12-21T14:56+00:00",
       "sym": "XE",
       "pnl": -5.422174916433264,
+      "margin": 20.0,
+      "forced": false
+     },
+     {
+      "t": "2026-12-21T15:18+00:00",
+      "sym": "KOD",
+      "pnl": 1.8188871802555575,
       "margin": 20.0,
       "forced": false
      }
