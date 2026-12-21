@@ -2391,10 +2391,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797577293,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797604819,
    "kind": "agendado"
   },
@@ -2453,16 +2449,13 @@
   {
    "ts": 1797836466,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797863421,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-19T21:16+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Sábado, 19/12, 21:15. Fecho do dia sem sessão: a bolsa está fechada e os preços das ações são os de sexta. ANT +13% (155 $), RGTI +17% (13,21 $), IONQ +11%, PLTR +4,9%, TSLA +4,6%. As cripto subiram: BTC 44 219 € (+3,6%), ETH +4,2%, SOL +5,4%, PEPE +8,5%. O medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: pesquisei a causa do salto da RGTI e não encontrei notícia datada de sexta. Os artigos que apareceram são de outros períodos. Falam de apoio do governo americano à computação quântica e de um modelo da Nvidia que animou o setor. Não consigo confirmar que seja a causa de agora. Toda a quântica subiu junto (IONQ, QBTS, QNT), o que sugere um movimento do setor. Isso é mais frágil do que uma notícia da própria empresa. O RSI da RGTI e da PEPE ronda 71 a 83. Depois de saltos assim, devolver parte é comum. Os futuros do Nasdaq (+1,6%) são de sexta e não dizem nada sobre segunda.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 21 dias de bolsa, RSI 83 e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. Tens 20 €, com stop em 132,49 $.\n\n🧪 Trades de hoje: não houve nenhum, porque a bolsa estava fechada. Fazer nada foi a decisão certa. Ontem houve muitas operações automáticas pequenas, com ganhos e perdas quase a anularem-se (59 fechados, 29 ganhos e 30 perdas). As comissões (4,94 €) já pesam num capital de 250 €. A carteira está em 248,50 €.\n\n🛠 O que faria: não fazer nada. Para proteger o ganho da ANT: /stop ANT 145. Na segunda, espera pelos primeiros 30 minutos antes de comprar qualquer salto.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-20T07:00+00:00",
    "motivos": [
@@ -2490,6 +2483,17 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Segunda, 21/12, 07:00. Wall Street só abre às 14:30. Os preços das ações são os de sexta: ANT 155 $ (+13%), RGTI 13,21 $ (+17%), OKLO 21,89 $ (+8%). Cripto em queda ligeira: BTC 42 924 € (−1,4%), ETH −1,8%, medo extremo (14). Os futuros do Nasdaq estão em +0,5% e os do S&P em +0,3%. Não há resultados de empresas hoje.\n\n🔎 Leitura: pesquisei a causa dos saltos e não encontrei notícia própria da RGTI para sexta. Em dezembro já tinha havido subidas do setor quântico sem notícia da empresa, e na sexta toda a quântica subiu junta (IONQ +11%, QBTS +12%). Isto parece fluxo do setor e não negócio novo. Em novembro, um salto semelhante devolveu cerca de 6% no dia seguinte. A OKLO subiu 6% a 17/12 com um acordo não vinculativo com a Lightbridge. Ainda cai cerca de 75% no ano e um banco iniciou cobertura com Sell. Não há razão sólida para correr atrás de nenhuma delas.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O RSI está em 83, tem só 21 dias de bolsa e o lock-up termina por volta de maio de 2027.\n\n🛠 O que faria: não fazer nada. Para proteger o ganho da ANT: /stop ANT 145. Não comprar o gap na abertura. Espera que o preço segure acima do máximo dos primeiros 15 a 30 minutos.\n\nConfiança: média.\n\n🌏 China e Ásia: noite positiva. Hang Seng +0,9%, Xangai +0,1%, Nikkei +1,6%, Austrália +1%. As notícias chinesas são só de bolsa, sem estímulos nem regulação. Não vejo ligação concreta a TSLA, NVDA, AMD ou cripto. O tom da Ásia reforça os futuros positivos, mas o medo cripto continua alto e o Hong Kong ainda fecha por volta das 08:00."
+  },
+  {
+   "quando": "2026-12-21T14:30+00:00",
+   "motivos": [
+    "IONQ mexeu +11,0% em 24h",
+    "RGTI mexeu +17,2% em 24h",
+    "ASTS mexeu +15,4% em 24h",
+    "OKLO mexeu +8,1% em 24h",
+    "VKTX mexeu −16,2% em 24h"
+   ],
+   "texto": "📊 Segunda, 21/12, 14:30. A bolsa acabou de abrir. Pesquisei a causa dos saltos e não encontrei notícia para hoje. Na pré-abertura, ASTS estava +20%, RGTI +18%, OKLO +16% e VKTX −20%. Neste momento, ASTS +16% (32,7 $), RGTI +1,7%, IONQ +2,7%, OKLO +3,4% e VKTX −16,6% (32,3 $). Os futuros do Nasdaq estão em +0,5%.\n\n🔎 Leitura: os saltos da quântica e do OKLO já se desfizeram quase todos. Isso é típico de saltos sem notícia. Só a ASTS mantém o ganho, mas sem razão confirmada, e quando um ativo sobe mais de 15% a probabilidade de devolver parte é alta. A VKTX caiu 16% sem causa que eu tenha confirmado. Cair a pique sem saber porquê é apanhar uma faca a cair. Nas ações habituais, TSLA +2,4% e NVDA +2,6%, sem notícia específica.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 150 $ (−3,2%), com a tua posição de 20 € ainda em ganho. O stop atual é 132,49 $. Podes subi-lo para proteger o ganho, como já sugeri: /stop ANT 145\n\n🛠 O que faria: não fazer nada. Hoje não há boas candidatas. Os primeiros 30 minutos são os mais voláteis. Se quiseres observar a ASTS, só depois de ela segurar o máximo dos primeiros 30 minutos, e o stop ficaria abaixo do mínimo.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2507,20 +2511,20 @@
   "CRWV:24h": 1797625699,
   "CRWV:1h": 1797437139,
   "VKTX:1h": 1797349208,
-  "VKTX:24h": 1797265993,
+  "VKTX:24h": 1797863403,
   "RKLB:1h": 1797435037,
   "OKLO:1h": 1797523485,
-  "RGTI:24h": 1797606395,
-  "RKLB:24h": 1797433061,
+  "RGTI:24h": 1797863403,
+  "RKLB:24h": 1797863472,
   "AMD:24h": 1797523554,
   "SMCI:24h": 1797528926,
   "PEPE:24h": 1797684053,
-  "ASTS:24h": 1797627440,
+  "ASTS:24h": 1797863403,
   "NVDA:24h": 1797539912,
-  "IONQ:24h": 1797606774,
+  "IONQ:24h": 1797863403,
   "ETH:24h": 1797668457,
   "DOT:24h": 1797541849,
-  "OKLO:24h": 1797627129,
+  "OKLO:24h": 1797863403,
   "SUI:24h": 1797679948,
   "DOGE:24h": 1797669681,
   "AVAX:24h": 1797528353,
@@ -2821,6 +2825,106 @@
    "d": "2026-12-21",
    "lvl": 0,
    "acc": 0
+  },
+  "LBTYB": {
+   "d": "2026-12-21",
+   "lvl": 20,
+   "acc": 1797863472.6466079
+  },
+  "QNT": {
+   "d": "2026-12-21",
+   "lvl": 15,
+   "acc": 0
+  },
+  "PRAX": {
+   "d": "2026-12-21",
+   "lvl": 10,
+   "acc": 0
+  },
+  "FLY": {
+   "d": "2026-12-21",
+   "lvl": 10,
+   "acc": 0
+  },
+  "DAN": {
+   "d": "2026-12-21",
+   "lvl": 10,
+   "acc": 0
+  },
+  "XE": {
+   "d": "2026-12-21",
+   "lvl": 10,
+   "acc": 0
+  },
+  "ONDS": {
+   "d": "2026-12-21",
+   "lvl": 10,
+   "acc": 0
+  },
+  "KRMN": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HSAI": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AGLT": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "XPEV": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWST": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TARS": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 1797863472.6466079
+  },
+  "PS": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALM": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LKNCY": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IQMX": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 1797863472.6466079
+  },
+  "VST": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IOND": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QBTS": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -2834,7 +2938,7 @@
   "n": 0,
   "syms": [],
   "score_done": false,
-  "gap_done": false,
+  "gap_done": true,
   "cash_told": false
  },
  "premarket": {
