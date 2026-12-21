@@ -98,7 +98,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 126.80694174516594,
+  "cash": 146.04964037893066,
   "positions": {
    "ANT": {
     "qty": 0.14923592455099538,
@@ -106,38 +106,14 @@
     "kind": "stock",
     "stop": 132.48814501
    },
-   "XE": {
-    "qty": 1.944194255111733,
-    "cost": 20.0,
-    "kind": "stock",
-    "stop": 10.45475011,
-    "auto": "acel",
-    "entry": 11.005000114440918,
-    "peak": 11.005000114440918,
-    "opened": 1797864354,
-    "trail_after_half": false,
-    "noticia": true
-   },
-   "PRAX": {
-    "qty": 0.0634854272668439,
-    "cost": 20.0,
-    "kind": "stock",
-    "stop": 324.5675,
-    "auto": "acel",
-    "entry": 337.0199890136719,
-    "peak": 341.65,
-    "opened": 1797864354,
-    "trail_after_half": false,
-    "noticia": true
-   },
    "KOD": {
     "qty": 0.18103853603314468,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 112.5275,
+    "stop": 113.05,
     "auto": "acel",
     "entry": 118.18399810791016,
-    "peak": 118.45,
+    "peak": 119.0,
     "opened": 1797864355,
     "trail_after_half": false,
     "noticia": true
@@ -146,10 +122,10 @@
     "qty": 0.6804216316631643,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 30.14825,
+    "stop": 30.2195,
     "auto": "acel",
     "entry": 31.44499969482422,
-    "peak": 31.735,
+    "peak": 31.81,
     "opened": 1797864356,
     "trail_after_half": false,
     "noticia": true
@@ -163,6 +139,18 @@
     "entry": 799.844970703125,
     "peak": 803.96,
     "opened": 1797864357,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "NTRA": {
+    "qty": 0.06604693382185567,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 309.2155,
+    "auto": "acel",
+    "entry": 324.0400085449219,
+    "peak": 325.49,
+    "opened": 1797864928,
     "trail_after_half": false,
     "noticia": true
    }
@@ -1437,11 +1425,46 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-21T14:54+00:00",
+    "side": "venda",
+    "sym": "PRAX",
+    "qty": 0.0634854272668439,
+    "price": 344.05999755859375,
+    "eur": 20.383348218025937,
+    "fee": 0.030575022327038907,
+    "pnl": 0.352773195698898,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-21T14:55+00:00",
+    "side": "compra",
+    "sym": "NTRA",
+    "qty": 0.06604693382185567,
+    "price": 324.0400085449219,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-21T14:56+00:00",
+    "side": "venda",
+    "sym": "XE",
+    "qty": 1.944194255111733,
+    "price": 10.430299758911133,
+    "eur": 18.918302892404437,
+    "fee": 0.028377454338606656,
+    "pnl": -1.1100745619341694,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 165.8256586129696,
+   "cash": 145.8256586129696,
    "positions": {
     "PRAX": {
      "amount": 20.0,
@@ -1466,6 +1489,12 @@
      "entry": 799.844970703125,
      "kind": "stock",
      "opened": 1797864357
+    },
+    "NTRA": {
+     "amount": 20.0,
+     "entry": 324.0400085449219,
+     "kind": "stock",
+     "opened": 1797864928
     }
    },
    "trades": [
@@ -1754,22 +1783,8 @@
    ]
   },
   "cfd": {
-   "cash": 155.1862917031594,
+   "cash": 171.65301619163245,
    "positions": {
-    "XE": {
-     "margin": 20.0,
-     "lev": 5,
-     "entry": 11.005000114440918,
-     "kind": "stock",
-     "opened": 1797864354
-    },
-    "PRAX": {
-     "margin": 20.0,
-     "lev": 5,
-     "entry": 337.0199890136719,
-     "kind": "stock",
-     "opened": 1797864355
-    },
     "KOD": {
      "margin": 20.0,
      "lev": 5,
@@ -1790,6 +1805,13 @@
      "entry": 799.844970703125,
      "kind": "stock",
      "opened": 1797864357
+    },
+    "NTRA": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 324.0400085449219,
+     "kind": "stock",
+     "opened": 1797864928
     }
    },
    "trades": [
@@ -2119,6 +2141,20 @@
      "t": "2026-12-18T21:55+00:00",
      "sym": "ZEC",
      "pnl": 0.52208683491525,
+     "margin": 20.0,
+     "forced": false
+    },
+    {
+     "t": "2026-12-21T14:54+00:00",
+     "sym": "PRAX",
+     "pnl": 1.8888994049063081,
+     "margin": 20.0,
+     "forced": false
+    },
+    {
+     "t": "2026-12-21T14:56+00:00",
+     "sym": "XE",
+     "pnl": -5.422174916433264,
      "margin": 20.0,
      "forced": false
     }
@@ -3829,6 +3865,66 @@
    "d": "2026-12-21",
    "lvl": 0,
    "acc": 0
+  },
+  "FTRE": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HII": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VSEC": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AAPL": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NOVT": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ESTA": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FICO": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LEN": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PFE": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MAAS": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HMC": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "APTV": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -3839,13 +3935,14 @@
  "auto": {
   "on": true,
   "day": "2026-12-21",
-  "n": 5,
+  "n": 6,
   "syms": [
    "XE",
    "PRAX",
    "KOD",
    "NKE",
-   "MU"
+   "MU",
+   "NTRA"
   ],
   "score_done": false,
   "gap_done": true,
@@ -3905,11 +4002,11 @@
   ]
  },
  "undo": {
-  "ts": 1797864357,
-  "n": 121,
+  "ts": 1797864990,
+  "n": 124,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 146.80694174516594,
+   "cash": 127.15971494086483,
    "positions": {
     "ANT": {
      "qty": 0.14923592455099538,
@@ -3929,26 +4026,14 @@
      "trail_after_half": false,
      "noticia": true
     },
-    "PRAX": {
-     "qty": 0.0634854272668439,
-     "cost": 20.0,
-     "kind": "stock",
-     "stop": 320.16898956,
-     "auto": "acel",
-     "entry": 337.0199890136719,
-     "peak": 337.0199890136719,
-     "opened": 1797864354,
-     "trail_after_half": false,
-     "noticia": true
-    },
     "KOD": {
      "qty": 0.18103853603314468,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 112.2747982,
+     "stop": 113.05,
      "auto": "acel",
      "entry": 118.18399810791016,
-     "peak": 118.18399810791016,
+     "peak": 119.0,
      "opened": 1797864355,
      "trail_after_half": false,
      "noticia": true
@@ -3957,11 +4042,35 @@
      "qty": 0.6804216316631643,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 29.87274971,
+     "stop": 30.2195,
      "auto": "acel",
      "entry": 31.44499969482422,
-     "peak": 31.44499969482422,
+     "peak": 31.81,
      "opened": 1797864356,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "MU": {
+     "qty": 0.02675000629333382,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 763.762,
+     "auto": "acel",
+     "entry": 799.844970703125,
+     "peak": 803.96,
+     "opened": 1797864357,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "NTRA": {
+     "qty": 0.06604693382185567,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 309.2155,
+     "auto": "acel",
+     "entry": 324.0400085449219,
+     "peak": 325.49,
+     "opened": 1797864928,
      "trail_after_half": false,
      "noticia": true
     }
@@ -5225,18 +5334,46 @@
      "fee": 0.03,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-21T14:45+00:00",
+     "side": "compra",
+     "sym": "MU",
+     "qty": 0.02675000629333382,
+     "price": 799.844970703125,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-21T14:54+00:00",
+     "side": "venda",
+     "sym": "PRAX",
+     "qty": 0.0634854272668439,
+     "price": 344.05999755859375,
+     "eur": 20.383348218025937,
+     "fee": 0.030575022327038907,
+     "pnl": 0.352773195698898,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-21T14:55+00:00",
+     "side": "compra",
+     "sym": "NTRA",
+     "qty": 0.06604693382185567,
+     "price": 324.0400085449219,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 166.5806619937827,
+    "cash": 145.8256586129696,
     "positions": {
-     "XE": {
-      "amount": 20.0,
-      "entry": 11.005000114440918,
-      "kind": "stock",
-      "opened": 1797864354
-     },
      "PRAX": {
       "amount": 20.0,
       "entry": 337.0199890136719,
@@ -5254,6 +5391,18 @@
       "entry": 31.44499969482422,
       "kind": "stock",
       "opened": 1797864356
+     },
+     "MU": {
+      "amount": 20.0,
+      "entry": 799.844970703125,
+      "kind": "stock",
+      "opened": 1797864357
+     },
+     "NTRA": {
+      "amount": 20.0,
+      "entry": 324.0400085449219,
+      "kind": "stock",
+      "opened": 1797864928
      }
     },
     "trades": [
@@ -5532,11 +5681,17 @@
       "sym": "IQMX",
       "pnl": 0.9421254803382525,
       "why": "alvo +5%"
+     },
+     {
+      "t": "2026-12-21T14:50+00:00",
+      "sym": "XE",
+      "pnl": -0.7550033808131122,
+      "why": "stop −3%"
      }
     ]
    },
    "cfd": {
-    "cash": 175.1862917031594,
+    "cash": 157.07519110806572,
     "positions": {
      "XE": {
       "margin": 20.0,
@@ -5544,13 +5699,6 @@
       "entry": 11.005000114440918,
       "kind": "stock",
       "opened": 1797864354
-     },
-     "PRAX": {
-      "margin": 20.0,
-      "lev": 5,
-      "entry": 337.0199890136719,
-      "kind": "stock",
-      "opened": 1797864355
      },
      "KOD": {
       "margin": 20.0,
@@ -5565,6 +5713,20 @@
       "entry": 31.44499969482422,
       "kind": "stock",
       "opened": 1797864356
+     },
+     "MU": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 799.844970703125,
+      "kind": "stock",
+      "opened": 1797864357
+     },
+     "NTRA": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 324.0400085449219,
+      "kind": "stock",
+      "opened": 1797864928
      }
     },
     "trades": [
@@ -5894,6 +6056,13 @@
       "t": "2026-12-18T21:55+00:00",
       "sym": "ZEC",
       "pnl": 0.52208683491525,
+      "margin": 20.0,
+      "forced": false
+     },
+     {
+      "t": "2026-12-21T14:54+00:00",
+      "sym": "PRAX",
+      "pnl": 1.8888994049063081,
       "margin": 20.0,
       "forced": false
      }
