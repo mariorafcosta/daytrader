@@ -3,12 +3,12 @@
  "last_summary": "2026-12-21",
  "alerts": {
   "BTC": {
-   "brk_dn": 1797843422,
+   "brk_dn": 1797884908,
    "brk_up": 1797665893,
    "move": 1797605246
   },
   "ETH": {
-   "brk_dn": 1797843609,
+   "brk_dn": 1797884908,
    "brk_up": 1797772244,
    "move": 1797778359
   },
@@ -50,7 +50,7 @@
   },
   "PEPE": {
    "brk_up": 1797666750,
-   "brk_dn": 1797843609,
+   "brk_dn": 1797884908,
    "move": 1797667603
   },
   "SUI": {
@@ -2701,10 +2701,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797625096,
-   "kind": "evento"
-  },
-  {
    "ts": 1797628573,
    "kind": "agendado"
   },
@@ -2767,16 +2763,13 @@
   {
    "ts": 1797873161,
    "kind": "pedido"
+  },
+  {
+   "ts": 1797885045,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-21T07:01+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "📊 Segunda, 21/12, 07:00. Wall Street só abre às 14:30. Os preços das ações são os de sexta: ANT 155 $ (+13%), RGTI 13,21 $ (+17%), OKLO 21,89 $ (+8%). Cripto em queda ligeira: BTC 42 924 € (−1,4%), ETH −1,8%, medo extremo (14). Os futuros do Nasdaq estão em +0,5% e os do S&P em +0,3%. Não há resultados de empresas hoje.\n\n🔎 Leitura: pesquisei a causa dos saltos e não encontrei notícia própria da RGTI para sexta. Em dezembro já tinha havido subidas do setor quântico sem notícia da empresa, e na sexta toda a quântica subiu junta (IONQ +11%, QBTS +12%). Isto parece fluxo do setor e não negócio novo. Em novembro, um salto semelhante devolveu cerca de 6% no dia seguinte. A OKLO subiu 6% a 17/12 com um acordo não vinculativo com a Lightbridge. Ainda cai cerca de 75% no ano e um banco iniciou cobertura com Sell. Não há razão sólida para correr atrás de nenhuma delas.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O RSI está em 83, tem só 21 dias de bolsa e o lock-up termina por volta de maio de 2027.\n\n🛠 O que faria: não fazer nada. Para proteger o ganho da ANT: /stop ANT 145. Não comprar o gap na abertura. Espera que o preço segure acima do máximo dos primeiros 15 a 30 minutos.\n\nConfiança: média.\n\n🌏 China e Ásia: noite positiva. Hang Seng +0,9%, Xangai +0,1%, Nikkei +1,6%, Austrália +1%. As notícias chinesas são só de bolsa, sem estímulos nem regulação. Não vejo ligação concreta a TSLA, NVDA, AMD ou cripto. O tom da Ásia reforça os futuros positivos, mas o medo cripto continua alto e o Hong Kong ainda fecha por volta das 08:00."
-  },
   {
    "quando": "2026-12-21T14:30+00:00",
    "motivos": [
@@ -2808,6 +2801,14 @@
     "Pedido do utilizador"
    ],
    "texto": "📊 Segunda, 21/12, 17:12. Não tenho os números da conta CFD neste contexto, por isso não consigo confirmar que lucra \"constantemente\". Escreve /cfd e vê o saldo.\n\n🔎 O que sei pela carteira normal, que o CFD copia:\n- 64 trades fechados: 33 ganhos e 31 perdas, quase 50/50.\n- As comissões já levaram 5,33 €.\n- A carteira vale 247,36 € contra 250 € iniciais, ou seja −1,1%.\n\nA mesma estratégia na conta real de teste está ligeiramente negativa. Se o CFD está positivo, o mais provável é:\n1. Os ganhos são pequenos e frequentes (vende a +2%, cerca de +0,4 € por trade de 20 €). Dá a sensação de lucro constante.\n2. As perdas são menos frequentes, mas maiores (o XE perdeu −1,11 €). Com ×5, uma queda de 5% até ao stop custa 25% da posição.\n3. Foi uma semana boa para o risco. O Nasdaq teve a melhor sequência de 3 dias em 2 anos, e isso favorece quem compra aceleração.\n4. Uma semana é pouco para concluir. Uma sequência de ganhos pequenos pode ser desfeita por um único dia mau.\n\n⚠️ Não leves isto para dinheiro real. A alavancagem multiplica os ganhos e as perdas, e com dinheiro real uma queda rápida pode liquidar a posição.\n\n🛠 O que faria: não fazer nada. É o último dia do teste e não vale a pena abrir risco novo. Mantém os stops como estão.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-21T20:31+00:00",
+   "motivos": [
+    "ASTS mexeu +16,6% em 24h",
+    "VKTX mexeu −26,7% em 24h"
+   ],
+   "texto": "📊 Segunda, 21/12, 20:30. A ASTS está nos 32,72 $ (+16% em 24h, máximo 35,46 $). A VKTX caiu 27% para 28,28 $, com volume enorme. A ANT recua 6% (145,8 $). Cripto em medo extremo (BTC −4,8%, 41.686 €).\n\n🔎 Leitura: pesquisei as duas e não encontrei notícia datada de hoje. Para a VKTX só apareceram quedas antigas (agosto de 2025, por dados de um comprimido para obesidade). Não sei a causa de nenhuma das duas. Uma queda de 27% sem causa clara pode ser um ensaio clínico ou uma emissão de ações. Não é um sinal de compra por si só. A ASTS já estava a recuar desde o máximo e sobe sem razão confirmada, por isso o risco de devolver ganhos é alto. A MU e a NTRA (automáticas, 20 € cada) estão acima dos stops e não vi nada que justifique vender já.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 22 dias de bolsa, está sobrecomprada (RSI 72) e é muito volátil. Mantém o stop em 132,49 $.\n\n🛠 O que faria: não fazer nada. As ações fecham às 21:00 e é o último dia do teste. Não apanhes uma faca a cair na VKTX nem corras atrás da ASTS.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2825,7 +2826,7 @@
   "CRWV:24h": 1797625699,
   "CRWV:1h": 1797867036,
   "VKTX:1h": 1797867036,
-  "VKTX:24h": 1797863403,
+  "VKTX:24h": 1797885031,
   "RKLB:1h": 1797867036,
   "OKLO:1h": 1797867036,
   "RGTI:24h": 1797863403,
@@ -2833,7 +2834,7 @@
   "AMD:24h": 1797523554,
   "SMCI:24h": 1797528926,
   "PEPE:24h": 1797684053,
-  "ASTS:24h": 1797863403,
+  "ASTS:24h": 1797885031,
   "NVDA:24h": 1797539912,
   "IONQ:24h": 1797863403,
   "ETH:24h": 1797668457,
@@ -3368,7 +3369,7 @@
   },
   "RIVN": {
    "d": "2026-12-21",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 0
   },
   "AVAV": {
