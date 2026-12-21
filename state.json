@@ -2826,7 +2826,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-18",
-  "pre": "2026-12-18"
+  "pre": "2026-12-21"
  },
  "auto": {
   "on": true,
@@ -2838,54 +2838,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-18",
+  "dia": "2026-12-21",
   "saltos": [
    {
-    "sym": "AGLT",
-    "chg": 24.03,
-    "price": 12.75,
+    "sym": "XE",
+    "chg": 28.02,
+    "price": 11.24,
     "resultados": false
    },
    {
-    "sym": "KMX",
-    "chg": 18.37,
-    "price": 58.4999,
+    "sym": "VKTX",
+    "chg": -20.26,
+    "price": 31.77,
     "resultados": false
    },
    {
-    "sym": "SOXL",
-    "chg": 16.81,
-    "price": 42.005,
+    "sym": "ASTS",
+    "chg": 19.76,
+    "price": 31.09,
     "resultados": false
    },
    {
-    "sym": "GLXY",
-    "chg": 13.08,
-    "price": 10.2,
+    "sym": "RGTI",
+    "chg": 18.04,
+    "price": 13.28,
     "resultados": false
    },
    {
-    "sym": "CRDO",
-    "chg": 12.14,
-    "price": 103.8711,
+    "sym": "QNT",
+    "chg": 16.24,
+    "price": 67.7,
     "resultados": false
    },
    {
-    "sym": "INIO",
-    "chg": 11.02,
-    "price": 15.42,
+    "sym": "OKLO",
+    "chg": 15.82,
+    "price": 23.4186,
     "resultados": false
    },
    {
-    "sym": "ALGM",
-    "chg": 10.94,
-    "price": 33.88,
+    "sym": "QBTS",
+    "chg": 14.18,
+    "price": 10.6416,
     "resultados": false
    },
    {
-    "sym": "ALAB",
-    "chg": 10.89,
-    "price": 230.0,
+    "sym": "FLY",
+    "chg": 13.98,
+    "price": 21.6,
     "resultados": false
    }
   ]
