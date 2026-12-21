@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427377,
- "last_summary": "2026-12-20",
+ "last_summary": "2026-12-21",
  "alerts": {
   "BTC": {
    "brk_dn": 1797806251,
@@ -2391,18 +2391,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797542212,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1797546106,
-   "kind": "pedido"
-  },
-  {
-   "ts": 1797546217,
-   "kind": "pedido"
-  },
-  {
    "ts": 1797577293,
    "kind": "agendado"
   },
@@ -2461,16 +2449,13 @@
   {
    "ts": 1797801334,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797836466,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-19T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Sábado, 19/12, 14:40. Wall Street não abriu: hoje é sábado e a bolsa só reabre segunda às 14:30. Os preços das ações são os do fecho de sexta: ANT +13% (155 $), RGTI +17% (13,21 $), PLTR +4,9%, TSLA +4,6%, NVDA +2,4%, AMD +1,1%, COIN +0,8%, MSTR +0,6%. Os futuros do Nasdaq (+1,6%) também são de sexta. Não dizem nada sobre segunda.\n\nAs cripto negoceiam e estão calmas: BTC 44 342 € (+5,2% em 24h), ETH 1 464 € (+6,6%), SOL 56,50 €, PEPE +9,9%. O medo e ganância cripto está em 12, medo extremo.\n\n🔎 Leitura: não há sessão para analisar, nem gaps nem compras automáticas «gap» hoje. Nas cripto, o fim de semana tem pouca liquidez e as subidas sem causa clara desfazem-se depressa. Na ANT, RGTI, ETH e PEPE, o RSI está em 71 a 83 (sobrecomprado) e a tendência de fundo é negativa, exceto na ANT. Não encontrei nada novo desde as análises de hoje de manhã.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 21 dias de bolsa, é muito volátil e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. Tens 20 € nela, com stop em 132,49 $.\n\n🛠 O que faria: não fazer nada, e não há candidatas a compra hoje. Para proteger o ganho da ANT, o comando é o que já sugeri: /stop ANT 145\nNa segunda, espera pelos primeiros 30 minutos antes de comprar qualquer salto.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-19T21:16+00:00",
    "motivos": [
@@ -2498,6 +2483,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Domingo, 20/12, 21:15. Não houve trades hoje. A bolsa esteve fechada e os preços das ações são os de sexta (ANT 155 $, RGTI 13,21 $, OKLO 21,89 $). Os futuros estão a 0%, sem sinal para segunda. Cripto calma: BTC 43 711 € (−1,2% em 24h), ETH −0,7%, medo extremo (13).\n\n🔎 Balanço do teste (dia 7 de 7): a carteira vale 248,50 € contra 250 € no início (−0,6%). Fez 59 trades fechados, 29 ganhos e 30 perdas, e pagou 4,94 € em comissões. Isso é mais do que a perda total, por isso as comissões comeram o lucro. Os ganhos automáticos foram pequenos (cerca de +0,3 € cada). As perdas foram maiores (−0,8 € e −1,8 €). Com taxa de acerto de 49%, esse desequilíbrio e as comissões chegam para ficar abaixo de zero.\n\nLição: poucos trades, com razão clara, valem mais do que muitos trades de saltos sem notícia. O stop automático cumpriu a função e limitou cada perda.\n\n⚠️ ANT: tenho conflito de interesses (sou feito pela Anthropic), por isso sou cético. A posição de 20 € está em ganho, com RSI 83 e só 21 dias de bolsa.\n\n🛠 O que faria: não fazer nada hoje. Para proteger o ganho da ANT, o ajuste que já sugeri continua válido: /stop ANT 145. Na segunda, não compres gaps na abertura. Espera 15 a 30 minutos.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-21T07:01+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Segunda, 21/12, 07:00. Wall Street só abre às 14:30. Os preços das ações são os de sexta: ANT 155 $ (+13%), RGTI 13,21 $ (+17%), OKLO 21,89 $ (+8%). Cripto em queda ligeira: BTC 42 924 € (−1,4%), ETH −1,8%, medo extremo (14). Os futuros do Nasdaq estão em +0,5% e os do S&P em +0,3%. Não há resultados de empresas hoje.\n\n🔎 Leitura: pesquisei a causa dos saltos e não encontrei notícia própria da RGTI para sexta. Em dezembro já tinha havido subidas do setor quântico sem notícia da empresa, e na sexta toda a quântica subiu junta (IONQ +11%, QBTS +12%). Isto parece fluxo do setor e não negócio novo. Em novembro, um salto semelhante devolveu cerca de 6% no dia seguinte. A OKLO subiu 6% a 17/12 com um acordo não vinculativo com a Lightbridge. Ainda cai cerca de 75% no ano e um banco iniciou cobertura com Sell. Não há razão sólida para correr atrás de nenhuma delas.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O RSI está em 83, tem só 21 dias de bolsa e o lock-up termina por volta de maio de 2027.\n\n🛠 O que faria: não fazer nada. Para proteger o ganho da ANT: /stop ANT 145. Não comprar o gap na abertura. Espera que o preço segure acima do máximo dos primeiros 15 a 30 minutos.\n\nConfiança: média.\n\n🌏 China e Ásia: noite positiva. Hang Seng +0,9%, Xangai +0,1%, Nikkei +1,6%, Austrália +1%. As notícias chinesas são só de bolsa, sem estímulos nem regulação. Não vejo ligação concreta a TSLA, NVDA, AMD ou cripto. O tom da Ásia reforça os futuros positivos, mas o medo cripto continua alto e o Hong Kong ainda fecha por volta das 08:00."
   }
  ],
  "marks": {
@@ -2539,12 +2531,12 @@
  },
  "slots_done": {
   "21:15": "2026-12-20",
-  "07:00": "2026-12-20",
+  "07:00": "2026-12-21",
   "14:40": "2026-12-20"
  },
  "day_start": {
-  "date": "2026-12-20",
-  "equity": 248.49783575596626
+  "date": "2026-12-21",
+  "equity": 248.4613020147672
  },
  "opinions": [
   {
