@@ -99,7 +99,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 126.40175029574482,
+  "cash": 146.80932856920242,
   "positions": {
    "ANT": {
     "qty": 0.14923592455099538,
@@ -152,18 +152,6 @@
     "entry": 13.255000114440918,
     "peak": 13.478,
     "opened": 1797865183,
-    "trail_after_half": false,
-    "noticia": true
-   },
-   "AGLT": {
-    "qty": 1.4417168820359194,
-    "cost": 20.0,
-    "kind": "stock",
-    "stop": 14.288,
-    "auto": "acel",
-    "entry": 14.835000038146973,
-    "peak": 15.04,
-    "opened": 1797866591,
     "trail_after_half": false,
     "noticia": true
    }
@@ -1507,6 +1495,18 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-21T16:11+00:00",
+    "side": "venda",
+    "sym": "AGLT",
+    "qty": 1.4417168820359194,
+    "price": 15.180000305175781,
+    "eur": 20.43823562689796,
+    "fee": 0.03065735344034694,
+    "pnl": 0.407578273457613,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
@@ -1842,7 +1842,7 @@
    ]
   },
   "cfd": {
-   "cash": 153.471903371888,
+   "cash": 175.59748656124876,
    "positions": {
     "NKE": {
      "margin": 20.0,
@@ -1871,13 +1871,6 @@
      "entry": 13.255000114440918,
      "kind": "stock",
      "opened": 1797865183
-    },
-    "AGLT": {
-     "margin": 20.0,
-     "lev": 5,
-     "entry": 14.835000038146973,
-     "kind": "stock",
-     "opened": 1797866592
     }
    },
    "trades": [
@@ -2228,6 +2221,13 @@
      "t": "2026-12-21T15:18+00:00",
      "sym": "KOD",
      "pnl": 1.8188871802555575,
+     "margin": 20.0,
+     "forced": false
+    },
+    {
+     "t": "2026-12-21T16:11+00:00",
+     "sym": "AGLT",
+     "pnl": 2.125583189360758,
      "margin": 20.0,
      "forced": false
     }
@@ -2702,10 +2702,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797605768,
-   "kind": "evento"
-  },
-  {
    "ts": 1797625096,
    "kind": "evento"
   },
@@ -2764,16 +2760,13 @@
   {
    "ts": 1797864050,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797869475,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-20T14:40+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Domingo, 20/12, 14:40. Hoje Wall Street não abriu: é domingo e as ações só voltam amanhã às 14:30. Os preços são os de sexta: ANT 155 $ (+13%), RGTI 13,21 $ (+17%), OKLO 21,89 $ (+8%), PLTR +4,9%, TSLA +4,6%, NVDA +2,4%, AMD +1,1%, COIN +0,8%, MSTR +0,6%. Não há pré-abertura nem resultados hoje. As cripto estão em queda: BTC 43 349 € (−2,3%), ETH −2,1%, e o medo cripto está em 13.\n\n🔎 Leitura: pesquisei a causa da RGTI. Uma fonte aponta para +11% na sexta, no meio de uma subida de cerca de 50% num mês, mas não confirma o motivo. A RGTI ainda estava a cair cerca de 58% no ano a 1 de dezembro. A quântica subiu toda junta (IONQ +11%, QBTS +12%, QNT +16%), o que aponta para um movimento do setor e não para notícia da própria empresa. Isso é frágil. Os futuros do Nasdaq mostram +1,6%, mas são de sexta e não dizem nada sobre segunda. O RSI está sobrecomprado na ANT (83) e na RGTI (71). Depois de saltos assim é comum devolver parte.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou mais cético com ela. Tem só 21 dias de bolsa, é muito volátil e o fim do lock-up (~maio de 2027) pode trazer pressão vendedora. Tens 20 € nela, com stop em 132,49 $.\n\n🛠 O que faria: não fazer nada. Não há candidatas a compra hoje, porque a bolsa está fechada. Nas cripto, o medo extremo e a liquidez fraca de domingo não dão boa entrada. Para proteger o ganho da ANT: /stop ANT 145. Na segunda, não compres o gap logo na abertura. Espera que o preço segure acima do máximo dos primeiros 15 a 30 minutos, com stop abaixo do mínimo desse período.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-20T21:15+00:00",
    "motivos": [
@@ -2805,6 +2798,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Segunda, 21/12, 14:40. Wall Street abriu há 10 minutos, com futuros do Nasdaq em +0,7%.\n\nASTS 34,12 $ (+21%), pré-abertura era +20%, por isso o salto manteve-se e até cresceu um pouco. OKLO 23,46 $ (+7,2%), tinha +16% na pré-abertura, desfez metade. RGTI quase sem variação, a quântica desfez tudo. VKTX 30,29 $ (−21,9%), pior do que na pré-abertura. ANT 142,89 $ (−7,9%). Nas habituais: TSLA +1,8%, NVDA +0,7%, PLTR +3,1%, COIN +0,7%, MSTR −0,8%, AMD −1,1%.\n\n🔎 Leitura: pesquisei ASTS, VKTX, OKLO e ANT e não encontrei a causa de nenhum movimento de hoje. Sem razão clara, não sugiro nenhum. Subir mais de 20% sem notícia confirmada tem alto risco de devolver. A queda da VKTX é uma faca a cair. O Hang Seng e a Ásia subiram, mas as cripto continuam em medo extremo (BTC −3,5%).\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Caiu quase 8%, tem pouco histórico e o lock-up (a pressão de vendas de pré-IPO) é um risco. A tua posição está perto do custo e o stop está em 132,49 $. Mantém-no.\n\n🛠 O que faria: não fazer nada. Hoje não há boas candidatas. Os primeiros 30 minutos são os mais voláteis. Só observaria a ASTS se segurar acima do máximo dos primeiros 30 minutos (35,40 $ por agora), com stop abaixo do mínimo (32,43 $).\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-21T16:11+00:00",
+   "motivos": [
+    "ASTS mexeu −5,1% numa hora"
+   ],
+   "texto": "📊 Segunda, 21/12, 16:11. A ASTS está nos 33,56 $: +19% no dia, mas −5% na última hora. O volume está muito alto. O máximo de hoje foi 35,46 $.\n\n🔎 Leitura: pesquisei a causa e não encontrei nenhuma notícia datada de hoje. Só apareceram artigos antigos, por isso não sei porquê subiu. Um salto de 19% sem razão confirmada que já começa a recuar é o cenário típico de devolver ganhos. A quântica e o OKLO já tinham desfeito os saltos de manhã. Não persigo a ASTS. Futuros do Nasdaq planos e cripto em medo extremo (BTC −3,3%), sem ajuda do lado do risco.\n\n💼 Carteira: 246,63 € no total, 146,81 € livres, e o último dia do teste. Tens 5 posições de 20 €: ANT (a tua) e NKE, MU, NTRA e RIVN (automáticas). Nenhuma está perto do stop. Para as automáticas não encontrei nada que sugira vender já.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 141 $ (−9% em 24h) e o stop em 132,49 $ continua a proteger. Mantém-no. O stop em 145 que sugeri antes já ficou acima do preço, por isso ignora-o.\n\n🛠 O que faria: não fazer nada. No último dia, não vale a pena abrir risco novo sem razão clara.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2817,7 +2817,7 @@
   "SOXL:1h": 1797867036,
   "RGTI:1h": 1797867036,
   "IONQ:1h": 1797607855,
-  "ASTS:1h": 1797625082,
+  "ASTS:1h": 1797869461,
   "SOXL:24h": 1797865443,
   "CRWV:24h": 1797625699,
   "CRWV:1h": 1797867036,
@@ -4287,6 +4287,16 @@
    "d": "2026-12-21",
    "lvl": 0,
    "acc": 0
+  },
+  "STGW": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BCO": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4366,11 +4376,11 @@
   ]
  },
  "undo": {
-  "ts": 1797866591,
-  "n": 127,
+  "ts": 1797869461,
+  "n": 128,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 146.40175029574482,
+   "cash": 126.40175029574482,
    "positions": {
     "ANT": {
      "qty": 0.14923592455099538,
@@ -4382,10 +4392,10 @@
      "qty": 0.6804216316631643,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 30.32875,
+     "stop": 30.3525,
      "auto": "acel",
      "entry": 31.44499969482422,
-     "peak": 31.925,
+     "peak": 31.95,
      "opened": 1797864356,
      "trail_after_half": false,
      "noticia": true
@@ -4423,6 +4433,18 @@
      "entry": 13.255000114440918,
      "peak": 13.478,
      "opened": 1797865183,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "AGLT": {
+     "qty": 1.4417168820359194,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 14.421,
+     "auto": "acel",
+     "entry": 14.835000038146973,
+     "peak": 15.18,
+     "opened": 1797866591,
      "trail_after_half": false,
      "noticia": true
     }
@@ -5755,11 +5777,22 @@
      "pnl": 0.35210991681415393,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-21T15:23+00:00",
+     "side": "compra",
+     "sym": "AGLT",
+     "qty": 1.4417168820359194,
+     "price": 14.835000038146973,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 125.82565861296959,
+    "cash": 105.82565861296959,
     "positions": {
      "PRAX": {
       "amount": 20.0,
@@ -5796,6 +5829,12 @@
       "entry": 13.255000114440918,
       "kind": "stock",
       "opened": 1797865183
+     },
+     "AGLT": {
+      "amount": 20.0,
+      "entry": 14.835000038146973,
+      "kind": "stock",
+      "opened": 1797866592
      }
     },
     "trades": [
@@ -6084,7 +6123,7 @@
     ]
    },
    "cfd": {
-    "cash": 173.471903371888,
+    "cash": 153.471903371888,
     "positions": {
      "NKE": {
       "margin": 20.0,
@@ -6113,6 +6152,13 @@
       "entry": 13.255000114440918,
       "kind": "stock",
       "opened": 1797865183
+     },
+     "AGLT": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 14.835000038146973,
+      "kind": "stock",
+      "opened": 1797866592
      }
     },
     "trades": [
