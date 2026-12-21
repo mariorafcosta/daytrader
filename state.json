@@ -110,10 +110,10 @@
     "qty": 0.18103853603314468,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 113.2875,
+    "stop": 113.7245,
     "auto": "acel",
     "entry": 118.18399810791016,
-    "peak": 119.25,
+    "peak": 119.71,
     "opened": 1797864355,
     "trail_after_half": false,
     "noticia": true
@@ -122,10 +122,10 @@
     "qty": 0.6804216316631643,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 30.2195,
+    "stop": 30.2575,
     "auto": "acel",
     "entry": 31.44499969482422,
-    "peak": 31.81,
+    "peak": 31.85,
     "opened": 1797864356,
     "trail_after_half": false,
     "noticia": true
@@ -158,10 +158,10 @@
     "qty": 1.6150765609331692,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 12.70625,
+    "stop": 12.8041,
     "auto": "acel",
     "entry": 13.255000114440918,
-    "peak": 13.375,
+    "peak": 13.478,
     "opened": 1797865183,
     "trail_after_half": false,
     "noticia": true
@@ -4102,6 +4102,31 @@
    "acc": 0
   },
   "LKFT": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "THO": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PBLS": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TENB": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LEN-B": {
+   "d": "2026-12-21",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OUST": {
    "d": "2026-12-21",
    "lvl": 0,
    "acc": 0
