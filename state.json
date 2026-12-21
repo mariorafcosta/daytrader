@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427378,
+ "tg_offset": 147427383,
  "last_summary": "2026-12-21",
  "alerts": {
   "BTC": {
@@ -2764,16 +2764,13 @@
   {
    "ts": 1797869475,
    "kind": "evento"
+  },
+  {
+   "ts": 1797873161,
+   "kind": "pedido"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-20T21:15+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Domingo, 20/12, 21:15. Não houve trades hoje. A bolsa esteve fechada e os preços das ações são os de sexta (ANT 155 $, RGTI 13,21 $, OKLO 21,89 $). Os futuros estão a 0%, sem sinal para segunda. Cripto calma: BTC 43 711 € (−1,2% em 24h), ETH −0,7%, medo extremo (13).\n\n🔎 Balanço do teste (dia 7 de 7): a carteira vale 248,50 € contra 250 € no início (−0,6%). Fez 59 trades fechados, 29 ganhos e 30 perdas, e pagou 4,94 € em comissões. Isso é mais do que a perda total, por isso as comissões comeram o lucro. Os ganhos automáticos foram pequenos (cerca de +0,3 € cada). As perdas foram maiores (−0,8 € e −1,8 €). Com taxa de acerto de 49%, esse desequilíbrio e as comissões chegam para ficar abaixo de zero.\n\nLição: poucos trades, com razão clara, valem mais do que muitos trades de saltos sem notícia. O stop automático cumpriu a função e limitou cada perda.\n\n⚠️ ANT: tenho conflito de interesses (sou feito pela Anthropic), por isso sou cético. A posição de 20 € está em ganho, com RSI 83 e só 21 dias de bolsa.\n\n🛠 O que faria: não fazer nada hoje. Para proteger o ganho da ANT, o ajuste que já sugeri continua válido: /stop ANT 145. Na segunda, não compres gaps na abertura. Espera 15 a 30 minutos.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-21T07:01+00:00",
    "motivos": [
@@ -2805,6 +2802,13 @@
     "ASTS mexeu −5,1% numa hora"
    ],
    "texto": "📊 Segunda, 21/12, 16:11. A ASTS está nos 33,56 $: +19% no dia, mas −5% na última hora. O volume está muito alto. O máximo de hoje foi 35,46 $.\n\n🔎 Leitura: pesquisei a causa e não encontrei nenhuma notícia datada de hoje. Só apareceram artigos antigos, por isso não sei porquê subiu. Um salto de 19% sem razão confirmada que já começa a recuar é o cenário típico de devolver ganhos. A quântica e o OKLO já tinham desfeito os saltos de manhã. Não persigo a ASTS. Futuros do Nasdaq planos e cripto em medo extremo (BTC −3,3%), sem ajuda do lado do risco.\n\n💼 Carteira: 246,63 € no total, 146,81 € livres, e o último dia do teste. Tens 5 posições de 20 €: ANT (a tua) e NKE, MU, NTRA e RIVN (automáticas). Nenhuma está perto do stop. Para as automáticas não encontrei nada que sugira vender já.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 141 $ (−9% em 24h) e o stop em 132,49 $ continua a proteger. Mantém-no. O stop em 145 que sugeri antes já ficou acima do preço, por isso ignora-o.\n\n🛠 O que faria: não fazer nada. No último dia, não vale a pena abrir risco novo sem razão clara.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-21T17:13+00:00",
+   "motivos": [
+    "Pedido do utilizador"
+   ],
+   "texto": "📊 Segunda, 21/12, 17:12. Não tenho os números da conta CFD neste contexto, por isso não consigo confirmar que lucra \"constantemente\". Escreve /cfd e vê o saldo.\n\n🔎 O que sei pela carteira normal, que o CFD copia:\n- 64 trades fechados: 33 ganhos e 31 perdas, quase 50/50.\n- As comissões já levaram 5,33 €.\n- A carteira vale 247,36 € contra 250 € iniciais, ou seja −1,1%.\n\nA mesma estratégia na conta real de teste está ligeiramente negativa. Se o CFD está positivo, o mais provável é:\n1. Os ganhos são pequenos e frequentes (vende a +2%, cerca de +0,4 € por trade de 20 €). Dá a sensação de lucro constante.\n2. As perdas são menos frequentes, mas maiores (o XE perdeu −1,11 €). Com ×5, uma queda de 5% até ao stop custa 25% da posição.\n3. Foi uma semana boa para o risco. O Nasdaq teve a melhor sequência de 3 dias em 2 anos, e isso favorece quem compra aceleração.\n4. Uma semana é pouco para concluir. Uma sequência de ganhos pequenos pode ser desfeita por um único dia mau.\n\n⚠️ Não leves isto para dinheiro real. A alavancagem multiplica os ganhos e as perdas, e com dinheiro real uma queda rápida pode liquidar a posição.\n\n🛠 O que faria: não fazer nada. É o último dia do teste e não vale a pena abrir risco novo. Mantém os stops como estão.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -4366,6 +4370,11 @@
   "SDGR": {
    "d": "2026-12-21",
    "lvl": 10,
+   "acc": 0
+  },
+  "CAKE": {
+   "d": "2026-12-21",
+   "lvl": 0,
    "acc": 0
   }
  },
