@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427383,
+ "tg_offset": 147427384,
  "last_summary": "2026-12-21",
  "alerts": {
   "BTC": {
@@ -135,10 +135,10 @@
     "qty": 0.06604693382185567,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 312.3315,
+    "stop": 312.5025,
     "auto": "acel",
     "entry": 324.0400085449219,
-    "peak": 328.77,
+    "peak": 328.95,
     "opened": 1797864928,
     "trail_after_half": false,
     "noticia": true
