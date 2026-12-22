@@ -3133,7 +3133,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-21",
-  "pre": "2026-12-21"
+  "pre": "2026-12-22"
  },
  "auto": {
   "on": true,
@@ -3145,54 +3145,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-21",
+  "dia": "2026-12-22",
   "saltos": [
    {
-    "sym": "XE",
-    "chg": 28.02,
-    "price": 11.24,
+    "sym": "VKTX",
+    "chg": -28.0,
+    "price": 27.92,
     "resultados": false
    },
    {
-    "sym": "VKTX",
-    "chg": -20.26,
-    "price": 31.77,
+    "sym": "SOXL",
+    "chg": -18.05,
+    "price": 37.0999,
+    "resultados": false
+   },
+   {
+    "sym": "LYNX",
+    "chg": 17.13,
+    "price": 17.71,
     "resultados": false
    },
    {
     "sym": "ASTS",
-    "chg": 19.76,
-    "price": 31.09,
+    "chg": 14.06,
+    "price": 32.0741,
     "resultados": false
    },
    {
-    "sym": "RGTI",
-    "chg": 18.04,
-    "price": 13.28,
+    "sym": "COCO",
+    "chg": -12.67,
+    "price": 55.0001,
     "resultados": false
    },
    {
-    "sym": "QNT",
-    "chg": 16.24,
-    "price": 67.7,
+    "sym": "AGLT",
+    "chg": 11.79,
+    "price": 15.08,
     "resultados": false
    },
    {
-    "sym": "OKLO",
-    "chg": 15.82,
-    "price": 23.4186,
+    "sym": "HAWK",
+    "chg": 11.17,
+    "price": 22.6892,
     "resultados": false
    },
    {
-    "sym": "QBTS",
-    "chg": 14.18,
-    "price": 10.6416,
-    "resultados": false
-   },
-   {
-    "sym": "FLY",
-    "chg": 13.98,
-    "price": 21.6,
+    "sym": "MBX",
+    "chg": -10.58,
+    "price": 70.57,
     "resultados": false
    }
   ]
