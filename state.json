@@ -33,7 +33,7 @@
   },
   "COIN": {
    "vol": 1796829176,
-   "move": 1797867803
+   "move": 1797972983
   },
   "MSTR": {
    "move": 1797972107
@@ -2762,16 +2762,13 @@
   {
    "ts": 1797966401,
    "kind": "evento"
+  },
+  {
+   "ts": 1797972932,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-22T07:00+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "📊 Terça, 22/12, 07:00. Cripto em medo extremo (índice 12): BTC 41.934 € (−2,2% em 24h), ETH 1.360 € (−4,3%). Futuros do Nasdaq −0,6%, S&P quase igual. A carteira vale 248,18 €, com 227 € livres. A ANT está nos 148,5 $ (−4,3% ontem).\n\n🔎 Leitura: pesquisei a VKTX (−27,7% ontem) outra vez e só encontrei a queda de agosto de 2025. Continuo sem saber a causa, por isso não a sugiro. Na ASTS e na OKLO também não achei notícia de ontem. Não corras atrás da ASTS depois de +16%.\nHoje há poucos resultados relevantes (PAYX antes da abertura, KBH depois do fecho). Nada que mexa nos teus ativos.\n\n🌏 China e Ásia: noite fraca e sem pânico. Xangai −0,6% e Nikkei −0,7%. O Hang Seng está +0,1%, mas as notícias falam de uma queda forte em Hong Kong por Xi reforçar o poder, e de Pequim a prometer responder às restrições dos EUA aos chips. Para ti, o risco é nas NVDA e AMD (AMD −1,6% ontem) e no apetite por tecnológicas na abertura às 14:30. Para a cripto, não vi notícia chinesa direta, e o medo parece vir do mercado global. Não vi nada concreto que mude o plano.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Só tem 22 dias de bolsa, está sobrecomprada (RSI 75) e é muito volátil. O fim do lock-up (~maio de 2027) pode trazer vendas.\n\n🛠 O que faria: não fazer nada. Mantém a ANT com o stop em 132,49 $. Não compres a ETH só por estar barata. A tendência de fundo é negativa. Ao longo do dia o bot gere as entradas e saídas automáticas.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-22T14:30+00:00",
    "motivos": [
@@ -2799,10 +2796,18 @@
     "SOXL mexeu +4,0% numa hora"
    ],
    "texto": "📉 Terça, 22/12, 19:06. A SOXL (chips ×3) subiu 4,1% numa hora, para 38,08 $. Continua −14% em 24h. O ressalto é pequeno depois de uma queda grande: o fundo da sessão foi 35,81 $. Toda a lista deu um pequeno ressalto de 0,5 a 2,5% na última hora (AMD +1,6%, RGTI +1,8%, RKLB +1,5%). O futuro do Nasdaq está em −1,41%.\n\n🔎 Leitura: pesquisei e não encontrei notícia datada de hoje que explique o ressalto. Os resultados misturam anos diferentes e não os consigo confirmar. A explicação mais provável é um alívio técnico depois da venda de chips ligada às restrições de exportação para a China. Por ser ×3, a SOXL sobe e desce três vezes mais, por isso 4% numa hora é ruído e não sinal de viragem. O VIX está em 17, sem pânico.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 136,69 $, a cerca de 3% do stop (132,49 $). Tem só 23 dias de bolsa e é muito volátil. O stop é automático e está bem colocado.\n\n🛠 O que faria: não fazer nada. Não compres a SOXL, a RGTI nem a RKLB por causa de um ressalto num dia de queda. Faltam cerca de 2 horas para o fecho e o futuro do Nasdaq continua negativo. Tens 227 € livres, e manter dinheiro é uma boa decisão no último dia do teste.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-22T20:55+00:00",
+   "motivos": [
+    "MSTR mexeu +5,1% numa hora",
+    "ASTS mexeu −8,6% em 24h"
+   ],
+   "texto": "📈 Terça, 22/12, 20:55. A MSTR subiu 5,3% numa hora, para 61,40 $, em máximos do dia. O bitcoin subiu 3,6% numa hora (43 928 €) e a COIN subiu 3%. A ASTS caiu 8,5% em 24h, para 30,03 $. Em pré-abertura esteve +14%, por isso o dia foi um sobe-e-desce.\n\n🔎 Leitura: pesquisei e não encontrei notícia de hoje sobre a MSTR nem sobre a ASTS. A MSTR segue o bitcoin com alavanca, e o ressalto cripto explica o movimento. O medo extremo (12) ajuda a explicar um ressalto, mas não indica uma viragem. A MSTR continua em tendência negativa e o futuro do Nasdaq está em −1,42%. A ASTS faz parte da queda geral do espaço e da quântica, sem causa própria encontrada. Os futuros do petróleo estão a subir 3,4%, o que pode pesar no mercado.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 139,69 $, a cerca de 5% acima do stop (132,49 $). O stop é automático e está bem colocado.\n\n🛠 O que faria: não fazer nada. Não compres a MSTR depois de +5% numa hora, com as ações a fechar às 21:00. O bot vende a ANT sozinho se o stop for atingido. Tens 227 € livres, e manter dinheiro é uma boa decisão no último dia do teste.\n\nConfiança: média."
   }
  ],
  "marks": {
-  "MSTR:1h": 1797435165,
+  "MSTR:1h": 1797972919,
   "ANT:1h": 1797867036,
   "COIN:24h": 1796848958,
   "MSTR:24h": 1797540927,
@@ -2824,7 +2829,7 @@
   "AMD:24h": 1797951944,
   "SMCI:24h": 1797528926,
   "PEPE:24h": 1797684053,
-  "ASTS:24h": 1797951259,
+  "ASTS:24h": 1797972919,
   "NVDA:24h": 1797539912,
   "IONQ:24h": 1797957176,
   "ETH:24h": 1797668457,
@@ -4618,6 +4623,16 @@
    "acc": 0
   },
   "PLSE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "UI": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MNDY": {
    "d": "2026-12-22",
    "lvl": 0,
    "acc": 0
