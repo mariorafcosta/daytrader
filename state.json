@@ -2700,14 +2700,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797663654,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1797668470,
-   "kind": "evento"
-  },
-  {
    "ts": 1797691251,
    "kind": "agendado"
   },
@@ -2758,16 +2750,13 @@
   {
    "ts": 1797922829,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797949831,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-21T16:11+00:00",
-   "motivos": [
-    "ASTS mexeu −5,1% numa hora"
-   ],
-   "texto": "📊 Segunda, 21/12, 16:11. A ASTS está nos 33,56 $: +19% no dia, mas −5% na última hora. O volume está muito alto. O máximo de hoje foi 35,46 $.\n\n🔎 Leitura: pesquisei a causa e não encontrei nenhuma notícia datada de hoje. Só apareceram artigos antigos, por isso não sei porquê subiu. Um salto de 19% sem razão confirmada que já começa a recuar é o cenário típico de devolver ganhos. A quântica e o OKLO já tinham desfeito os saltos de manhã. Não persigo a ASTS. Futuros do Nasdaq planos e cripto em medo extremo (BTC −3,3%), sem ajuda do lado do risco.\n\n💼 Carteira: 246,63 € no total, 146,81 € livres, e o último dia do teste. Tens 5 posições de 20 €: ANT (a tua) e NKE, MU, NTRA e RIVN (automáticas). Nenhuma está perto do stop. Para as automáticas não encontrei nada que sugira vender já.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 141 $ (−9% em 24h) e o stop em 132,49 $ continua a proteger. Mantém-no. O stop em 145 que sugeri antes já ficou acima do preço, por isso ignora-o.\n\n🛠 O que faria: não fazer nada. No último dia, não vale a pena abrir risco novo sem razão clara.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-21T17:13+00:00",
    "motivos": [
@@ -2796,6 +2785,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Terça, 22/12, 07:00. Cripto em medo extremo (índice 12): BTC 41.934 € (−2,2% em 24h), ETH 1.360 € (−4,3%). Futuros do Nasdaq −0,6%, S&P quase igual. A carteira vale 248,18 €, com 227 € livres. A ANT está nos 148,5 $ (−4,3% ontem).\n\n🔎 Leitura: pesquisei a VKTX (−27,7% ontem) outra vez e só encontrei a queda de agosto de 2025. Continuo sem saber a causa, por isso não a sugiro. Na ASTS e na OKLO também não achei notícia de ontem. Não corras atrás da ASTS depois de +16%.\nHoje há poucos resultados relevantes (PAYX antes da abertura, KBH depois do fecho). Nada que mexa nos teus ativos.\n\n🌏 China e Ásia: noite fraca e sem pânico. Xangai −0,6% e Nikkei −0,7%. O Hang Seng está +0,1%, mas as notícias falam de uma queda forte em Hong Kong por Xi reforçar o poder, e de Pequim a prometer responder às restrições dos EUA aos chips. Para ti, o risco é nas NVDA e AMD (AMD −1,6% ontem) e no apetite por tecnológicas na abertura às 14:30. Para a cripto, não vi notícia chinesa direta, e o medo parece vir do mercado global. Não vi nada concreto que mude o plano.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Só tem 22 dias de bolsa, está sobrecomprada (RSI 75) e é muito volátil. O fim do lock-up (~maio de 2027) pode trazer vendas.\n\n🛠 O que faria: não fazer nada. Mantém a ANT com o stop em 132,49 $. Não compres a ETH só por estar barata. A tendência de fundo é negativa. Ao longo do dia o bot gere as entradas e saídas automáticas.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-22T14:30+00:00",
+   "motivos": [
+    "SOXL mexeu −14,2% em 24h"
+   ],
+   "texto": "📉 Terça, 22/12, 14:30. As chips estão a cair com força na abertura. A SOXL (chips ×3) está em −15,7% (37,3 $), a AMD −5,6% e a NVDA −4,7%. Os futuros do Nasdaq estão em −1,15%. A ANT está em −3,2% (143,5 $). A cripto está calma (BTC +1,1%, ETH ≈ 0%), com a DOT a ser a exceção (−5%).\n\n🔎 Leitura: as notícias das últimas 24h apontam para o Congresso americano a aprovar mais controlo sobre o acesso de chips (exportações para a China), com as bolsas asiáticas a cair por isso. Pesquisei a causa exata da SOXL e não encontrei notícia datada de hoje. Esta ligação é a explicação mais provável, mas não a posso confirmar. A SOXL é alavancada ×3, por isso uma queda de ~5% nos chips vira ~15% nela. Os ETFs alavancados também perdem valor com o tempo.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem pouco histórico, é volátil e o fim do lock-up (~maio de 2027) pode trazer vendas. O stop em 132,49 $ está a cerca de 8% do preço e parece razoável.\n\n🛠 O que faria: não fazer nada. Comprar a SOXL agora é apanhar uma faca a cair, ainda por cima com alavancagem ×3. Os primeiros 30 minutos são os mais voláteis. Com o futuro do Nasdaq abaixo de −1%, o bot também não abre compras em ações. Mantém a ANT com o stop. Não compres a DOT só por ter caído, porque a tendência continua negativa.\n\nHoje é o último dia do teste. Não vale a pena forçar trades.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2809,7 +2805,7 @@
   "RGTI:1h": 1797867036,
   "IONQ:1h": 1797607855,
   "ASTS:1h": 1797869461,
-  "SOXL:24h": 1797865443,
+  "SOXL:24h": 1797949814,
   "CRWV:24h": 1797625699,
   "CRWV:1h": 1797867036,
   "VKTX:1h": 1797867036,
@@ -3128,6 +3124,681 @@
    "d": "2026-12-22",
    "lvl": 0,
    "acc": 0
+  },
+  "LYNX": {
+   "d": "2026-12-22",
+   "lvl": 15,
+   "acc": 0
+  },
+  "MBX": {
+   "d": "2026-12-22",
+   "lvl": 10,
+   "acc": 0
+  },
+  "RBLX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 1797949882.409712
+  },
+  "PS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 1797949882.409712
+  },
+  "PRAX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 1797949882.409712
+  },
+  "ALAB": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SNDK": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "JMKE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VCYT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VGNT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 1797949882.409712
+  },
+  "ACMR": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AGX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FIVE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MGRT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PVH": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 1797949882.409712
+  },
+  "STEP": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CORZ": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MU": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RDDT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MAAS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AGLT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HUT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ETON": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "APLD": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CAKE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IBP": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IREN": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HSAI": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CIFR": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AVGO": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WULF": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NBIS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INTC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NOK": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GLXY": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ORCL": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RIOT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "XPEV": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWST": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TECK": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ONDS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "XE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NET": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BB": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "U": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PL": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VSNT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CHTR": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IQMX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SPXC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TEM": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CAI": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HL": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HAS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TM": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CDE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ELF": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BBWI": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KRMN": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RBRK": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RIVN": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VSEC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CLX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NOVT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SOFI": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GTX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWLO": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CSGP": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VST": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BMNR": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AAL": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MRCY": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CALX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SNAP": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CDNA": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NU": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MANH": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NAVN": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GOOGL": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TGT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "T": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PVLA": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HAWK": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AAPL": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "COCO": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CSCO": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PFE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ZGN": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BBY": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PBLS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SEZL": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ASO": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GM": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CORT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VIRT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GME": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NFLX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LB": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IPAR": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AMZN": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SPCX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KSS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SKYD": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HBAN": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALKS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SHAK": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BSP": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CAR": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CELH": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AGNC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TTC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CHWY": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GAP": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MSFT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SONO": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "M": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "F": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KBH": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NKE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BAC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RKT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LBTYK": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SSNC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BOOT": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALM": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MP": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WEGZY": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HPQ": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HMC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "STGW": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CENX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "JEF": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MAIR": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FOX": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LILAK": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -3141,7 +3812,7 @@
   "n": 0,
   "syms": [],
   "score_done": false,
-  "gap_done": false,
+  "gap_done": true,
   "cash_told": false
  },
  "premarket": {
