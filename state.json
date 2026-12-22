@@ -75,7 +75,7 @@
    "move": 1797955674
   },
   "RKLB": {
-   "move": 1797867036
+   "move": 1797956119
   },
   "ASTS": {
    "move": 1797954619,
@@ -2754,17 +2754,13 @@
   {
    "ts": 1797950459,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797956132,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-21T20:31+00:00",
-   "motivos": [
-    "ASTS mexeu +16,6% em 24h",
-    "VKTX mexeu −26,7% em 24h"
-   ],
-   "texto": "📊 Segunda, 21/12, 20:30. A ASTS está nos 32,72 $ (+16% em 24h, máximo 35,46 $). A VKTX caiu 27% para 28,28 $, com volume enorme. A ANT recua 6% (145,8 $). Cripto em medo extremo (BTC −4,8%, 41.686 €).\n\n🔎 Leitura: pesquisei as duas e não encontrei notícia datada de hoje. Para a VKTX só apareceram quedas antigas (agosto de 2025, por dados de um comprimido para obesidade). Não sei a causa de nenhuma das duas. Uma queda de 27% sem causa clara pode ser um ensaio clínico ou uma emissão de ações. Não é um sinal de compra por si só. A ASTS já estava a recuar desde o máximo e sobe sem razão confirmada, por isso o risco de devolver ganhos é alto. A MU e a NTRA (automáticas, 20 € cada) estão acima dos stops e não vi nada que justifique vender já.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 22 dias de bolsa, está sobrecomprada (RSI 72) e é muito volátil. Mantém o stop em 132,49 $.\n\n🛠 O que faria: não fazer nada. As ações fecham às 21:00 e é o último dia do teste. Não apanhes uma faca a cair na VKTX nem corras atrás da ASTS.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-21T21:16+00:00",
    "motivos": [
@@ -2792,6 +2788,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📉 Terça, 22/12, 14:40. Wall Street abriu vermelha, sobretudo nas chips. NVDA −4,4% (135,2 $), AMD −7,0% (469,8 $), SOXL −15,7% (37,3 $). TSLA −0,7%, COIN −1,2%, PLTR −1,3%, MSTR +0,9%. A ANT cai −4,4% (141,7 $), no mínimo do dia. Futuro do Nasdaq −1,28%. O petróleo sobe 2,8%.\n\n🔎 Leitura: a causa mais provável são os projetos de lei da Câmara dos Representantes dos EUA que apertam as exportações de chips para a China. Houve votos rápidos esta semana e as bolsas asiáticas já reagiram. Não encontrei notícia datada de hoje que o confirme. A pré-abertura da ASTS (+14%) desfez-se: está −6,8% (30,6 $). RKLB −6,2%. Nas duas não encontrei causa para o salto. O gap desfez-se logo na abertura, o que é mau sinal. O VKTX caiu 28% na pré-abertura sem causa que eu encontre. Dia de venda geral, sem pontos de apoio claros.\n\n🌏 A pressão das chips vem de Washington e de Pequim, e a Ásia fechou mista (Hang Seng +1%, Xangai −0,5%).\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 23 dias de bolsa, é muito volátil e o lock-up (~maio de 2027) pode trazer vendas. O stop em 132,49 $ continua razoável (~6,5% abaixo).\n\n🛠 O que faria: não fazer nada. Não há candidatas boas hoje. Tudo cai com o mercado, os primeiros 30 minutos são os mais voláteis, e o bot não compra ações com o Nasdaq em −1%. A SOXL (×3) a cair é uma faca a cair. Mantém a ANT com o stop. Último dia do teste: não vale a pena forçar trades.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-22T16:15+00:00",
+   "motivos": [
+    "RGTI mexeu −4,0% numa hora"
+   ],
+   "texto": "📉 Terça, 22/12, 16:15. A RGTI caiu 4,0% numa hora e 9,3% em 24h, para 11,61 $, perto do mínimo do dia. Não é só ela. Toda a quântica e o espaço estão a cair: IONQ −7,3%, RKLB −7,5%, ASTS −6,7%. O futuro do Nasdaq está em −1,52%, e a ANT está em −3,6% numa hora (138,06 $).\n\n🔎 Leitura: pesquisei e não encontrei notícia específica da Rigetti hoje. O mais provável é uma venda geral de tecnológicas de risco, com receio das restrições às exportações de chips para a China (a Nvidia caiu cerca de 5% por isso). A RGTI tinha subido 13% em 7 dias, por isso parte é devolução desse ganho. Sem causa própria, não a sugiro. Quântica é muito volátil e a tendência de fundo é negativa.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem pouco histórico e o lock-up (~maio de 2027) pode trazer vendas. O preço está a cerca de 4% do stop (132,49 $), que está bem colocado. O stop é automático, por isso não mexas nele.\n\n🛠 O que faria: não fazer nada. Não compres a RGTI, a RKLB nem a SOXL só porque caíram. Hoje é o último dia do teste e o bot não compra ações com o Nasdaq a −1%. Tens 227 € livres, e manter dinheiro é uma boa decisão num dia assim.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2802,7 +2805,7 @@
   "COIN:1h": 1797867930,
   "AMD:1h": 1796916921,
   "SOXL:1h": 1797867036,
-  "RGTI:1h": 1797867036,
+  "RGTI:1h": 1797956119,
   "IONQ:1h": 1797607855,
   "ASTS:1h": 1797869461,
   "SOXL:24h": 1797949814,
@@ -4406,6 +4409,21 @@
    "acc": 0
   },
   "CNQ": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WDS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VALE": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACI": {
    "d": "2026-12-22",
    "lvl": 0,
    "acc": 0
