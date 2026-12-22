@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427387,
- "last_summary": "2026-12-21",
+ "last_summary": "2026-12-22",
  "alerts": {
   "BTC": {
    "brk_dn": 1797884908,
@@ -2700,18 +2700,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797640450,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797646848,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797658315,
-   "kind": "evento"
-  },
-  {
    "ts": 1797663654,
    "kind": "agendado"
   },
@@ -2766,16 +2754,13 @@
   {
    "ts": 1797887777,
    "kind": "agendado"
+  },
+  {
+   "ts": 1797922829,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-21T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Segunda, 21/12, 14:40. Wall Street abriu há 10 minutos, com futuros do Nasdaq em +0,7%.\n\nASTS 34,12 $ (+21%), pré-abertura era +20%, por isso o salto manteve-se e até cresceu um pouco. OKLO 23,46 $ (+7,2%), tinha +16% na pré-abertura, desfez metade. RGTI quase sem variação, a quântica desfez tudo. VKTX 30,29 $ (−21,9%), pior do que na pré-abertura. ANT 142,89 $ (−7,9%). Nas habituais: TSLA +1,8%, NVDA +0,7%, PLTR +3,1%, COIN +0,7%, MSTR −0,8%, AMD −1,1%.\n\n🔎 Leitura: pesquisei ASTS, VKTX, OKLO e ANT e não encontrei a causa de nenhum movimento de hoje. Sem razão clara, não sugiro nenhum. Subir mais de 20% sem notícia confirmada tem alto risco de devolver. A queda da VKTX é uma faca a cair. O Hang Seng e a Ásia subiram, mas as cripto continuam em medo extremo (BTC −3,5%).\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Caiu quase 8%, tem pouco histórico e o lock-up (a pressão de vendas de pré-IPO) é um risco. A tua posição está perto do custo e o stop está em 132,49 $. Mantém-no.\n\n🛠 O que faria: não fazer nada. Hoje não há boas candidatas. Os primeiros 30 minutos são os mais voláteis. Só observaria a ASTS se segurar acima do máximo dos primeiros 30 minutos (35,40 $ por agora), com stop abaixo do mínimo (32,43 $).\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-21T16:11+00:00",
    "motivos": [
@@ -2804,6 +2789,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Fecho de segunda, 21/12 (último dia do teste). A carteira vale 248,15 €, contra 250 € no início (−0,7%). A VKTX fechou nos 28,03 $ (−27,7%) e a ASTS nos 32,83 $ (+16,7%). A ANT desceu 4,3% para 148,5 $. Cripto em medo extremo (BTC −4%, 41.979 €). Ásia positiva esta noite e futuros do Nasdaq a +0,2%.\n\n🔎 Leitura: pesquisei de novo a VKTX e a ASTS e não encontrei notícia datada de hoje para nenhuma. Só aparecem episódios antigos (a queda da VKTX em agosto de 2025, por abandonos num ensaio clínico). Por isso a causa continua desconhecida e não sugiro nenhuma das duas.\n\nTrades de hoje: o bot fechou tudo o que abriu (NTRA, MU, RIVN, AGLT, NKE, KOD, XE). Quase todos ganharam cerca de 0,4 € (vendas a +2%). Perderam o XE (−1,11 €) e a MU (−0,25 €). A disciplina dos stops e das saídas funcionou, mas as comissões (5,42 € no total) e os trades pequenos mantêm o saldo do teste ligeiramente negativo. Nos 67 trades fechados, 35 ganharam e 32 perderam, e uma semana é pouco para concluir seja o que for.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 22 dias de bolsa, está sobrecomprada (RSI 75) e é muito volátil. É a única posição aberta (20 €, stop 132,49 $).\n\n🛠 O que faria: não fazer nada. O mercado de ações está fechado e não vale a pena abrir risco novo. Mantém o stop da ANT.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-22T07:00+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Terça, 22/12, 07:00. Cripto em medo extremo (índice 12): BTC 41.934 € (−2,2% em 24h), ETH 1.360 € (−4,3%). Futuros do Nasdaq −0,6%, S&P quase igual. A carteira vale 248,18 €, com 227 € livres. A ANT está nos 148,5 $ (−4,3% ontem).\n\n🔎 Leitura: pesquisei a VKTX (−27,7% ontem) outra vez e só encontrei a queda de agosto de 2025. Continuo sem saber a causa, por isso não a sugiro. Na ASTS e na OKLO também não achei notícia de ontem. Não corras atrás da ASTS depois de +16%.\nHoje há poucos resultados relevantes (PAYX antes da abertura, KBH depois do fecho). Nada que mexa nos teus ativos.\n\n🌏 China e Ásia: noite fraca e sem pânico. Xangai −0,6% e Nikkei −0,7%. O Hang Seng está +0,1%, mas as notícias falam de uma queda forte em Hong Kong por Xi reforçar o poder, e de Pequim a prometer responder às restrições dos EUA aos chips. Para ti, o risco é nas NVDA e AMD (AMD −1,6% ontem) e no apetite por tecnológicas na abertura às 14:30. Para a cripto, não vi notícia chinesa direta, e o medo parece vir do mercado global. Não vi nada concreto que mude o plano.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Só tem 22 dias de bolsa, está sobrecomprada (RSI 75) e é muito volátil. O fim do lock-up (~maio de 2027) pode trazer vendas.\n\n🛠 O que faria: não fazer nada. Mantém a ANT com o stop em 132,49 $. Não compres a ETH só por estar barata. A tendência de fundo é negativa. Ao longo do dia o bot gere as entradas e saídas automáticas.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2846,12 +2838,12 @@
  },
  "slots_done": {
   "21:15": "2026-12-21",
-  "07:00": "2026-12-21",
+  "07:00": "2026-12-22",
   "14:40": "2026-12-21"
  },
  "day_start": {
-  "date": "2026-12-21",
-  "equity": 248.4613020147672
+  "date": "2026-12-22",
+  "equity": 248.1812478598581
  },
  "opinions": [
   {
