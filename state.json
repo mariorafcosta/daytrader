@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427390,
+ "tg_offset": 147427391,
  "last_summary": "2026-12-22",
  "alerts": {
   "BTC": {
@@ -2700,10 +2700,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797691251,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797714946,
    "kind": "agendado"
   },
@@ -2754,16 +2750,13 @@
   {
    "ts": 1797949831,
    "kind": "evento"
+  },
+  {
+   "ts": 1797950459,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-21T17:13+00:00",
-   "motivos": [
-    "Pedido do utilizador"
-   ],
-   "texto": "📊 Segunda, 21/12, 17:12. Não tenho os números da conta CFD neste contexto, por isso não consigo confirmar que lucra \"constantemente\". Escreve /cfd e vê o saldo.\n\n🔎 O que sei pela carteira normal, que o CFD copia:\n- 64 trades fechados: 33 ganhos e 31 perdas, quase 50/50.\n- As comissões já levaram 5,33 €.\n- A carteira vale 247,36 € contra 250 € iniciais, ou seja −1,1%.\n\nA mesma estratégia na conta real de teste está ligeiramente negativa. Se o CFD está positivo, o mais provável é:\n1. Os ganhos são pequenos e frequentes (vende a +2%, cerca de +0,4 € por trade de 20 €). Dá a sensação de lucro constante.\n2. As perdas são menos frequentes, mas maiores (o XE perdeu −1,11 €). Com ×5, uma queda de 5% até ao stop custa 25% da posição.\n3. Foi uma semana boa para o risco. O Nasdaq teve a melhor sequência de 3 dias em 2 anos, e isso favorece quem compra aceleração.\n4. Uma semana é pouco para concluir. Uma sequência de ganhos pequenos pode ser desfeita por um único dia mau.\n\n⚠️ Não leves isto para dinheiro real. A alavancagem multiplica os ganhos e as perdas, e com dinheiro real uma queda rápida pode liquidar a posição.\n\n🛠 O que faria: não fazer nada. É o último dia do teste e não vale a pena abrir risco novo. Mantém os stops como estão.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-21T20:31+00:00",
    "motivos": [
@@ -2792,6 +2785,13 @@
     "SOXL mexeu −14,2% em 24h"
    ],
    "texto": "📉 Terça, 22/12, 14:30. As chips estão a cair com força na abertura. A SOXL (chips ×3) está em −15,7% (37,3 $), a AMD −5,6% e a NVDA −4,7%. Os futuros do Nasdaq estão em −1,15%. A ANT está em −3,2% (143,5 $). A cripto está calma (BTC +1,1%, ETH ≈ 0%), com a DOT a ser a exceção (−5%).\n\n🔎 Leitura: as notícias das últimas 24h apontam para o Congresso americano a aprovar mais controlo sobre o acesso de chips (exportações para a China), com as bolsas asiáticas a cair por isso. Pesquisei a causa exata da SOXL e não encontrei notícia datada de hoje. Esta ligação é a explicação mais provável, mas não a posso confirmar. A SOXL é alavancada ×3, por isso uma queda de ~5% nos chips vira ~15% nela. Os ETFs alavancados também perdem valor com o tempo.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem pouco histórico, é volátil e o fim do lock-up (~maio de 2027) pode trazer vendas. O stop em 132,49 $ está a cerca de 8% do preço e parece razoável.\n\n🛠 O que faria: não fazer nada. Comprar a SOXL agora é apanhar uma faca a cair, ainda por cima com alavancagem ×3. Os primeiros 30 minutos são os mais voláteis. Com o futuro do Nasdaq abaixo de −1%, o bot também não abre compras em ações. Mantém a ANT com o stop. Não compres a DOT só por ter caído, porque a tendência continua negativa.\n\nHoje é o último dia do teste. Não vale a pena forçar trades.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-22T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📉 Terça, 22/12, 14:40. Wall Street abriu vermelha, sobretudo nas chips. NVDA −4,4% (135,2 $), AMD −7,0% (469,8 $), SOXL −15,7% (37,3 $). TSLA −0,7%, COIN −1,2%, PLTR −1,3%, MSTR +0,9%. A ANT cai −4,4% (141,7 $), no mínimo do dia. Futuro do Nasdaq −1,28%. O petróleo sobe 2,8%.\n\n🔎 Leitura: a causa mais provável são os projetos de lei da Câmara dos Representantes dos EUA que apertam as exportações de chips para a China. Houve votos rápidos esta semana e as bolsas asiáticas já reagiram. Não encontrei notícia datada de hoje que o confirme. A pré-abertura da ASTS (+14%) desfez-se: está −6,8% (30,6 $). RKLB −6,2%. Nas duas não encontrei causa para o salto. O gap desfez-se logo na abertura, o que é mau sinal. O VKTX caiu 28% na pré-abertura sem causa que eu encontre. Dia de venda geral, sem pontos de apoio claros.\n\n🌏 A pressão das chips vem de Washington e de Pequim, e a Ásia fechou mista (Hang Seng +1%, Xangai −0,5%).\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 23 dias de bolsa, é muito volátil e o lock-up (~maio de 2027) pode trazer vendas. O stop em 132,49 $ continua razoável (~6,5% abaixo).\n\n🛠 O que faria: não fazer nada. Não há candidatas boas hoje. Tudo cai com o mercado, os primeiros 30 minutos são os mais voláteis, e o bot não compra ações com o Nasdaq em −1%. A SOXL (×3) a cair é uma faca a cair. Mantém a ANT com o stop. Último dia do teste: não vale a pena forçar trades.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2835,7 +2835,7 @@
  "slots_done": {
   "21:15": "2026-12-21",
   "07:00": "2026-12-22",
-  "14:40": "2026-12-21"
+  "14:40": "2026-12-22"
  },
  "day_start": {
   "date": "2026-12-22",
@@ -3752,8 +3752,8 @@
   },
   "MP": {
    "d": "2026-12-22",
-   "lvl": 0,
-   "acc": 0
+   "lvl": 10,
+   "acc": 1797950446.403658
   },
   "WEGZY": {
    "d": "2026-12-22",
@@ -4043,7 +4043,7 @@
   "LEGN": {
    "d": "2026-12-22",
    "lvl": 10,
-   "acc": 0
+   "acc": 1797950510.4691699
   },
   "MKSI": {
    "d": "2026-12-22",
@@ -4081,6 +4081,36 @@
    "acc": 0
   },
   "CNC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QBTS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LSCC": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "USAR": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NLST": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CDNS": {
+   "d": "2026-12-22",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FLY": {
    "d": "2026-12-22",
    "lvl": 0,
    "acc": 0
