@@ -111,10 +111,10 @@
     "qty": 0.47162438813792956,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 43.2535,
+    "stop": 43.358,
     "auto": "acel",
     "entry": 45.18000030517578,
-    "peak": 45.53,
+    "peak": 45.64,
     "opened": 1798037351,
     "trail_after_half": false,
     "noticia": true
@@ -5022,6 +5022,11 @@
    "acc": 0
   },
   "EMBJ": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DELL": {
    "d": "2026-12-23",
    "lvl": 0,
    "acc": 0
