@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427397,
+ "tg_offset": 147427398,
  "last_summary": "2026-12-23",
  "alerts": {
   "BTC": {
@@ -3168,7 +3168,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-22",
-  "pre": "2026-12-22"
+  "pre": "2026-12-23"
  },
  "auto": {
   "on": true,
@@ -3180,54 +3180,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-22",
+  "dia": "2026-12-23",
   "saltos": [
    {
-    "sym": "VKTX",
-    "chg": -28.0,
-    "price": 27.92,
+    "sym": "MP",
+    "chg": 20.99,
+    "price": 43.35,
     "resultados": false
    },
    {
     "sym": "SOXL",
-    "chg": -18.05,
-    "price": 37.0999,
+    "chg": -17.31,
+    "price": 36.5802,
     "resultados": false
    },
    {
-    "sym": "LYNX",
-    "chg": 17.13,
-    "price": 17.71,
+    "sym": "AXTI",
+    "chg": -16.63,
+    "price": 33.93,
     "resultados": false
    },
    {
-    "sym": "ASTS",
-    "chg": 14.06,
-    "price": 32.0741,
+    "sym": "COHR",
+    "chg": -14.14,
+    "price": 244.3,
     "resultados": false
    },
    {
-    "sym": "COCO",
-    "chg": -12.67,
-    "price": 55.0001,
+    "sym": "CDNS",
+    "chg": -14.09,
+    "price": 276.9901,
     "resultados": false
    },
    {
-    "sym": "AGLT",
-    "chg": 11.79,
-    "price": 15.08,
+    "sym": "LEGN",
+    "chg": -11.77,
+    "price": 17.2305,
     "resultados": false
    },
    {
-    "sym": "HAWK",
-    "chg": 11.17,
-    "price": 22.6892,
+    "sym": "RGTI",
+    "chg": -11.69,
+    "price": 11.2863,
     "resultados": false
    },
    {
-    "sym": "MBX",
-    "chg": -10.58,
-    "price": 70.57,
+    "sym": "CAMT",
+    "chg": -10.94,
+    "price": 79.74,
     "resultados": false
    }
   ]
