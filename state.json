@@ -99,7 +99,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 139.23001732613938,
+  "cash": 119.23001732613938,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -140,6 +140,18 @@
     "entry": 44.29410171508789,
     "peak": 44.408,
     "opened": 1798037549,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "SA": {
+    "qty": 0.8969262736842104,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 22.591,
+    "auto": "acel",
+    "entry": 23.75,
+    "peak": 23.78,
+    "opened": 1798037993,
     "trail_after_half": false,
     "noticia": true
    }
@@ -1665,11 +1677,22 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-23T14:59+00:00",
+    "side": "compra",
+    "sym": "SA",
+    "qty": 0.8969262736842104,
+    "price": 23.75,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 127.2534195819635,
+   "cash": 126.56645360768653,
    "positions": {
     "USAR": {
      "amount": 20.0,
@@ -1682,12 +1705,6 @@
      "entry": 9.329899787902832,
      "kind": "stock",
      "opened": 1798037101
-    },
-    "AGLT": {
-     "amount": 20.0,
-     "entry": 17.200000762939453,
-     "kind": "stock",
-     "opened": 1798037102
     },
     "POWI": {
      "amount": 20.0,
@@ -1706,6 +1723,12 @@
      "entry": 44.29410171508789,
      "kind": "stock",
      "opened": 1798037550
+    },
+    "SA": {
+     "amount": 20.0,
+     "entry": 23.75,
+     "kind": "stock",
+     "opened": 1798037993
     }
    },
    "trades": [
@@ -2032,11 +2055,17 @@
      "sym": "AGLT",
      "pnl": 0.2361509421575795,
      "why": "2 h"
+    },
+    {
+     "t": "2026-12-23T14:59+00:00",
+     "sym": "AGLT",
+     "pnl": -0.6869659742769673,
+     "why": "stop −3%"
     }
    ]
   },
   "cfd": {
-   "cash": 205.26836161648444,
+   "cash": 185.26836161648444,
    "positions": {
     "POWI": {
      "margin": 20.0,
@@ -2058,6 +2087,13 @@
      "entry": 44.29410171508789,
      "kind": "stock",
      "opened": 1798037550
+    },
+    "SA": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 23.75,
+     "kind": "stock",
+     "opened": 1798037993
     }
    },
    "trades": [
@@ -4291,6 +4327,26 @@
    "d": "2026-12-23",
    "lvl": 0,
    "acc": 0
+  },
+  "MRNA": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PVLA": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SIMO": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TEM": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4301,14 +4357,15 @@
  "auto": {
   "on": true,
   "day": "2026-12-23",
-  "n": 6,
+  "n": 7,
   "syms": [
    "USAR",
    "ALM",
    "AGLT",
    "POWI",
    "IREN",
-   "MP"
+   "MP",
+   "SA"
   ],
   "score_done": false,
   "gap_done": true,
@@ -4368,11 +4425,11 @@
   ]
  },
  "undo": {
-  "ts": 1798037549,
-  "n": 143,
+  "ts": 1798037993,
+  "n": 144,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 159.23001732613938,
+   "cash": 139.23001732613938,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -4401,6 +4458,18 @@
      "entry": 12.390000343322754,
      "peak": 12.390000343322754,
      "opened": 1798037352,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "MP": {
+     "qty": 0.4810119671699436,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 42.1876,
+     "auto": "acel",
+     "entry": 44.29410171508789,
+     "peak": 44.408,
+     "opened": 1798037549,
      "trail_after_half": false,
      "noticia": true
     }
@@ -5915,11 +5984,22 @@
      "pnl": 0.30739260274906854,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-23T14:52+00:00",
+     "side": "compra",
+     "sym": "MP",
+     "qty": 0.4810119671699436,
+     "price": 44.29410171508789,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 147.2534195819635,
+    "cash": 146.56645360768653,
     "positions": {
      "USAR": {
       "amount": 20.0,
@@ -5933,12 +6013,6 @@
       "kind": "stock",
       "opened": 1798037101
      },
-     "AGLT": {
-      "amount": 20.0,
-      "entry": 17.200000762939453,
-      "kind": "stock",
-      "opened": 1798037102
-     },
      "POWI": {
       "amount": 20.0,
       "entry": 45.18000030517578,
@@ -5950,6 +6024,12 @@
       "entry": 12.390000343322754,
       "kind": "stock",
       "opened": 1798037352
+     },
+     "MP": {
+      "amount": 20.0,
+      "entry": 44.29410171508789,
+      "kind": "stock",
+      "opened": 1798037550
      }
     },
     "trades": [
@@ -6276,11 +6356,17 @@
       "sym": "AGLT",
       "pnl": 0.2361509421575795,
       "why": "2 h"
+     },
+     {
+      "t": "2026-12-23T14:59+00:00",
+      "sym": "AGLT",
+      "pnl": -0.6869659742769673,
+      "why": "stop −3%"
      }
     ]
    },
    "cfd": {
-    "cash": 225.26836161648444,
+    "cash": 205.26836161648444,
     "positions": {
      "POWI": {
       "margin": 20.0,
@@ -6295,6 +6381,13 @@
       "entry": 12.390000343322754,
       "kind": "stock",
       "opened": 1798037352
+     },
+     "MP": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 44.29410171508789,
+      "kind": "stock",
+      "opened": 1798037550
      }
     },
     "trades": [
