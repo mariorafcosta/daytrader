@@ -111,10 +111,10 @@
     "qty": 0.47162438813792956,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 43.567,
+    "stop": 43.59075,
     "auto": "acel",
     "entry": 45.18000030517578,
-    "peak": 45.86,
+    "peak": 45.885,
     "opened": 1798037351,
     "trail_after_half": false,
     "noticia": true
@@ -5052,6 +5052,11 @@
    "acc": 0
   },
   "LINE": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CAVA": {
    "d": "2026-12-23",
    "lvl": 0,
    "acc": 0
