@@ -99,7 +99,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 177.43657427020835,
+  "cash": 117.43657427020835,
   "positions": {
    "ANT": {
     "qty": 0.14923592455099538,
@@ -112,6 +112,42 @@
     "cost": 50.0,
     "kind": "crypto",
     "stop": 42000.37142857
+   },
+   "USAR": {
+    "qty": 3.319312577376409,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 6.09900007,
+    "auto": "acel",
+    "entry": 6.420000076293945,
+    "peak": 6.420000076293945,
+    "opened": 1798037100,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "ALM": {
+    "qty": 2.2840531500274603,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 8.8634048,
+    "auto": "acel",
+    "entry": 9.329899787902832,
+    "peak": 9.329899787902832,
+    "opened": 1798037101,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "AGLT": {
+    "qty": 1.2389526776019835,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 16.34000072,
+    "auto": "acel",
+    "entry": 17.200000762939453,
+    "peak": 17.200000762939453,
+    "opened": 1798037102,
+    "trail_after_half": false,
+    "noticia": true
    }
   },
   "trades": [
@@ -1522,12 +1558,64 @@
     "price": 44140.5,
     "eur": 50.0,
     "fee": 0.4
+   },
+   {
+    "t": "2026-12-23T14:45+00:00",
+    "side": "compra",
+    "sym": "USAR",
+    "qty": 3.319312577376409,
+    "price": 6.420000076293945,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-23T14:45+00:00",
+    "side": "compra",
+    "sym": "ALM",
+    "qty": 2.2840531500274603,
+    "price": 9.329899787902832,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-23T14:45+00:00",
+    "side": "compra",
+    "sym": "AGLT",
+    "qty": 1.2389526776019835,
+    "price": 17.200000762939453,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 247.2534195819635,
-   "positions": {},
+   "cash": 187.2534195819635,
+   "positions": {
+    "USAR": {
+     "amount": 20.0,
+     "entry": 6.420000076293945,
+     "kind": "stock",
+     "opened": 1798037101
+    },
+    "ALM": {
+     "amount": 20.0,
+     "entry": 9.329899787902832,
+     "kind": "stock",
+     "opened": 1798037101
+    },
+    "AGLT": {
+     "amount": 20.0,
+     "entry": 17.200000762939453,
+     "kind": "stock",
+     "opened": 1798037102
+    }
+   },
    "trades": [
     {
      "t": "2026-12-11T15:29+00:00",
@@ -1856,8 +1944,30 @@
    ]
   },
   "cfd": {
-   "cash": 258.6370579088749,
-   "positions": {},
+   "cash": 198.6370579088749,
+   "positions": {
+    "USAR": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 6.420000076293945,
+     "kind": "stock",
+     "opened": 1798037101
+    },
+    "ALM": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 9.329899787902832,
+     "kind": "stock",
+     "opened": 1798037101
+    },
+    "AGLT": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 17.200000762939453,
+     "kind": "stock",
+     "opened": 1798037102
+    }
+   },
    "trades": [
     {
      "t": "2026-12-11T16:30+00:00",
@@ -2715,10 +2825,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797777637,
-   "kind": "agendado"
-  },
-  {
    "ts": 1797801334,
    "kind": "agendado"
   },
@@ -2781,16 +2887,13 @@
   {
    "ts": 1798009228,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798036865,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-22T16:15+00:00",
-   "motivos": [
-    "RGTI mexeu −4,0% numa hora"
-   ],
-   "texto": "📉 Terça, 22/12, 16:15. A RGTI caiu 4,0% numa hora e 9,3% em 24h, para 11,61 $, perto do mínimo do dia. Não é só ela. Toda a quântica e o espaço estão a cair: IONQ −7,3%, RKLB −7,5%, ASTS −6,7%. O futuro do Nasdaq está em −1,52%, e a ANT está em −3,6% numa hora (138,06 $).\n\n🔎 Leitura: pesquisei e não encontrei notícia específica da Rigetti hoje. O mais provável é uma venda geral de tecnológicas de risco, com receio das restrições às exportações de chips para a China (a Nvidia caiu cerca de 5% por isso). A RGTI tinha subido 13% em 7 dias, por isso parte é devolução desse ganho. Sem causa própria, não a sugiro. Quântica é muito volátil e a tendência de fundo é negativa.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem pouco histórico e o lock-up (~maio de 2027) pode trazer vendas. O preço está a cerca de 4% do stop (132,49 $), que está bem colocado. O stop é automático, por isso não mexas nele.\n\n🛠 O que faria: não fazer nada. Não compres a RGTI, a RKLB nem a SOXL só porque caíram. Hoje é o último dia do teste e o bot não compra ações com o Nasdaq a −1%. Tens 227 € livres, e manter dinheiro é uma boa decisão num dia assim.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-22T19:07+00:00",
    "motivos": [
@@ -2819,6 +2922,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Quarta, 23/12, 07:00. Cripto a subir: BTC 44 265 € (+5,8% em 24h), DOGE +5,3%, SOL +3,8%. As ações fecharam em queda: ANT −7,0% (137,85 $), AMD −5,8%, NVDA −4,6%. Futuro do Nasdaq −0,52% e petróleo −1%.\n\n🔎 Leitura: a queda dos chips liga-se às restrições dos EUA à exportação de chips para a China. O Senado aprovou projetos de lei nesse sentido e há investigações à Nvidia. Não encontrei notícia específica sobre a ANT, por isso o −7% parece arrastamento do setor. O bitcoin ressalta com medo extremo (10), mas a tendência de fundo continua negativa. Depois de +5% num dia, o risco de devolver parte é alto.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 23 dias de bolsa e é muito volátil. Está a cerca de 4% do stop (132,49 $), que é automático e está bem colocado.\n\n🌏 China e Ásia: Hong Kong subiu 2,9% (rali em curso), mas Xangai caiu 1,0% e o Nikkei 1,3%. Notícias apontam que os chips pesam na Ásia por causa das restrições dos EUA. Para hoje: o Hang Seng forte é neutro a positivo para cripto, mas a pressão sobre NVDA e AMD pode continuar na abertura às 14:30. Não encontrei nenhum estímulo novo de Pequim.\n\n🛠 O que faria: não fazer nada. Mantém a ANT com o stop e os 227 € livres. Nada de comprar cripto depois de +5%, nem chips a cair, e o teste acaba hoje.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-23T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Quarta, 23/12, 14:41. A abertura foi calma. NVDA +0,6%, AMD +0,1%, PLTR +0,1%, COIN −0,5%, TSLA −1,0%, MSTR −3,5%. A ANT sobe 5,8% (145,45 $), já no máximo do dia. O futuro do Nasdaq está em −0,37%. O SOXL já recuperou: caía 17% na pré-abertura e agora cai 1,9%.\n\n🔎 Leitura: a pré-abertura assustou, mas a abertura mostra um dia sem pânico nos chips. Não encontrei notícia de hoje sobre a ANT. Há subidas recentes ligadas a recomendações de analistas, e a ANT já está nos máximos desde a entrada em bolsa. Com RSI 72, o risco de devolver parte é alto. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 23 dias de bolsa. No radar, MP (+21% na pré-abertura, +4,9% agora) e USAR (+14%) são terras raras, mas não encontrei a causa, por isso não sugiro. Os primeiros 30 minutos são os mais voláteis.\n\n🛠 O que faria: não fazer nada. Hoje não vejo boas candidatas. Mantém a ANT e o BTC com os stops automáticos. Se a ANT ganhar força, sobe o stop com /stop ANT 138. O BTC está a 3% do stop (42 000 €), com medo extremo (10) e tendência de fundo negativa. O teste acaba hoje, por isso não vale a pena arriscar.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -2863,7 +2973,7 @@
  "slots_done": {
   "21:15": "2026-12-22",
   "07:00": "2026-12-23",
-  "14:40": "2026-12-22"
+  "14:40": "2026-12-23"
  },
  "day_start": {
   "date": "2026-12-23",
@@ -3166,8 +3276,8 @@
   },
   "USAR": {
    "d": "2026-12-23",
-   "lvl": 10,
-   "acc": 0
+   "lvl": 15,
+   "acc": 1798036852.5485904
   },
   "FPS": {
    "d": "2026-12-23",
@@ -3776,8 +3886,8 @@
   },
   "ALM": {
    "d": "2026-12-23",
-   "lvl": 0,
-   "acc": 0
+   "lvl": 10,
+   "acc": 1798037100.4901469
   },
   "DPC": {
    "d": "2026-12-23",
@@ -3822,7 +3932,7 @@
   "AGLT": {
    "d": "2026-12-23",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798037039.0980823
   },
   "ALGM": {
    "d": "2026-12-23",
@@ -4013,6 +4123,16 @@
    "d": "2026-12-23",
    "lvl": 0,
    "acc": 0
+  },
+  "WTTR": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "XE": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4023,8 +4143,12 @@
  "auto": {
   "on": true,
   "day": "2026-12-23",
-  "n": 0,
-  "syms": [],
+  "n": 3,
+  "syms": [
+   "USAR",
+   "ALM",
+   "AGLT"
+  ],
   "score_done": false,
   "gap_done": true,
   "cash_told": false
@@ -4083,17 +4207,47 @@
   ]
  },
  "undo": {
-  "ts": 1798020244,
-  "n": 133,
+  "ts": 1798037102,
+  "n": 136,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 227.43657427020835,
+   "cash": 137.43657427020835,
    "positions": {
     "ANT": {
      "qty": 0.14923592455099538,
      "cost": 20.0,
      "kind": "stock",
      "stop": 132.48814501
+    },
+    "BTC": {
+     "qty": 0.0011236845980448795,
+     "cost": 50.0,
+     "kind": "crypto",
+     "stop": 42000.37142857
+    },
+    "USAR": {
+     "qty": 3.319312577376409,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 6.09900007,
+     "auto": "acel",
+     "entry": 6.420000076293945,
+     "peak": 6.420000076293945,
+     "opened": 1798037100,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "ALM": {
+     "qty": 2.2840531500274603,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 8.8634048,
+     "auto": "acel",
+     "entry": 9.329899787902832,
+     "peak": 9.329899787902832,
+     "opened": 1798037101,
+     "trail_after_half": false,
+     "noticia": true
     }
    },
    "trades": [
@@ -5495,12 +5649,56 @@
      "pnl": 0.10793499172087806,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-23T10:04+00:00",
+     "side": "compra",
+     "sym": "BTC",
+     "qty": 0.0011236845980448795,
+     "price": 44140.5,
+     "eur": 50.0,
+     "fee": 0.4
+    },
+    {
+     "t": "2026-12-23T14:45+00:00",
+     "side": "compra",
+     "sym": "USAR",
+     "qty": 3.319312577376409,
+     "price": 6.420000076293945,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-23T14:45+00:00",
+     "side": "compra",
+     "sym": "ALM",
+     "qty": 2.2840531500274603,
+     "price": 9.329899787902832,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 247.2534195819635,
-    "positions": {},
+    "cash": 207.2534195819635,
+    "positions": {
+     "USAR": {
+      "amount": 20.0,
+      "entry": 6.420000076293945,
+      "kind": "stock",
+      "opened": 1798037101
+     },
+     "ALM": {
+      "amount": 20.0,
+      "entry": 9.329899787902832,
+      "kind": "stock",
+      "opened": 1798037101
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T15:29+00:00",
@@ -5829,8 +6027,23 @@
     ]
    },
    "cfd": {
-    "cash": 258.6370579088749,
-    "positions": {},
+    "cash": 218.6370579088749,
+    "positions": {
+     "USAR": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 6.420000076293945,
+      "kind": "stock",
+      "opened": 1798037101
+     },
+     "ALM": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 9.329899787902832,
+      "kind": "stock",
+      "opened": 1798037101
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T16:30+00:00",
