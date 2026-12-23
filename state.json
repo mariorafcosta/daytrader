@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427398,
+ "tg_offset": 147427401,
  "last_summary": "2026-12-23",
  "alerts": {
   "BTC": {
@@ -99,40 +99,22 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 117.43657427020835,
+  "cash": 118.51694595392429,
   "positions": {
-   "ANT": {
-    "qty": 0.14923592455099538,
-    "cost": 20.0,
-    "kind": "stock",
-    "stop": 132.48814501
-   },
    "BTC": {
     "qty": 0.0011236845980448795,
     "cost": 50.0,
     "kind": "crypto",
     "stop": 42000.37142857
    },
-   "USAR": {
-    "qty": 3.319312577376409,
-    "cost": 20.0,
-    "kind": "stock",
-    "stop": 6.09900007,
-    "auto": "acel",
-    "entry": 6.420000076293945,
-    "peak": 6.420000076293945,
-    "opened": 1798037100,
-    "trail_after_half": false,
-    "noticia": true
-   },
    "ALM": {
     "qty": 2.2840531500274603,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 8.8634048,
+    "stop": 8.968,
     "auto": "acel",
     "entry": 9.329899787902832,
-    "peak": 9.329899787902832,
+    "peak": 9.44,
     "opened": 1798037101,
     "trail_after_half": false,
     "noticia": true
@@ -141,11 +123,35 @@
     "qty": 1.2389526776019835,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 16.34000072,
+    "stop": 16.606,
     "auto": "acel",
     "entry": 17.200000762939453,
-    "peak": 17.200000762939453,
+    "peak": 17.48,
     "opened": 1798037102,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "POWI": {
+    "qty": 0.47162438813792956,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 42.9305,
+    "auto": "acel",
+    "entry": 45.18000030517578,
+    "peak": 45.19,
+    "opened": 1798037351,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "IREN": {
+    "qty": 1.7197731565425942,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 11.77050033,
+    "auto": "acel",
+    "entry": 12.390000343322754,
+    "peak": 12.390000343322754,
+    "opened": 1798037352,
     "trail_after_half": false,
     "noticia": true
    }
@@ -1591,11 +1597,56 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-23T14:49+00:00",
+    "side": "venda",
+    "sym": "USAR",
+    "qty": 3.319312577376409,
+    "price": 6.6178998947143555,
+    "eur": 20.58751486067795,
+    "fee": 0.030881272291016924,
+    "pnl": 0.5566335883869336,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-23T14:49+00:00",
+    "side": "compra",
+    "sym": "POWI",
+    "qty": 0.47162438813792956,
+    "price": 45.18000030517578,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-23T14:49+00:00",
+    "side": "compra",
+    "sym": "IREN",
+    "qty": 1.7197731565425942,
+    "price": 12.390000343322754,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-23T14:49+00:00",
+    "side": "venda",
+    "sym": "ANT",
+    "qty": 0.14923592455099538,
+    "price": 146.96009826660156,
+    "eur": 20.554569950254375,
+    "fee": 0.030831854925381565,
+    "pnl": 0.5237380953289943,
+    "auto": false
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 187.2534195819635,
+   "cash": 147.2534195819635,
    "positions": {
     "USAR": {
      "amount": 20.0,
@@ -1614,6 +1665,18 @@
      "entry": 17.200000762939453,
      "kind": "stock",
      "opened": 1798037102
+    },
+    "POWI": {
+     "amount": 20.0,
+     "entry": 45.18000030517578,
+     "kind": "stock",
+     "opened": 1798037351
+    },
+    "IREN": {
+     "amount": 20.0,
+     "entry": 12.390000343322754,
+     "kind": "stock",
+     "opened": 1798037352
     }
    },
    "trades": [
@@ -1944,15 +2007,8 @@
    ]
   },
   "cfd": {
-   "cash": 198.6370579088749,
+   "cash": 181.51960956103395,
    "positions": {
-    "USAR": {
-     "margin": 20.0,
-     "lev": 5,
-     "entry": 6.420000076293945,
-     "kind": "stock",
-     "opened": 1798037101
-    },
     "ALM": {
      "margin": 20.0,
      "lev": 5,
@@ -1966,6 +2022,20 @@
      "entry": 17.200000762939453,
      "kind": "stock",
      "opened": 1798037102
+    },
+    "POWI": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 45.18000030517578,
+     "kind": "stock",
+     "opened": 1798037351
+    },
+    "IREN": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 12.390000343322754,
+     "kind": "stock",
+     "opened": 1798037352
     }
    },
    "trades": [
@@ -2351,6 +2421,13 @@
      "t": "2026-12-21T20:50+00:00",
      "sym": "NTRA",
      "pnl": 0.4820119111223155,
+     "margin": 20.0,
+     "forced": false
+    },
+    {
+     "t": "2026-12-23T14:49+00:00",
+     "sym": "USAR",
+     "pnl": 2.8825516521590266,
      "margin": 20.0,
      "forced": false
     }
@@ -3931,7 +4008,7 @@
   },
   "AGLT": {
    "d": "2026-12-23",
-   "lvl": 0,
+   "lvl": 10,
    "acc": 1798037039.0980823
   },
   "ALGM": {
@@ -4133,6 +4210,26 @@
    "d": "2026-12-23",
    "lvl": 0,
    "acc": 0
+  },
+  "KCDMY": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IONS": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "UEC": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BTU": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4143,11 +4240,13 @@
  "auto": {
   "on": true,
   "day": "2026-12-23",
-  "n": 3,
+  "n": 5,
   "syms": [
    "USAR",
    "ALM",
-   "AGLT"
+   "AGLT",
+   "POWI",
+   "IREN"
   ],
   "score_done": false,
   "gap_done": true,
@@ -4207,11 +4306,11 @@
   ]
  },
  "undo": {
-  "ts": 1798037102,
-  "n": 136,
+  "ts": 1798037376,
+  "n": 140,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 137.43657427020835,
+   "cash": 97.9932078585953,
    "positions": {
     "ANT": {
      "qty": 0.14923592455099538,
@@ -4225,27 +4324,51 @@
      "kind": "crypto",
      "stop": 42000.37142857
     },
-    "USAR": {
-     "qty": 3.319312577376409,
-     "cost": 20.0,
-     "kind": "stock",
-     "stop": 6.09900007,
-     "auto": "acel",
-     "entry": 6.420000076293945,
-     "peak": 6.420000076293945,
-     "opened": 1798037100,
-     "trail_after_half": false,
-     "noticia": true
-    },
     "ALM": {
      "qty": 2.2840531500274603,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 8.8634048,
+     "stop": 8.968,
      "auto": "acel",
      "entry": 9.329899787902832,
-     "peak": 9.329899787902832,
+     "peak": 9.44,
      "opened": 1798037101,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "AGLT": {
+     "qty": 1.2389526776019835,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 16.5965,
+     "auto": "acel",
+     "entry": 17.200000762939453,
+     "peak": 17.47,
+     "opened": 1798037102,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "POWI": {
+     "qty": 0.47162438813792956,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 42.92100029,
+     "auto": "acel",
+     "entry": 45.18000030517578,
+     "peak": 45.18000030517578,
+     "opened": 1798037351,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "IREN": {
+     "qty": 1.7197731565425942,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 11.77050033,
+     "auto": "acel",
+     "entry": 12.390000343322754,
+     "peak": 12.390000343322754,
+     "opened": 1798037352,
      "trail_after_half": false,
      "noticia": true
     }
@@ -5680,11 +5803,56 @@
      "fee": 0.03,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-23T14:45+00:00",
+     "side": "compra",
+     "sym": "AGLT",
+     "qty": 1.2389526776019835,
+     "price": 17.200000762939453,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-23T14:49+00:00",
+     "side": "venda",
+     "sym": "USAR",
+     "qty": 3.319312577376409,
+     "price": 6.6178998947143555,
+     "eur": 20.58751486067795,
+     "fee": 0.030881272291016924,
+     "pnl": 0.5566335883869336,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-23T14:49+00:00",
+     "side": "compra",
+     "sym": "POWI",
+     "qty": 0.47162438813792956,
+     "price": 45.18000030517578,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-23T14:49+00:00",
+     "side": "compra",
+     "sym": "IREN",
+     "qty": 1.7197731565425942,
+     "price": 12.390000343322754,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 207.2534195819635,
+    "cash": 147.2534195819635,
     "positions": {
      "USAR": {
       "amount": 20.0,
@@ -5697,6 +5865,24 @@
       "entry": 9.329899787902832,
       "kind": "stock",
       "opened": 1798037101
+     },
+     "AGLT": {
+      "amount": 20.0,
+      "entry": 17.200000762939453,
+      "kind": "stock",
+      "opened": 1798037102
+     },
+     "POWI": {
+      "amount": 20.0,
+      "entry": 45.18000030517578,
+      "kind": "stock",
+      "opened": 1798037351
+     },
+     "IREN": {
+      "amount": 20.0,
+      "entry": 12.390000343322754,
+      "kind": "stock",
+      "opened": 1798037352
      }
     },
     "trades": [
@@ -6027,21 +6213,35 @@
     ]
    },
    "cfd": {
-    "cash": 218.6370579088749,
+    "cash": 181.51960956103395,
     "positions": {
-     "USAR": {
-      "margin": 20.0,
-      "lev": 5,
-      "entry": 6.420000076293945,
-      "kind": "stock",
-      "opened": 1798037101
-     },
      "ALM": {
       "margin": 20.0,
       "lev": 5,
       "entry": 9.329899787902832,
       "kind": "stock",
       "opened": 1798037101
+     },
+     "AGLT": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 17.200000762939453,
+      "kind": "stock",
+      "opened": 1798037102
+     },
+     "POWI": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 45.18000030517578,
+      "kind": "stock",
+      "opened": 1798037351
+     },
+     "IREN": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 12.390000343322754,
+      "kind": "stock",
+      "opened": 1798037352
      }
     },
     "trades": [
@@ -6427,6 +6627,13 @@
       "t": "2026-12-21T20:50+00:00",
       "sym": "NTRA",
       "pnl": 0.4820119111223155,
+      "margin": 20.0,
+      "forced": false
+     },
+     {
+      "t": "2026-12-23T14:49+00:00",
+      "sym": "USAR",
+      "pnl": 2.8825516521590266,
       "margin": 20.0,
       "forced": false
      }
