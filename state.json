@@ -99,7 +99,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 119.23001732613938,
+  "cash": 99.23001732613938,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -111,10 +111,10 @@
     "qty": 0.47162438813792956,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 42.9305,
+    "stop": 43.03975,
     "auto": "acel",
     "entry": 45.18000030517578,
-    "peak": 45.19,
+    "peak": 45.305,
     "opened": 1798037351,
     "trail_after_half": false,
     "noticia": true
@@ -147,11 +147,23 @@
     "qty": 0.8969262736842104,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 22.591,
+    "stop": 22.99,
     "auto": "acel",
     "entry": 23.75,
-    "peak": 23.78,
+    "peak": 24.2,
     "opened": 1798037993,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "SPCX": {
+    "qty": 0.13391572710649444,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 151.1450058,
+    "auto": "acel",
+    "entry": 159.10000610351562,
+    "peak": 159.10000610351562,
+    "opened": 1798038257,
     "trail_after_half": false,
     "noticia": true
    }
@@ -1688,11 +1700,22 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-23T15:04+00:00",
+    "side": "compra",
+    "sym": "SPCX",
+    "qty": 0.13391572710649444,
+    "price": 159.10000610351562,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 126.56645360768653,
+   "cash": 106.56645360768653,
    "positions": {
     "USAR": {
      "amount": 20.0,
@@ -1729,6 +1752,12 @@
      "entry": 23.75,
      "kind": "stock",
      "opened": 1798037993
+    },
+    "SPCX": {
+     "amount": 20.0,
+     "entry": 159.10000610351562,
+     "kind": "stock",
+     "opened": 1798038257
     }
    },
    "trades": [
@@ -2065,7 +2094,7 @@
    ]
   },
   "cfd": {
-   "cash": 185.26836161648444,
+   "cash": 165.26836161648444,
    "positions": {
     "POWI": {
      "margin": 20.0,
@@ -2094,6 +2123,13 @@
      "entry": 23.75,
      "kind": "stock",
      "opened": 1798037993
+    },
+    "SPCX": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 159.10000610351562,
+     "kind": "stock",
+     "opened": 1798038257
     }
    },
    "trades": [
@@ -2884,7 +2920,7 @@
     "start": "2026-12-18"
    },
    "mom_month": "2026-12",
-   "pead_try": 1797951633.4360313,
+   "pead_try": 1798038060.853422,
    "resultados": {
     "cash": 150.0,
     "positions": {
@@ -2966,9 +3002,10 @@
     "MU:2026-12-17",
     "NKE:2026-12-17",
     "CCL:2026-12-18",
-    "DRI:2026-12-18"
+    "DRI:2026-12-18",
+    "PAYX:2026-12-22"
    ],
-   "pead_day": "2026-12-22"
+   "pead_day": "2026-12-23"
   }
  },
  "pending_wake": [],
@@ -3040,16 +3077,13 @@
   {
    "ts": 1798036865,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798038075,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-22T19:07+00:00",
-   "motivos": [
-    "SOXL mexeu +4,0% numa hora"
-   ],
-   "texto": "📉 Terça, 22/12, 19:06. A SOXL (chips ×3) subiu 4,1% numa hora, para 38,08 $. Continua −14% em 24h. O ressalto é pequeno depois de uma queda grande: o fundo da sessão foi 35,81 $. Toda a lista deu um pequeno ressalto de 0,5 a 2,5% na última hora (AMD +1,6%, RGTI +1,8%, RKLB +1,5%). O futuro do Nasdaq está em −1,41%.\n\n🔎 Leitura: pesquisei e não encontrei notícia datada de hoje que explique o ressalto. Os resultados misturam anos diferentes e não os consigo confirmar. A explicação mais provável é um alívio técnico depois da venda de chips ligada às restrições de exportação para a China. Por ser ×3, a SOXL sobe e desce três vezes mais, por isso 4% numa hora é ruído e não sinal de viragem. O VIX está em 17, sem pânico.\n\n⚠️ ANT: sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 136,69 $, a cerca de 3% do stop (132,49 $). Tem só 23 dias de bolsa e é muito volátil. O stop é automático e está bem colocado.\n\n🛠 O que faria: não fazer nada. Não compres a SOXL, a RGTI nem a RKLB por causa de um ressalto num dia de queda. Faltam cerca de 2 horas para o fecho e o futuro do Nasdaq continua negativo. Tens 227 € livres, e manter dinheiro é uma boa decisão no último dia do teste.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-22T20:55+00:00",
    "motivos": [
@@ -3078,6 +3112,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Quarta, 23/12, 14:41. A abertura foi calma. NVDA +0,6%, AMD +0,1%, PLTR +0,1%, COIN −0,5%, TSLA −1,0%, MSTR −3,5%. A ANT sobe 5,8% (145,45 $), já no máximo do dia. O futuro do Nasdaq está em −0,37%. O SOXL já recuperou: caía 17% na pré-abertura e agora cai 1,9%.\n\n🔎 Leitura: a pré-abertura assustou, mas a abertura mostra um dia sem pânico nos chips. Não encontrei notícia de hoje sobre a ANT. Há subidas recentes ligadas a recomendações de analistas, e a ANT já está nos máximos desde a entrada em bolsa. Com RSI 72, o risco de devolver parte é alto. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 23 dias de bolsa. No radar, MP (+21% na pré-abertura, +4,9% agora) e USAR (+14%) são terras raras, mas não encontrei a causa, por isso não sugiro. Os primeiros 30 minutos são os mais voláteis.\n\n🛠 O que faria: não fazer nada. Hoje não vejo boas candidatas. Mantém a ANT e o BTC com os stops automáticos. Se a ANT ganhar força, sobe o stop com /stop ANT 138. O BTC está a 3% do stop (42 000 €), com medo extremo (10) e tendência de fundo negativa. O teste acaba hoje, por isso não vale a pena arriscar.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-23T15:01+00:00",
+   "motivos": [
+    "ANT mexeu +8,1% em 24h"
+   ],
+   "texto": "📊 Quarta, 23/12, 15:01. A ANT sobe 8,1% (148,62 $), no máximo do dia e acima do recorde anterior de ~143 $. Em 7 dias, +22%. O BTC está nos 43 815 € (−0,2% numa hora), com medo extremo (10). O futuro do Nasdaq está a +0,5% e o petróleo a −3,9%.\n\n🔎 Leitura: pesquisei e não encontrei notícia de hoje sobre a ANT. Os artigos recentes falam de entrada em índices e de recordes sucessivos. É momentum, sem causa clara hoje. Com RSI 74 (sobrecomprado) e só 23 dias de bolsa, o risco de devolver parte é alto. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora.\n\nO modo automático entrou em POWI, IREN, MP e SA (20 € cada). Nas terras raras (MP, SA) não encontrei a causa de hoje. Os rali anteriores do setor vieram de apoio do governo americano e da tensão com a China, mas nada confirma isso hoje. Sem causa confirmada, não vale a pena insistir. Os stops automáticos protegem cada posição.\n\n🛠 O que faria: não fazer nada. Já vendeste a ANT com lucro de 0,52 €, e perseguir um salto de +8% no último dia do teste é pouco sensato. Mantém as posições com os stops. Se alguma das automáticas (MP, SA) começar a cair sem notícia, vende com /vender MP ou /vender SA.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3113,7 +3154,7 @@
   "DOGE:24h": 1797669681,
   "AVAX:24h": 1797528353,
   "PLTR:1h": 1797607855,
-  "ANT:24h": 1797960091,
+  "ANT:24h": 1798038060,
   "PEPE:1h": 1797640437,
   "SOL:24h": 1797669617,
   "VKTX:vol": 1797885347,
@@ -4031,11 +4072,11 @@
   "SA": {
    "d": "2026-12-23",
    "lvl": 10,
-   "acc": 0
+   "acc": 1798038320.9293644
   },
   "ALM": {
    "d": "2026-12-23",
-   "lvl": 10,
+   "lvl": 15,
    "acc": 1798037100.4901469
   },
   "DPC": {
@@ -4347,6 +4388,26 @@
    "d": "2026-12-23",
    "lvl": 0,
    "acc": 0
+  },
+  "DYN": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HSAI": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ABCL": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BLLN": {
+   "d": "2026-12-23",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4357,7 +4418,7 @@
  "auto": {
   "on": true,
   "day": "2026-12-23",
-  "n": 7,
+  "n": 8,
   "syms": [
    "USAR",
    "ALM",
@@ -4365,7 +4426,8 @@
    "POWI",
    "IREN",
    "MP",
-   "SA"
+   "SA",
+   "SPCX"
   ],
   "score_done": false,
   "gap_done": true,
@@ -4425,11 +4487,11 @@
   ]
  },
  "undo": {
-  "ts": 1798037993,
-  "n": 144,
+  "ts": 1798038257,
+  "n": 145,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 139.23001732613938,
+   "cash": 119.23001732613938,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -4441,10 +4503,10 @@
      "qty": 0.47162438813792956,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 42.9305,
+     "stop": 43.03975,
      "auto": "acel",
      "entry": 45.18000030517578,
-     "peak": 45.19,
+     "peak": 45.305,
      "opened": 1798037351,
      "trail_after_half": false,
      "noticia": true
@@ -4470,6 +4532,18 @@
      "entry": 44.29410171508789,
      "peak": 44.408,
      "opened": 1798037549,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "SA": {
+     "qty": 0.8969262736842104,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 22.819,
+     "auto": "acel",
+     "entry": 23.75,
+     "peak": 24.02,
+     "opened": 1798037993,
      "trail_after_half": false,
      "noticia": true
     }
@@ -5995,11 +6069,22 @@
      "fee": 0.03,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-23T14:59+00:00",
+     "side": "compra",
+     "sym": "SA",
+     "qty": 0.8969262736842104,
+     "price": 23.75,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 146.56645360768653,
+    "cash": 126.56645360768653,
     "positions": {
      "USAR": {
       "amount": 20.0,
@@ -6030,6 +6115,12 @@
       "entry": 44.29410171508789,
       "kind": "stock",
       "opened": 1798037550
+     },
+     "SA": {
+      "amount": 20.0,
+      "entry": 23.75,
+      "kind": "stock",
+      "opened": 1798037993
      }
     },
     "trades": [
@@ -6366,7 +6457,7 @@
     ]
    },
    "cfd": {
-    "cash": 205.26836161648444,
+    "cash": 185.26836161648444,
     "positions": {
      "POWI": {
       "margin": 20.0,
@@ -6388,6 +6479,13 @@
       "entry": 44.29410171508789,
       "kind": "stock",
       "opened": 1798037550
+     },
+     "SA": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 23.75,
+      "kind": "stock",
+      "opened": 1798037993
      }
     },
     "trades": [
@@ -7178,7 +7276,7 @@
      "start": "2026-12-18"
     },
     "mom_month": "2026-12",
-    "pead_try": 1797951633.4360313,
+    "pead_try": 1798038060.853422,
     "resultados": {
      "cash": 150.0,
      "positions": {
@@ -7260,9 +7358,10 @@
      "MU:2026-12-17",
      "NKE:2026-12-17",
      "CCL:2026-12-18",
-     "DRI:2026-12-18"
+     "DRI:2026-12-18",
+     "PAYX:2026-12-22"
     ],
-    "pead_day": "2026-12-22"
+    "pead_day": "2026-12-23"
    }
   }
  }
