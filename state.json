@@ -147,10 +147,10 @@
     "qty": 3.811742511778515,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 5.3865,
+    "stop": 5.39125,
     "auto": "acel",
     "entry": 5.610000133514404,
-    "peak": 5.67,
+    "peak": 5.675,
     "opened": 1798124068,
     "trail_after_half": false,
     "noticia": true
@@ -159,10 +159,10 @@
     "qty": 2.0046699407624877,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 10.17925,
+    "stop": 10.26475,
     "auto": "acel",
     "entry": 10.675000190734863,
-    "peak": 10.715,
+    "peak": 10.805,
     "opened": 1798124465,
     "trail_after_half": false,
     "noticia": false
@@ -4570,6 +4570,16 @@
    "acc": 0
   },
   "NLST": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CLMT": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TRAX": {
    "d": "2026-12-24",
    "lvl": 0,
    "acc": 0
