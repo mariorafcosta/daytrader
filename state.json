@@ -147,10 +147,10 @@
     "qty": 0.5413718387546606,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 38.07125,
+    "stop": 38.266,
     "auto": "acel",
     "entry": 39.540000915527344,
-    "peak": 40.075,
+    "peak": 40.28,
     "opened": 1798125386,
     "trail_after_half": false,
     "noticia": true
@@ -4741,6 +4741,11 @@
    "acc": 0
   },
   "CXW": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VAC": {
    "d": "2026-12-24",
    "lvl": 0,
    "acc": 0
