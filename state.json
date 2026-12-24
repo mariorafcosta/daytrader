@@ -99,13 +99,61 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 199.53320964170433,
+  "cash": 119.53320964170433,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
     "cost": 50.0,
     "kind": "crypto",
     "stop": 42000.37142857
+   },
+   "AGLT": {
+    "qty": 1.2781755280993619,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 16.0075,
+    "auto": "acel",
+    "entry": 16.729999542236328,
+    "peak": 16.85,
+    "opened": 1798123547,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "HSAI": {
+    "qty": 1.1833910548501543,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 17.195,
+    "auto": "acel",
+    "entry": 18.06999969482422,
+    "peak": 18.1,
+    "opened": 1798123548,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "SNDK": {
+    "qty": 0.23557944345463605,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 86.5545,
+    "auto": "acel",
+    "entry": 90.77140045166016,
+    "peak": 91.11,
+    "opened": 1798123550,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "WIX": {
+    "qty": 0.37234678541474453,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 54.55850029,
+    "auto": "acel",
+    "entry": 57.43000030517578,
+    "peak": 57.43000030517578,
+    "opened": 1798123551,
+    "trail_after_half": false,
+    "noticia": true
    }
   },
   "trades": [
@@ -1711,12 +1759,81 @@
     "pnl": -0.5093069015515788,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-24T14:45+00:00",
+    "side": "compra",
+    "sym": "AGLT",
+    "qty": 1.2781755280993619,
+    "price": 16.729999542236328,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-24T14:45+00:00",
+    "side": "compra",
+    "sym": "HSAI",
+    "qty": 1.1833910548501543,
+    "price": 18.06999969482422,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-24T14:45+00:00",
+    "side": "compra",
+    "sym": "SNDK",
+    "qty": 0.23557944345463605,
+    "price": 90.77140045166016,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-24T14:45+00:00",
+    "side": "compra",
+    "sym": "WIX",
+    "qty": 0.37234678541474453,
+    "price": 57.43000030517578,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 244.82850470815467,
-   "positions": {},
+   "cash": 164.82850470815467,
+   "positions": {
+    "AGLT": {
+     "amount": 20.0,
+     "entry": 16.729999542236328,
+     "kind": "stock",
+     "opened": 1798123548
+    },
+    "HSAI": {
+     "amount": 20.0,
+     "entry": 18.06999969482422,
+     "kind": "stock",
+     "opened": 1798123549
+    },
+    "SNDK": {
+     "amount": 20.0,
+     "entry": 90.77140045166016,
+     "kind": "stock",
+     "opened": 1798123550
+    },
+    "WIX": {
+     "amount": 20.0,
+     "entry": 57.43000030517578,
+     "kind": "stock",
+     "opened": 1798123551
+    }
+   },
    "trades": [
     {
      "t": "2026-12-11T15:29+00:00",
@@ -2093,8 +2210,37 @@
    ]
   },
   "cfd": {
-   "cash": 267.7537770499738,
-   "positions": {},
+   "cash": 187.7537770499738,
+   "positions": {
+    "AGLT": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 16.729999542236328,
+     "kind": "stock",
+     "opened": 1798123548
+    },
+    "HSAI": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 18.06999969482422,
+     "kind": "stock",
+     "opened": 1798123549
+    },
+    "SNDK": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 90.77140045166016,
+     "kind": "stock",
+     "opened": 1798123550
+    },
+    "WIX": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 57.43000030517578,
+     "kind": "stock",
+     "opened": 1798123551
+    }
+   },
    "trades": [
     {
      "t": "2026-12-11T16:30+00:00",
@@ -4239,6 +4385,16 @@
    "d": "2026-12-24",
    "lvl": 0,
    "acc": 0
+  },
+  "FOUR": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SPHR": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4249,8 +4405,13 @@
  "auto": {
   "on": true,
   "day": "2026-12-24",
-  "n": 0,
-  "syms": [],
+  "n": 4,
+  "syms": [
+   "AGLT",
+   "HSAI",
+   "SNDK",
+   "WIX"
+  ],
   "score_done": false,
   "gap_done": true,
   "cash_told": false
@@ -4309,11 +4470,11 @@
   ]
  },
  "undo": {
-  "ts": 1798059030,
-  "n": 150,
+  "ts": 1798123551,
+  "n": 154,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 180.0425165432559,
+   "cash": 139.53320964170433,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -4321,15 +4482,39 @@
      "kind": "crypto",
      "stop": 42000.37142857
     },
-    "SPCX": {
-     "qty": 0.13391572710649444,
+    "AGLT": {
+     "qty": 1.2781755280993619,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 151.8385,
+     "stop": 15.89349957,
      "auto": "acel",
-     "entry": 159.10000610351562,
-     "peak": 159.83,
-     "opened": 1798038257,
+     "entry": 16.729999542236328,
+     "peak": 16.729999542236328,
+     "opened": 1798123547,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "HSAI": {
+     "qty": 1.1833910548501543,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 17.16649971,
+     "auto": "acel",
+     "entry": 18.06999969482422,
+     "peak": 18.06999969482422,
+     "opened": 1798123548,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "SNDK": {
+     "qty": 0.23557944345463605,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 86.23283043,
+     "auto": "acel",
+     "entry": 90.77140045166016,
+     "peak": 90.77140045166016,
+     "opened": 1798123550,
      "trail_after_half": false,
      "noticia": true
     }
@@ -5925,12 +6110,76 @@
      "pnl": -0.05450854928803395,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-23T20:50+00:00",
+     "side": "venda",
+     "sym": "SPCX",
+     "qty": 0.13391572710649444,
+     "price": 155.6750030517578,
+     "eur": 19.519973058035475,
+     "fee": 0.029279959587053213,
+     "pnl": -0.5093069015515788,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-24T14:45+00:00",
+     "side": "compra",
+     "sym": "AGLT",
+     "qty": 1.2781755280993619,
+     "price": 16.729999542236328,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-24T14:45+00:00",
+     "side": "compra",
+     "sym": "HSAI",
+     "qty": 1.1833910548501543,
+     "price": 18.06999969482422,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-24T14:45+00:00",
+     "side": "compra",
+     "sym": "SNDK",
+     "qty": 0.23557944345463605,
+     "price": 90.77140045166016,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 244.82850470815467,
-    "positions": {},
+    "cash": 184.82850470815467,
+    "positions": {
+     "AGLT": {
+      "amount": 20.0,
+      "entry": 16.729999542236328,
+      "kind": "stock",
+      "opened": 1798123548
+     },
+     "HSAI": {
+      "amount": 20.0,
+      "entry": 18.06999969482422,
+      "kind": "stock",
+      "opened": 1798123549
+     },
+     "SNDK": {
+      "amount": 20.0,
+      "entry": 90.77140045166016,
+      "kind": "stock",
+      "opened": 1798123550
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T15:29+00:00",
@@ -6307,14 +6556,28 @@
     ]
    },
    "cfd": {
-    "cash": 250.10651301500533,
+    "cash": 207.7537770499738,
     "positions": {
-     "SPCX": {
+     "AGLT": {
       "margin": 20.0,
       "lev": 5,
-      "entry": 159.10000610351562,
+      "entry": 16.729999542236328,
       "kind": "stock",
-      "opened": 1798038257
+      "opened": 1798123548
+     },
+     "HSAI": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 18.06999969482422,
+      "kind": "stock",
+      "opened": 1798123549
+     },
+     "SNDK": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 90.77140045166016,
+      "kind": "stock",
+      "opened": 1798123550
      }
     },
     "trades": [
@@ -6751,6 +7014,13 @@
       "pnl": -0.07893955421460747,
       "margin": 20.0,
       "forced": false
+     },
+     {
+      "t": "2026-12-23T20:50+00:00",
+      "sym": "SPCX",
+      "pnl": -2.3527359650315716,
+      "margin": 20.0,
+      "forced": false
      }
     ]
    },
@@ -6948,7 +7218,7 @@
      ],
      "start": "2026-12-18"
     },
-    "trend_day": "2026-12-23",
+    "trend_day": "2026-12-24",
     "mom_try": 1797613869.5676432,
     "spy": {
      "cash": 0.0,
