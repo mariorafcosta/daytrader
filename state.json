@@ -94,7 +94,7 @@
   },
   "UNG": {},
   "SOXL": {
-   "move": 1798059405
+   "move": 1798134948
   }
  },
  "paper": {
@@ -3298,18 +3298,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797864050,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1797869475,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797873161,
-   "kind": "pedido"
-  },
-  {
    "ts": 1797885045,
    "kind": "evento"
   },
@@ -3372,16 +3360,13 @@
   {
    "ts": 1798123244,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798135027,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-23T15:01+00:00",
-   "motivos": [
-    "ANT mexeu +8,1% em 24h"
-   ],
-   "texto": "📊 Quarta, 23/12, 15:01. A ANT sobe 8,1% (148,62 $), no máximo do dia e acima do recorde anterior de ~143 $. Em 7 dias, +22%. O BTC está nos 43 815 € (−0,2% numa hora), com medo extremo (10). O futuro do Nasdaq está a +0,5% e o petróleo a −3,9%.\n\n🔎 Leitura: pesquisei e não encontrei notícia de hoje sobre a ANT. Os artigos recentes falam de entrada em índices e de recordes sucessivos. É momentum, sem causa clara hoje. Com RSI 74 (sobrecomprado) e só 23 dias de bolsa, o risco de devolver parte é alto. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. O fim do lock-up (~maio de 2027) pode trazer pressão vendedora.\n\nO modo automático entrou em POWI, IREN, MP e SA (20 € cada). Nas terras raras (MP, SA) não encontrei a causa de hoje. Os rali anteriores do setor vieram de apoio do governo americano e da tensão com a China, mas nada confirma isso hoje. Sem causa confirmada, não vale a pena insistir. Os stops automáticos protegem cada posição.\n\n🛠 O que faria: não fazer nada. Já vendeste a ANT com lucro de 0,52 €, e perseguir um salto de +8% no último dia do teste é pouco sensato. Mantém as posições com os stops. Se alguma das automáticas (MP, SA) começar a cair sem notícia, vende com /vender MP ou /vender SA.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-23T18:09+00:00",
    "motivos": [
@@ -3409,6 +3394,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Abertura de Wall Street, quinta 24/12, 14:40. As ações abriram calmas: TSLA +0,4% (395,68 $), NVDA +0,5%, AMD −0,1%, PLTR +0,4%. COIN +2,4% e MSTR +3,4% sobem por arrasto do cripto. A ANT está em 156,26 $ (+2,2%), com máximo de 160,10 $. Os futuros do Nasdaq estão a +0,28%.\n\n🔎 Leitura: a sessão abre sem pressão e sem grandes saltos. Hoje Wall Street fecha às 18:00 de Lisboa, com pouco volume. Na pré-abertura, a ANT surgia com +11%, mas agora está só +2%, por isso o salto desfez-se em grande parte. Os dados não me dão uma causa para esse salto. Sou feito pela Anthropic, tenho conflito de interesses e sou cético com a ANT. Tem pouca história em bolsa e é muito volátil. SA e outras ações da pré-abertura não têm resultados nem razão clara, por isso não as sugiro. Os primeiros 30 minutos são os mais voláteis. O BTC está nos 45 208 € (+3,6% em 24h), com medo extremo (13). As regras automáticas dizem «esperar».\n\n🛠 O que faria: hoje não há boas candidatas a compra. É o último dia do teste, a liquidez é baixa e os movimentos são pequenos. Mantém o BTC com o stop em 42 000 €. Se quiseres proteger o ganho, podes subi-lo com /stop BTC 43500. O risco continua dentro dos 2%.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-24T17:57+00:00",
+   "motivos": [
+    "SOXL mexeu −4,3% numa hora"
+   ],
+   "texto": "📊 Quinta, 17:57. A SOXL (chips ×3) cai 3,9% na última hora e 4,5% em 24h, para 38,24 $. Como é ×3, isto equivale a uns −1,5% nos chips. AMD −1,6%, NVDA −0,8%. O Nasdaq e o S&P 500 estão a subir, por isso é uma queda só dos chips.\n\n🔎 Leitura: pesquisei e não encontrei notícia de hoje que explique a queda. Os resultados eram de outras quedas de chips, em datas diferentes. Pode ser só realização de lucros: a SOXL subiu 26,8% em 7 dias. Hoje Wall Street fecha às 18:00 com pouco volume, e esses movimentos são pouco fiáveis. Uma queda destas num ETF alavancado não diz muito sobre o dia de amanhã.\n\nDas tuas posições, a SNDK está em 87,18 $, mesmo em cima do stop (86,55 $) e pode vender sozinha. A HSAI tem o stop perto (17,34 $), com RSI 77 e +20% em 7 dias. O BTC está nos 46 211 €, com medo extremo (13).\n\n🛠 O que faria: não comprar chips nem a SOXL, que é demasiado volátil para correr atrás. Para proteger o ganho do BTC, sobe o stop: /stop BTC 44000. Fica a cerca de 4,8% do preço, dentro do limite de 2% da carteira.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3418,7 +3410,7 @@
   "MSTR:24h": 1797540927,
   "COIN:1h": 1797867930,
   "AMD:1h": 1796916921,
-  "SOXL:1h": 1797966388,
+  "SOXL:1h": 1798135011,
   "RGTI:1h": 1798040418,
   "IONQ:1h": 1798040418,
   "ASTS:1h": 1798040418,
@@ -4925,6 +4917,46 @@
    "acc": 0
   },
   "TER": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACLS": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "UMC": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALAB": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MKSI": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CIEN": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VECO": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CELH": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MTSI": {
    "d": "2026-12-24",
    "lvl": 0,
    "acc": 0
