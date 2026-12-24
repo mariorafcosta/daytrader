@@ -3298,10 +3298,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797885045,
-   "kind": "evento"
-  },
-  {
    "ts": 1797887777,
    "kind": "agendado"
   },
@@ -3364,16 +3360,13 @@
   {
    "ts": 1798135027,
    "kind": "evento"
+  },
+  {
+   "ts": 1798146943,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-23T18:09+00:00",
-   "motivos": [
-    "CRWV mexeu +4,2% numa hora"
-   ],
-   "texto": "📊 Quarta, 23/12, 18:08. A CRWV (CoreWeave) sobe 4,2% numa hora e está nos 55,21 $, no máximo do dia. Em 24h faz +5,6% e em 7 dias +35,5%. O futuro do Nasdaq está a +0,67% e a NVDA sobe 3,3%. O BTC está nos 43 910 € (+0,03% numa hora), com medo extremo (10).\n\n🔎 Leitura: pesquisei e não encontrei notícia de hoje que explique o salto da CRWV. Parece arrasto das tecnológicas e da IA, com o Nasdaq e os chips a subir. Depois de +35% numa semana, o risco de devolver parte é alto. As regras automáticas dizem «esperar»: a tendência de fundo é negativa e o RSI é neutro (54). Das posições automáticas, POWI, IREN e SPCX não têm novidades. Todas estão acima dos stops, que as protegem. Na China, a única notícia relevante é Trump a avaliar novas restrições de chips. Isso pode pesar em NVDA e AMD se avançar, mas hoje os mercados não reagiram.\n\n🛠 O que faria: não fazer nada. Perseguir um salto sem causa conhecida, no último dia do teste e a menos de 3 horas do fecho, é pouco sensato. Mantém o BTC (stop em 42 000 €, a 4% do preço) e as automáticas. As ações fecham sozinhas às 20:50.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-23T21:15+00:00",
    "motivos": [
@@ -3401,6 +3394,13 @@
     "SOXL mexeu −4,3% numa hora"
    ],
    "texto": "📊 Quinta, 17:57. A SOXL (chips ×3) cai 3,9% na última hora e 4,5% em 24h, para 38,24 $. Como é ×3, isto equivale a uns −1,5% nos chips. AMD −1,6%, NVDA −0,8%. O Nasdaq e o S&P 500 estão a subir, por isso é uma queda só dos chips.\n\n🔎 Leitura: pesquisei e não encontrei notícia de hoje que explique a queda. Os resultados eram de outras quedas de chips, em datas diferentes. Pode ser só realização de lucros: a SOXL subiu 26,8% em 7 dias. Hoje Wall Street fecha às 18:00 com pouco volume, e esses movimentos são pouco fiáveis. Uma queda destas num ETF alavancado não diz muito sobre o dia de amanhã.\n\nDas tuas posições, a SNDK está em 87,18 $, mesmo em cima do stop (86,55 $) e pode vender sozinha. A HSAI tem o stop perto (17,34 $), com RSI 77 e +20% em 7 dias. O BTC está nos 46 211 €, com medo extremo (13).\n\n🛠 O que faria: não comprar chips nem a SOXL, que é demasiado volátil para correr atrás. Para proteger o ganho do BTC, sobe o stop: /stop BTC 44000. Fica a cerca de 4,8% do preço, dentro do limite de 2% da carteira.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-24T21:16+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Fecho de quinta, 24/12, último dia do teste. A carteira vale 251,61 € (+0,6% sobre os 250 €), com 161,79 € livres. O BTC está nos 45 331 € (+3,2% em 24h), com medo extremo (13). A MSTR fechou +7,4% e a COIN +3,6%, por arrasto do cripto.\n\n🔎 Leitura do dia: o bot fez várias micro-vendas automáticas, todas com ganhos de uns 0,35 a 0,45 € (AGLT, IREN, USAR, XE, WIX, MP). A disciplina foi boa, porque entrou pouco dinheiro (20 € por trade) e saiu cedo com lucro. Mas são ganhos pequenos. Na semana são 82 trades fechados (48 ganhos, 34 perdas) e 6,75 € de comissões. Isso é mais do que todo o lucro líquido (+1,61 €). Aprendizagem: muitos trades pequenos pagam muito em comissões. O BTC, com um só trade e stop, deu mais valor com menos esforço.\n\n⚠️ Amanhã (25/12) Wall Street está fechada. Por isso a HSAI (RSI 77) e a SNDK (stop a 86,55 $, preço a 87,46 $) ficam sem proteção até segunda, 28/12. Se abrirem em queda, o stop vende ao preço da abertura, que pode ser pior que o stop. Ambas têm só 20 € cada, por isso o risco é pequeno.\n\n🛠 O que faria: o stop do BTC continua em 42 000 €, a 7% do preço. Para proteger o ganho: /stop BTC 44000. Fica dentro do limite de 2% da carteira. Não abriria posições novas hoje, o mercado está fechado e o dia é de pouco volume.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3443,7 +3443,7 @@
   "DOGE:1h": 1797974536
  },
  "slots_done": {
-  "21:15": "2026-12-23",
+  "21:15": "2026-12-24",
   "07:00": "2026-12-24",
   "14:40": "2026-12-24"
  },
