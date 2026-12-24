@@ -3009,14 +3009,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797836466,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1797863421,
-   "kind": "evento"
-  },
-  {
    "ts": 1797864050,
    "kind": "agendado"
   },
@@ -3087,16 +3079,13 @@
   {
    "ts": 1798095650,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798123244,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-23T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Quarta, 23/12, 14:41. A abertura foi calma. NVDA +0,6%, AMD +0,1%, PLTR +0,1%, COIN −0,5%, TSLA −1,0%, MSTR −3,5%. A ANT sobe 5,8% (145,45 $), já no máximo do dia. O futuro do Nasdaq está em −0,37%. O SOXL já recuperou: caía 17% na pré-abertura e agora cai 1,9%.\n\n🔎 Leitura: a pré-abertura assustou, mas a abertura mostra um dia sem pânico nos chips. Não encontrei notícia de hoje sobre a ANT. Há subidas recentes ligadas a recomendações de analistas, e a ANT já está nos máximos desde a entrada em bolsa. Com RSI 72, o risco de devolver parte é alto. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Tem só 23 dias de bolsa. No radar, MP (+21% na pré-abertura, +4,9% agora) e USAR (+14%) são terras raras, mas não encontrei a causa, por isso não sugiro. Os primeiros 30 minutos são os mais voláteis.\n\n🛠 O que faria: não fazer nada. Hoje não vejo boas candidatas. Mantém a ANT e o BTC com os stops automáticos. Se a ANT ganhar força, sobe o stop com /stop ANT 138. O BTC está a 3% do stop (42 000 €), com medo extremo (10) e tendência de fundo negativa. O teste acaba hoje, por isso não vale a pena arriscar.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-23T15:01+00:00",
    "motivos": [
@@ -3124,6 +3113,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Quinta, 24/12, 07:00. O BTC está nos 43 548... corrijo: 44 548 € (+0,6% em 24h), com medo extremo (13). ETH +1%, AVAX +3%. Os futuros do Nasdaq estão quase parados (+0,03%) e o S&P 500 sobe 0,18%. Ontem em Wall Street: CRWV +6,6% (55,74 $), RGTI −6,4% (10,66 $).\n\n🔎 Leitura: pesquisei CRWV e RGTI e não encontrei notícia de ontem que explique os movimentos. Parece arrasto do setor: chips e IA em alta, quânticas em baixa. A CRWV sobe 41% em 7 dias, por isso o risco de devolver parte é alto. As regras automáticas dizem «esperar» nos quatro ativos.\n\n🌏 China e Ásia: Hong Kong subiu 2,2% e a Austrália 1,7%. O Nikkei fez +0,7% e Xangai −1,2%. O motivo é a extensão da trégua comercial EUA–China, que reduz o risco de tarifas e ajuda o apetite por risco (tecnológicas, cripto). Xangai ficou para trás, por isso o entusiasmo é moderado. Hoje, véspera de Natal, Hong Kong fechou a meio da sessão. Nada de novo sobre chips ou cripto. A pressão sobre NVDA e AMD por restrições de exportação não avançou.\n\n⚠️ Hoje Wall Street fecha mais cedo (13:00 em Nova Iorque, 18:00 em Lisboa), com pouco volume. Não há resultados relevantes hoje.\n\n🛠 O que faria: não fazer nada. É o último dia do teste e a liquidez é baixa. Mantém o BTC com stop em 42 000 € (cerca de 5,7% abaixo). Perseguir a CRWV depois de +41% em 7 dias seria arriscado.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-24T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Abertura de Wall Street, quinta 24/12, 14:40. As ações abriram calmas: TSLA +0,4% (395,68 $), NVDA +0,5%, AMD −0,1%, PLTR +0,4%. COIN +2,4% e MSTR +3,4% sobem por arrasto do cripto. A ANT está em 156,26 $ (+2,2%), com máximo de 160,10 $. Os futuros do Nasdaq estão a +0,28%.\n\n🔎 Leitura: a sessão abre sem pressão e sem grandes saltos. Hoje Wall Street fecha às 18:00 de Lisboa, com pouco volume. Na pré-abertura, a ANT surgia com +11%, mas agora está só +2%, por isso o salto desfez-se em grande parte. Os dados não me dão uma causa para esse salto. Sou feito pela Anthropic, tenho conflito de interesses e sou cético com a ANT. Tem pouca história em bolsa e é muito volátil. SA e outras ações da pré-abertura não têm resultados nem razão clara, por isso não as sugiro. Os primeiros 30 minutos são os mais voláteis. O BTC está nos 45 208 € (+3,6% em 24h), com medo extremo (13). As regras automáticas dizem «esperar».\n\n🛠 O que faria: hoje não há boas candidatas a compra. É o último dia do teste, a liquidez é baixa e os movimentos são pequenos. Mantém o BTC com o stop em 42 000 €. Se quiseres proteger o ganho, podes subi-lo com /stop BTC 43500. O risco continua dentro dos 2%.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3168,7 +3164,7 @@
  "slots_done": {
   "21:15": "2026-12-23",
   "07:00": "2026-12-24",
-  "14:40": "2026-12-23"
+  "14:40": "2026-12-24"
  },
  "day_start": {
   "date": "2026-12-24",
@@ -3497,7 +3493,7 @@
   "WIX": {
    "d": "2026-12-24",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798123357.2557652
   },
   "COLD": {
    "d": "2026-12-24",
@@ -3526,7 +3522,7 @@
   },
   "AGLT": {
    "d": "2026-12-24",
-   "lvl": 10,
+   "lvl": 15,
    "acc": 1798122851.371829
   },
   "LYCA": {
@@ -3627,7 +3623,7 @@
   "SEZL": {
    "d": "2026-12-24",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798123480.4480329
   },
   "OLLI": {
    "d": "2026-12-24",
@@ -3837,7 +3833,7 @@
   "SNDK": {
    "d": "2026-12-24",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798123357.2557652
   },
   "MU": {
    "d": "2026-12-24",
@@ -4205,6 +4201,41 @@
    "acc": 0
   },
   "TPR": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "U": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "XE": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QNT": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MGNI": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SHOP": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AXON": {
+   "d": "2026-12-24",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TEAM": {
    "d": "2026-12-24",
    "lvl": 0,
    "acc": 0
