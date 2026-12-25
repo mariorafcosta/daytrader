@@ -3390,13 +3390,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-24T07:01+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "📊 Quinta, 24/12, 07:00. O BTC está nos 43 548... corrijo: 44 548 € (+0,6% em 24h), com medo extremo (13). ETH +1%, AVAX +3%. Os futuros do Nasdaq estão quase parados (+0,03%) e o S&P 500 sobe 0,18%. Ontem em Wall Street: CRWV +6,6% (55,74 $), RGTI −6,4% (10,66 $).\n\n🔎 Leitura: pesquisei CRWV e RGTI e não encontrei notícia de ontem que explique os movimentos. Parece arrasto do setor: chips e IA em alta, quânticas em baixa. A CRWV sobe 41% em 7 dias, por isso o risco de devolver parte é alto. As regras automáticas dizem «esperar» nos quatro ativos.\n\n🌏 China e Ásia: Hong Kong subiu 2,2% e a Austrália 1,7%. O Nikkei fez +0,7% e Xangai −1,2%. O motivo é a extensão da trégua comercial EUA–China, que reduz o risco de tarifas e ajuda o apetite por risco (tecnológicas, cripto). Xangai ficou para trás, por isso o entusiasmo é moderado. Hoje, véspera de Natal, Hong Kong fechou a meio da sessão. Nada de novo sobre chips ou cripto. A pressão sobre NVDA e AMD por restrições de exportação não avançou.\n\n⚠️ Hoje Wall Street fecha mais cedo (13:00 em Nova Iorque, 18:00 em Lisboa), com pouco volume. Não há resultados relevantes hoje.\n\n🛠 O que faria: não fazer nada. É o último dia do teste e a liquidez é baixa. Mantém o BTC com stop em 42 000 € (cerca de 5,7% abaixo). Perseguir a CRWV depois de +41% em 7 dias seria arriscado.\n\nConfiança: média."
-  },
-  {
    "quando": "2026-12-24T14:41+00:00",
    "motivos": [
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
@@ -3423,6 +3416,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Sexta, 25/12, Natal. Wall Street está fechada, por isso só as cripto mexem. O BTC está nos 46 458 € (+4,2% em 24h), o XRP +3,8% e a SOL +3,4%. O futuro do Nasdaq está plano (−0,02%). O medo cripto continua extremo (15), apesar da subida.\n\n🔎 A minha leitura: a subida do BTC é com pouco volume, num dia feriado. Os movimentos de hoje são pouco fiáveis. A MSTR (+7,4%) e a COIN (+3,6%) só voltam a reagir na segunda-feira, dia 28. A HSAI (17,77 $, stop 17,34 $) e a SNDK (87,46 $, stop 86,55 $) estão sem proteção até lá. Se abrirem em queda, o stop vende ao preço da abertura, que pode ser pior. São só 20 € cada.\n\n🛠 O que faria: não abrir posições novas. É o último dia do teste e o saldo livre (161,79 €) não precisa de ser usado. O stop do BTC ainda está em 42 000 €. Para proteger o ganho: /stop BTC 44000. Fica a 5% do preço e o risco é cerca de 1% da carteira, dentro do limite de 2%.\n\nConfiança: média.\n\n🌏 China e Ásia\nNoite calma: Hang Seng +0,46%, Xangai −0,25%, Nikkei −0,61%. A notícia que conta é que Trump vai sancionar uma lei de controlo de exportação de chips de IA, e a China pondera retaliar com terras raras. Isto pesa sobre NVDA e AMD, e sobre a HSAI, que é chinesa. Só se vê na segunda, quando Wall Street abre. A extensão da trégua comercial EUA–China é positiva e acalma o risco geral. Para as cripto, não vi nada de concreto vindo da China."
+  },
+  {
+   "quando": "2026-12-25T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Hoje é Natal e Wall Street está fechada, por isso não houve abertura. As ações mostradas (TSLA, NVDA, AMD, COIN, MSTR, PLTR, ANT) são os fechos de ontem. Não se pode comprar nenhuma até segunda, 28/12, às 14:30.\n\nSó as cripto mexem. O BTC está nos 46 300 € (+2,3% em 24h) e a ETH nos 1 477 € (+1,1%). O medo cripto continua extremo (15). Os futuros do Nasdaq (−0,02%) e do S&P 500 (−0,01%) estão planos.\n\n🔎 A minha leitura: o radar (AGLT, MAAS, IREN, GLXY) e a USAR mostram saltos de ontem, que não se confirmam hoje. Não pesquisei causas, porque não vou sugerir nenhuma delas. Com o feriado e pouco volume, as subidas cripto são pouco fiáveis. Dia 28 abre com a MSTR em +16% na semana e a HSAI e a SNDK sem stop ativo até lá. Os 20 € de cada limitam o risco.\n\n🛠 O que faria: não comprar nada hoje. Se ainda não o fez, suba o stop do BTC. Fica a cerca de 5% do preço e arrisca cerca de 1% da carteira, dentro do limite de 2%:\n/stop BTC 44000\n\nConfiança: média."
   }
  ],
  "marks": {
