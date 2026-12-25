@@ -3771,7 +3771,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-24",
-  "pre": "2026-12-24"
+  "pre": "2026-12-25"
  },
  "auto": {
   "on": true,
@@ -3783,54 +3783,12 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-24",
+  "dia": "2026-12-25",
   "saltos": [
    {
-    "sym": "SA",
-    "chg": 15.61,
-    "price": 24.88,
-    "resultados": false
-   },
-   {
-    "sym": "ANT",
-    "chg": 11.3,
-    "price": 153.4301,
-    "resultados": false
-   },
-   {
-    "sym": "LYCA",
-    "chg": -8.68,
-    "price": 41.0129,
-    "resultados": false
-   },
-   {
-    "sym": "ABVX",
-    "chg": 7.29,
-    "price": 81.5,
-    "resultados": false
-   },
-   {
-    "sym": "BRVE",
-    "chg": -7.05,
-    "price": 32.85,
-    "resultados": false
-   },
-   {
-    "sym": "POWI",
-    "chg": 6.95,
-    "price": 46.23,
-    "resultados": false
-   },
-   {
-    "sym": "APLD",
-    "chg": 6.87,
-    "price": 11.4135,
-    "resultados": false
-   },
-   {
-    "sym": "WING",
-    "chg": 6.85,
-    "price": 160.9999,
+    "sym": "USAR",
+    "chg": 5.66,
+    "price": 6.44,
     "resultados": false
    }
   ]
