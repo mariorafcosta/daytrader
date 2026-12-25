@@ -3394,13 +3394,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-23T21:15+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho de quarta, 23/12. Wall Street fechou em alta: NVDA +4,4%, AMD +2,5%, CRWV +6,6%, SMCI +5,5% e ANT +11,2% (152,91 $). As quânticas caíram (IONQ −4,6%, RGTI −6,4%). O BTC está nos 43 925 € (−0,5%) e o medo extremo mantém-se (10). Os futuros do Nasdaq estão a +1,2% e o petróleo a −3,5%.\n\n🔎 Leitura: foi um dia de tecnológicas e chips fortes, e o dinheiro saiu das quânticas. Não tenho uma causa confirmada para o salto da ANT. Sou feito pela Anthropic, por isso tenho conflito de interesses e sou cético: depois de +11% num dia, com pouca história em bolsa, o risco de devolver parte é alto. As regras automáticas dizem «esperar» em BTC, SOL, SUI e IONQ. Na China, a notícia a vigiar é Trump a avaliar novas restrições de chips. Isso pesaria em NVDA e AMD.\n\n🧾 Trades de hoje: 7 vendas automáticas, 5 com lucro e 2 com perda (SPCX −0,51 € e IREN −0,05 €). Somaram cerca de +1 €. O stop móvel e a venda às 20:50 funcionaram como previsto. No teste todo, 42 ganhos e 34 perdas, mas as comissões (6,33 €) pesam mais do que o resultado. A carteira está em 248,89 € (−0,4%). A lição é que muitos trades pequenos dão pouco, porque as comissões comem o lucro.\n\n🛠 O que faria: não fazer nada. As ações estão fechadas e o BTC mantém o stop em 42 000 €, a cerca de 4% do preço. Não vale a pena abrir posições novas no último dia.\n\nConfiança: média."
-  },
-  {
    "quando": "2026-12-24T07:01+00:00",
    "motivos": [
     "Análise da manhã: como está o mercado e o que farias hoje"
@@ -3427,6 +3420,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Fecho de quinta, 24/12, último dia do teste. A carteira vale 251,61 € (+0,6% sobre os 250 €), com 161,79 € livres. O BTC está nos 45 331 € (+3,2% em 24h), com medo extremo (13). A MSTR fechou +7,4% e a COIN +3,6%, por arrasto do cripto.\n\n🔎 Leitura do dia: o bot fez várias micro-vendas automáticas, todas com ganhos de uns 0,35 a 0,45 € (AGLT, IREN, USAR, XE, WIX, MP). A disciplina foi boa, porque entrou pouco dinheiro (20 € por trade) e saiu cedo com lucro. Mas são ganhos pequenos. Na semana são 82 trades fechados (48 ganhos, 34 perdas) e 6,75 € de comissões. Isso é mais do que todo o lucro líquido (+1,61 €). Aprendizagem: muitos trades pequenos pagam muito em comissões. O BTC, com um só trade e stop, deu mais valor com menos esforço.\n\n⚠️ Amanhã (25/12) Wall Street está fechada. Por isso a HSAI (RSI 77) e a SNDK (stop a 86,55 $, preço a 87,46 $) ficam sem proteção até segunda, 28/12. Se abrirem em queda, o stop vende ao preço da abertura, que pode ser pior que o stop. Ambas têm só 20 € cada, por isso o risco é pequeno.\n\n🛠 O que faria: o stop do BTC continua em 42 000 €, a 7% do preço. Para proteger o ganho: /stop BTC 44000. Fica dentro do limite de 2% da carteira. Não abriria posições novas hoje, o mercado está fechado e o dia é de pouco volume.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-25T07:00+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Sexta, 25/12, Natal. Wall Street está fechada, por isso só as cripto mexem. O BTC está nos 46 458 € (+4,2% em 24h), o XRP +3,8% e a SOL +3,4%. O futuro do Nasdaq está plano (−0,02%). O medo cripto continua extremo (15), apesar da subida.\n\n🔎 A minha leitura: a subida do BTC é com pouco volume, num dia feriado. Os movimentos de hoje são pouco fiáveis. A MSTR (+7,4%) e a COIN (+3,6%) só voltam a reagir na segunda-feira, dia 28. A HSAI (17,77 $, stop 17,34 $) e a SNDK (87,46 $, stop 86,55 $) estão sem proteção até lá. Se abrirem em queda, o stop vende ao preço da abertura, que pode ser pior. São só 20 € cada.\n\n🛠 O que faria: não abrir posições novas. É o último dia do teste e o saldo livre (161,79 €) não precisa de ser usado. O stop do BTC ainda está em 42 000 €. Para proteger o ganho: /stop BTC 44000. Fica a 5% do preço e o risco é cerca de 1% da carteira, dentro do limite de 2%.\n\nConfiança: média.\n\n🌏 China e Ásia\nNoite calma: Hang Seng +0,46%, Xangai −0,25%, Nikkei −0,61%. A notícia que conta é que Trump vai sancionar uma lei de controlo de exportação de chips de IA, e a China pondera retaliar com terras raras. Isto pesa sobre NVDA e AMD, e sobre a HSAI, que é chinesa. Só se vê na segunda, quando Wall Street abre. A extensão da trégua comercial EUA–China é positiva e acalma o risco geral. Para as cripto, não vi nada de concreto vindo da China."
   }
  ],
  "marks": {
