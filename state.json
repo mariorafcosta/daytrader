@@ -3328,18 +3328,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797956132,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797966401,
-   "kind": "evento"
-  },
-  {
-   "ts": 1797972932,
-   "kind": "evento"
-  },
-  {
    "ts": 1797974173,
    "kind": "agendado"
   },
@@ -3386,16 +3374,13 @@
   {
    "ts": 1798209666,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798233336,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-24T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Abertura de Wall Street, quinta 24/12, 14:40. As ações abriram calmas: TSLA +0,4% (395,68 $), NVDA +0,5%, AMD −0,1%, PLTR +0,4%. COIN +2,4% e MSTR +3,4% sobem por arrasto do cripto. A ANT está em 156,26 $ (+2,2%), com máximo de 160,10 $. Os futuros do Nasdaq estão a +0,28%.\n\n🔎 Leitura: a sessão abre sem pressão e sem grandes saltos. Hoje Wall Street fecha às 18:00 de Lisboa, com pouco volume. Na pré-abertura, a ANT surgia com +11%, mas agora está só +2%, por isso o salto desfez-se em grande parte. Os dados não me dão uma causa para esse salto. Sou feito pela Anthropic, tenho conflito de interesses e sou cético com a ANT. Tem pouca história em bolsa e é muito volátil. SA e outras ações da pré-abertura não têm resultados nem razão clara, por isso não as sugiro. Os primeiros 30 minutos são os mais voláteis. O BTC está nos 45 208 € (+3,6% em 24h), com medo extremo (13). As regras automáticas dizem «esperar».\n\n🛠 O que faria: hoje não há boas candidatas a compra. É o último dia do teste, a liquidez é baixa e os movimentos são pequenos. Mantém o BTC com o stop em 42 000 €. Se quiseres proteger o ganho, podes subi-lo com /stop BTC 43500. O risco continua dentro dos 2%.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-24T17:57+00:00",
    "motivos": [
@@ -3423,6 +3408,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Hoje é Natal e Wall Street está fechada, por isso não houve abertura. As ações mostradas (TSLA, NVDA, AMD, COIN, MSTR, PLTR, ANT) são os fechos de ontem. Não se pode comprar nenhuma até segunda, 28/12, às 14:30.\n\nSó as cripto mexem. O BTC está nos 46 300 € (+2,3% em 24h) e a ETH nos 1 477 € (+1,1%). O medo cripto continua extremo (15). Os futuros do Nasdaq (−0,02%) e do S&P 500 (−0,01%) estão planos.\n\n🔎 A minha leitura: o radar (AGLT, MAAS, IREN, GLXY) e a USAR mostram saltos de ontem, que não se confirmam hoje. Não pesquisei causas, porque não vou sugerir nenhuma delas. Com o feriado e pouco volume, as subidas cripto são pouco fiáveis. Dia 28 abre com a MSTR em +16% na semana e a HSAI e a SNDK sem stop ativo até lá. Os 20 € de cada limitam o risco.\n\n🛠 O que faria: não comprar nada hoje. Se ainda não o fez, suba o stop do BTC. Fica a cerca de 5% do preço e arrisca cerca de 1% da carteira, dentro do limite de 2%:\n/stop BTC 44000\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-25T21:15+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Fecho de Natal: Wall Street fechada, só as cripto mexeram. O BTC está nos 46 249 € (+2,2% em 24h), a ETH +2,1% e a SOL +1,3%. O medo cripto continua extremo (15). Os futuros do Nasdaq estão planos (−0,02%).\n\n💼 Balanço do teste (dia 7 de 7): a carteira vale 252,61 €, ou seja +2,61 € (+1,0%) sobre os 250 €. Hoje não houve trades: o último foi ontem, e todos os fechos de ações são de ontem. No total foram 82 trades fechados, 48 ganhos e 34 perdas (58%). As comissões já somam 6,75 €.\n\n🔎 A minha leitura: a disciplina funcionou. Os ganhos foram pequenos (cerca de 0,35 € por trade) e as comissões comeram uma boa parte. A MSTR subiu 7,4% na última sessão, a acompanhar o BTC. Pesquisei e não encontrei notícia própria da empresa, por isso o salto veio do BTC. A lição é que, com 250 €, muitos trades pequenos rendem pouco depois das comissões.\n\n⚠️ Risco aberto: a HSAI e a SNDK (20 € cada) ficam sem stop ativo até segunda, 28/12, às 14:30. Se abrirem em queda, o stop vende ao preço da abertura, que pode ser pior. O stop do BTC continua em 42 000 €.\n\n🛠 O que faria: não abrir nada. Para proteger o ganho do BTC: /stop BTC 44000\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3465,7 +3457,7 @@
   "DOGE:1h": 1797974536
  },
  "slots_done": {
-  "21:15": "2026-12-24",
+  "21:15": "2026-12-25",
   "07:00": "2026-12-25",
   "14:40": "2026-12-25"
  },
