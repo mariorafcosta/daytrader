@@ -3373,14 +3373,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1798009228,
-   "kind": "agendado"
-  },
-  {
-   "ts": 1798036865,
-   "kind": "agendado"
-  },
-  {
    "ts": 1798038075,
    "kind": "evento"
   },
@@ -3423,16 +3415,13 @@
   {
    "ts": 1798268426,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798296069,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-24T21:16+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho de quinta, 24/12, último dia do teste. A carteira vale 251,61 € (+0,6% sobre os 250 €), com 161,79 € livres. O BTC está nos 45 331 € (+3,2% em 24h), com medo extremo (13). A MSTR fechou +7,4% e a COIN +3,6%, por arrasto do cripto.\n\n🔎 Leitura do dia: o bot fez várias micro-vendas automáticas, todas com ganhos de uns 0,35 a 0,45 € (AGLT, IREN, USAR, XE, WIX, MP). A disciplina foi boa, porque entrou pouco dinheiro (20 € por trade) e saiu cedo com lucro. Mas são ganhos pequenos. Na semana são 82 trades fechados (48 ganhos, 34 perdas) e 6,75 € de comissões. Isso é mais do que todo o lucro líquido (+1,61 €). Aprendizagem: muitos trades pequenos pagam muito em comissões. O BTC, com um só trade e stop, deu mais valor com menos esforço.\n\n⚠️ Amanhã (25/12) Wall Street está fechada. Por isso a HSAI (RSI 77) e a SNDK (stop a 86,55 $, preço a 87,46 $) ficam sem proteção até segunda, 28/12. Se abrirem em queda, o stop vende ao preço da abertura, que pode ser pior que o stop. Ambas têm só 20 € cada, por isso o risco é pequeno.\n\n🛠 O que faria: o stop do BTC continua em 42 000 €, a 7% do preço. Para proteger o ganho: /stop BTC 44000. Fica dentro do limite de 2% da carteira. Não abriria posições novas hoje, o mercado está fechado e o dia é de pouco volume.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-25T07:00+00:00",
    "motivos": [
@@ -3460,6 +3449,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Sábado: Wall Street está fechada até segunda, 28/12, às 14:30. Só as cripto mexem. O BTC está nos 45 755 € (−1,5% em 24h), a SOL −3,1% e a DOT −3,2%. O medo cripto continua extremo (15). Os futuros do Nasdaq estão planos (−0,02%). A carteira vale 252,10 €.\n\n🔎 A minha leitura: a MSTR subiu 7,3% na quinta e fechou nos 65,90 $. Pesquisei: a empresa comprou 1 500 BTC (68 M$) e o BTC rebateu. Não há notícia nova própria. Continua 67% abaixo do máximo e o RSI é neutro. No radar (AGLT, MAAS, GLXY, IREN) não pesquisei causas, por isso não sugiro nenhuma. Fim de semana com pouco volume dá movimentos pouco fiáveis.\n\n⚠️ Risco: a HSAI e a SNDK (20 € cada) só podem ser vendidas na segunda. O stop do BTC continua em 42 000 €, e o aviso de proteger o ganho ainda não foi aplicado.\n\n🛠 O que faria: não comprar nada. Subir o stop do BTC. Fica a cerca de 4% do preço e arrisca cerca de 2 € (0,8% da carteira), dentro do limite de 2%:\n/stop BTC 44000\n\nConfiança: média.\n\n🌏 China e Ásia: a noite foi mista. O Hang Seng subiu 0,46%, o Xangai caiu 0,73% e o Nikkei 0,61%. O tema é a lei americana que restringe a exportação de chips de IA para a China. Pequim ameaça «contramedidas resolutas», com restrições a terras raras em estudo. Trump diz que a vai assinar, mas já avisou que pode causar uma guerra comercial. Na terça, a NVDA caiu 4,6% e a AMD 5,8%. Para ti, o risco é a NVDA e a AMD abrirem fracas na segunda. Não tens posições nelas, e a SNDK (chips de memória) pode ser arrastada. Pequim também fala em estímulo fiscal para 2027, o que ajuda o apetite pelo risco, mas só a médio prazo. Nas cripto, não vi notícia chinesa relevante."
+  },
+  {
+   "quando": "2026-12-26T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Hoje é sábado, por isso Wall Street não abriu e não há abertura para analisar. Só abre na segunda, 28/12, às 14:30. As cotações das ações são do último fecho. Os futuros do Nasdaq estão planos (−0,02%) e não dizem nada sobre segunda.\n\n🔎 A minha leitura: só as cripto mexem, com pouco volume. O BTC está nos 46 157 € (−0,4% em 24h) e o medo cripto continua extremo (15). A DOT cai 5,1% e a AVAX 3,8%, sem notícia que o explique. Nas ações, a CRWV subiu 38% em 7 dias e a HSAI 20%, com RSI de 77. Perseguir saltos assim costuma sair caro. Não há resultados de empresas hoje.\n\n⚠️ A HSAI e a SNDK (20 € cada) só podem ser vendidas na segunda. A SNDK está a só 1% acima do stop, em 86,55 $. O stop do BTC continua em 42 000 €.\n\n🛠 O que faria: não comprar nada. Candidatas a compra hoje: não há. Se quiseres proteger o ganho do BTC, o risco é de cerca de 2 € (menos de 1% da carteira):\n/stop BTC 44000\n\nNa segunda, só considero comprar ações depois dos primeiros 30 minutos, com o preço a segurar acima do máximo desse período.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3504,7 +3500,7 @@
  "slots_done": {
   "21:15": "2026-12-25",
   "07:00": "2026-12-26",
-  "14:40": "2026-12-25"
+  "14:40": "2026-12-26"
  },
  "day_start": {
   "date": "2026-12-26",
