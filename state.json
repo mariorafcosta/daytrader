@@ -3751,7 +3751,7 @@
  ],
  "radar_marks": {
   "ZEC": {
-   "d": "2026-12-25",
+   "d": "2026-12-26",
    "lvl": 0,
    "acc": 0
   }
@@ -3763,10 +3763,10 @@
  },
  "auto": {
   "on": true,
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "n": 0,
   "syms": [],
-  "score_done": true,
+  "score_done": false,
   "gap_done": false,
   "cash_told": false
  },
