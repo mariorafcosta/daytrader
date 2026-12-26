@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427408,
- "last_summary": "2026-12-25",
+ "last_summary": "2026-12-26",
  "alerts": {
   "BTC": {
    "brk_dn": 1798257412,
@@ -3373,10 +3373,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1797974173,
-   "kind": "agendado"
-  },
-  {
    "ts": 1798009228,
    "kind": "agendado"
   },
@@ -3423,16 +3419,13 @@
   {
    "ts": 1798233336,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798268426,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-24T17:57+00:00",
-   "motivos": [
-    "SOXL mexeu −4,3% numa hora"
-   ],
-   "texto": "📊 Quinta, 17:57. A SOXL (chips ×3) cai 3,9% na última hora e 4,5% em 24h, para 38,24 $. Como é ×3, isto equivale a uns −1,5% nos chips. AMD −1,6%, NVDA −0,8%. O Nasdaq e o S&P 500 estão a subir, por isso é uma queda só dos chips.\n\n🔎 Leitura: pesquisei e não encontrei notícia de hoje que explique a queda. Os resultados eram de outras quedas de chips, em datas diferentes. Pode ser só realização de lucros: a SOXL subiu 26,8% em 7 dias. Hoje Wall Street fecha às 18:00 com pouco volume, e esses movimentos são pouco fiáveis. Uma queda destas num ETF alavancado não diz muito sobre o dia de amanhã.\n\nDas tuas posições, a SNDK está em 87,18 $, mesmo em cima do stop (86,55 $) e pode vender sozinha. A HSAI tem o stop perto (17,34 $), com RSI 77 e +20% em 7 dias. O BTC está nos 46 211 €, com medo extremo (13).\n\n🛠 O que faria: não comprar chips nem a SOXL, que é demasiado volátil para correr atrás. Para proteger o ganho do BTC, sobe o stop: /stop BTC 44000. Fica a cerca de 4,8% do preço, dentro do limite de 2% da carteira.\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-24T21:16+00:00",
    "motivos": [
@@ -3460,6 +3453,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Fecho de Natal: Wall Street fechada, só as cripto mexeram. O BTC está nos 46 249 € (+2,2% em 24h), a ETH +2,1% e a SOL +1,3%. O medo cripto continua extremo (15). Os futuros do Nasdaq estão planos (−0,02%).\n\n💼 Balanço do teste (dia 7 de 7): a carteira vale 252,61 €, ou seja +2,61 € (+1,0%) sobre os 250 €. Hoje não houve trades: o último foi ontem, e todos os fechos de ações são de ontem. No total foram 82 trades fechados, 48 ganhos e 34 perdas (58%). As comissões já somam 6,75 €.\n\n🔎 A minha leitura: a disciplina funcionou. Os ganhos foram pequenos (cerca de 0,35 € por trade) e as comissões comeram uma boa parte. A MSTR subiu 7,4% na última sessão, a acompanhar o BTC. Pesquisei e não encontrei notícia própria da empresa, por isso o salto veio do BTC. A lição é que, com 250 €, muitos trades pequenos rendem pouco depois das comissões.\n\n⚠️ Risco aberto: a HSAI e a SNDK (20 € cada) ficam sem stop ativo até segunda, 28/12, às 14:30. Se abrirem em queda, o stop vende ao preço da abertura, que pode ser pior. O stop do BTC continua em 42 000 €.\n\n🛠 O que faria: não abrir nada. Para proteger o ganho do BTC: /stop BTC 44000\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-26T07:00+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Sábado: Wall Street está fechada até segunda, 28/12, às 14:30. Só as cripto mexem. O BTC está nos 45 755 € (−1,5% em 24h), a SOL −3,1% e a DOT −3,2%. O medo cripto continua extremo (15). Os futuros do Nasdaq estão planos (−0,02%). A carteira vale 252,10 €.\n\n🔎 A minha leitura: a MSTR subiu 7,3% na quinta e fechou nos 65,90 $. Pesquisei: a empresa comprou 1 500 BTC (68 M$) e o BTC rebateu. Não há notícia nova própria. Continua 67% abaixo do máximo e o RSI é neutro. No radar (AGLT, MAAS, GLXY, IREN) não pesquisei causas, por isso não sugiro nenhuma. Fim de semana com pouco volume dá movimentos pouco fiáveis.\n\n⚠️ Risco: a HSAI e a SNDK (20 € cada) só podem ser vendidas na segunda. O stop do BTC continua em 42 000 €, e o aviso de proteger o ganho ainda não foi aplicado.\n\n🛠 O que faria: não comprar nada. Subir o stop do BTC. Fica a cerca de 4% do preço e arrisca cerca de 2 € (0,8% da carteira), dentro do limite de 2%:\n/stop BTC 44000\n\nConfiança: média.\n\n🌏 China e Ásia: a noite foi mista. O Hang Seng subiu 0,46%, o Xangai caiu 0,73% e o Nikkei 0,61%. O tema é a lei americana que restringe a exportação de chips de IA para a China. Pequim ameaça «contramedidas resolutas», com restrições a terras raras em estudo. Trump diz que a vai assinar, mas já avisou que pode causar uma guerra comercial. Na terça, a NVDA caiu 4,6% e a AMD 5,8%. Para ti, o risco é a NVDA e a AMD abrirem fracas na segunda. Não tens posições nelas, e a SNDK (chips de memória) pode ser arrastada. Pequim também fala em estímulo fiscal para 2027, o que ajuda o apetite pelo risco, mas só a médio prazo. Nas cripto, não vi notícia chinesa relevante."
   }
  ],
  "marks": {
@@ -3503,12 +3503,12 @@
  },
  "slots_done": {
   "21:15": "2026-12-25",
-  "07:00": "2026-12-25",
+  "07:00": "2026-12-26",
   "14:40": "2026-12-25"
  },
  "day_start": {
-  "date": "2026-12-25",
-  "equity": 252.86366731654002
+  "date": "2026-12-26",
+  "equity": 252.09643904777778
  },
  "opinions": [
   {
