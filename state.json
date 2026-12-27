@@ -3373,10 +3373,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1798135027,
-   "kind": "evento"
-  },
-  {
    "ts": 1798146943,
    "kind": "agendado"
   },
@@ -3411,16 +3407,13 @@
   {
    "ts": 1798382476,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798406130,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-25T21:15+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho de Natal: Wall Street fechada, só as cripto mexeram. O BTC está nos 46 249 € (+2,2% em 24h), a ETH +2,1% e a SOL +1,3%. O medo cripto continua extremo (15). Os futuros do Nasdaq estão planos (−0,02%).\n\n💼 Balanço do teste (dia 7 de 7): a carteira vale 252,61 €, ou seja +2,61 € (+1,0%) sobre os 250 €. Hoje não houve trades: o último foi ontem, e todos os fechos de ações são de ontem. No total foram 82 trades fechados, 48 ganhos e 34 perdas (58%). As comissões já somam 6,75 €.\n\n🔎 A minha leitura: a disciplina funcionou. Os ganhos foram pequenos (cerca de 0,35 € por trade) e as comissões comeram uma boa parte. A MSTR subiu 7,4% na última sessão, a acompanhar o BTC. Pesquisei e não encontrei notícia própria da empresa, por isso o salto veio do BTC. A lição é que, com 250 €, muitos trades pequenos rendem pouco depois das comissões.\n\n⚠️ Risco aberto: a HSAI e a SNDK (20 € cada) ficam sem stop ativo até segunda, 28/12, às 14:30. Se abrirem em queda, o stop vende ao preço da abertura, que pode ser pior. O stop do BTC continua em 42 000 €.\n\n🛠 O que faria: não abrir nada. Para proteger o ganho do BTC: /stop BTC 44000\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-26T07:00+00:00",
    "motivos": [
@@ -3448,6 +3441,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Hoje é domingo: Wall Street está fechada e não houve abertura. Abre amanhã (28/12) às 14:30. As cotações das ações são do último fecho. Os futuros do Nasdaq estão em −0,09% e não dizem nada sobre segunda.\n\nO que mudou desde a manhã: o BTC subiu para 46 730 € (+1,3% em 24h) e o medo cripto continua extremo (16). A carteira vale 253,19 €. No último fecho, a MSTR fechou a +7,4% e a COIN a +3,6%. Foi um movimento de ações ligadas a cripto, e o BTC acompanha-o hoje.\n\n🔎 A minha leitura: não pesquisei notícias de propósito. Com o mercado fechado, não há abertura para explicar. No radar, a GLXY (+8,9%) e a IREN (+8,6%) são saltos de sexta que já passaram, e continuo sem razão confirmada. A HSAI e a SNDK (20 € cada) só vendem na segunda. A SNDK está a 1% do stop (86,55 $). A HSAI está a 2,5% do stop (17,34 $).\n\n🛠 O que faria: não comprar nada. Candidatas para hoje: não há. Na segunda, só considero comprar ações depois dos primeiros 30 minutos, com o preço a segurar acima do máximo desse período. O stop do BTC continua em 42 000 €. Se quiseres proteger o ganho, o risco é de cerca de 3 € (1,1% da carteira, dentro do limite de 2%):\n/stop BTC 44000\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-27T21:15+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Fecho do dia (domingo): Wall Street fechada e nenhum trade hoje. O último trade foi a 24/12. O BTC está nos 46 560 € (+1,1% em 24h) e o medo cripto continua extremo (16). Os futuros do Nasdaq estão planos (−0,09%). A carteira vale 253,03 € (+1,2% em 7 dias).\n\n🔎 Balanço da semana (dia 7 de 7):\n- Foram 82 trades fechados: 48 ganhos e 34 perdas (58%). A disciplina foi boa, porque as vendas automáticas renderam cerca de 0,35 € cada.\n- As comissões custaram 6,75 €. Sem elas, o resultado seria uns 9,8 € em vez de 3 €. Muitos trades pequenos fazem as comissões comerem quase todo o lucro.\n- Erro a evitar: abrir posições em saltos sem razão confirmada. Quase não há ganho a compensar o risco.\n- Ficaram 3 posições abertas: BTC, HSAI e SNDK. A HSAI e a SNDK só vendem na segunda. A SNDK está a 1% do stop (86,55 $) e a HSAI a 2,5% (17,34 $).\n\n🛠 O que faria: não comprar nada. Com a bolsa fechada e as cripto em medo extremo, não há vantagem em forçar. Só falta subir o stop do BTC, que continua em 42 000 €. O risco é de cerca de 3 € (1,1% da carteira):\n/stop BTC 44000\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3490,7 +3490,7 @@
   "DOGE:1h": 1797974536
  },
  "slots_done": {
-  "21:15": "2026-12-26",
+  "21:15": "2026-12-27",
   "07:00": "2026-12-27",
   "14:40": "2026-12-27"
  },
