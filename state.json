@@ -14,7 +14,7 @@
   },
   "SOL": {
    "brk_dn": 1798337939,
-   "brk_up": 1798359955,
+   "brk_up": 1798382459,
    "move": 1797972107
   },
   "XRP": {
@@ -60,7 +60,7 @@
   },
   "AVAX": {
    "brk_dn": 1798276801,
-   "brk_up": 1798359955,
+   "brk_up": 1798382397,
    "move": 1797972107
   },
   "DOT": {
@@ -3373,10 +3373,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1798123244,
-   "kind": "agendado"
-  },
-  {
    "ts": 1798135027,
    "kind": "evento"
   },
@@ -3411,16 +3407,13 @@
   {
    "ts": 1798354853,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798382476,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-25T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Hoje é Natal e Wall Street está fechada, por isso não houve abertura. As ações mostradas (TSLA, NVDA, AMD, COIN, MSTR, PLTR, ANT) são os fechos de ontem. Não se pode comprar nenhuma até segunda, 28/12, às 14:30.\n\nSó as cripto mexem. O BTC está nos 46 300 € (+2,3% em 24h) e a ETH nos 1 477 € (+1,1%). O medo cripto continua extremo (15). Os futuros do Nasdaq (−0,02%) e do S&P 500 (−0,01%) estão planos.\n\n🔎 A minha leitura: o radar (AGLT, MAAS, IREN, GLXY) e a USAR mostram saltos de ontem, que não se confirmam hoje. Não pesquisei causas, porque não vou sugerir nenhuma delas. Com o feriado e pouco volume, as subidas cripto são pouco fiáveis. Dia 28 abre com a MSTR em +16% na semana e a HSAI e a SNDK sem stop ativo até lá. Os 20 € de cada limitam o risco.\n\n🛠 O que faria: não comprar nada hoje. Se ainda não o fez, suba o stop do BTC. Fica a cerca de 5% do preço e arrisca cerca de 1% da carteira, dentro do limite de 2%:\n/stop BTC 44000\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-25T21:15+00:00",
    "motivos": [
@@ -3448,6 +3441,13 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Domingo, Wall Street fechada até segunda (28/12, 14:30). Só as cripto mexem. O BTC está nos 46 108 € (+0,8% em 24h). O medo cripto continua extremo (16). Os futuros do Nasdaq estão planos (−0,09%). A carteira vale 252,49 €.\n\n🔎 A minha leitura: pesquisei a CRWV (+38% em 7 dias) e a HSAI (+20%). Não encontrei uma causa clara e datada. A HSAI parece ter apoio nas entregas de lidar (+51% no 3.º trimestre). Mesmo assim, o RSI da HSAI está em 77 e a CRWV subiu demasiado depressa. Perseguir estes saltos costuma sair caro. No radar (AGLT, MAAS, GLXY, IREN) continuo sem razão confirmada, por isso não sugiro nenhuma. Não há resultados hoje.\n\n⚠️ A HSAI e a SNDK (20 € cada) só vendem na segunda. A SNDK está a só 1% acima do stop (86,55 $).\n\n🛠 O que faria: não comprar nada. Falta subir o stop do BTC, que continua em 42 000 €. O risco é de cerca de 2 € (menos de 1% da carteira):\n/stop BTC 44000\n\nConfiança: média.\n\n🌏 China e Ásia: noite calma. O Hang Seng subiu 0,46%, o Xangai caiu 0,73% e o Nikkei 0,61%. As notícias falam de dúvidas de Trump sobre as restrições amplas a chips e de uma trégua EUA–China, mas pouco concreto. Para ti: o risco é a NVDA e a AMD abrirem voláteis na segunda, e a SNDK pode ser arrastada. Nas cripto, não vi notícia chinesa relevante."
+  },
+  {
+   "quando": "2026-12-27T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Hoje é domingo: Wall Street está fechada e não houve abertura. Abre amanhã (28/12) às 14:30. As cotações das ações são do último fecho. Os futuros do Nasdaq estão em −0,09% e não dizem nada sobre segunda.\n\nO que mudou desde a manhã: o BTC subiu para 46 730 € (+1,3% em 24h) e o medo cripto continua extremo (16). A carteira vale 253,19 €. No último fecho, a MSTR fechou a +7,4% e a COIN a +3,6%. Foi um movimento de ações ligadas a cripto, e o BTC acompanha-o hoje.\n\n🔎 A minha leitura: não pesquisei notícias de propósito. Com o mercado fechado, não há abertura para explicar. No radar, a GLXY (+8,9%) e a IREN (+8,6%) são saltos de sexta que já passaram, e continuo sem razão confirmada. A HSAI e a SNDK (20 € cada) só vendem na segunda. A SNDK está a 1% do stop (86,55 $). A HSAI está a 2,5% do stop (17,34 $).\n\n🛠 O que faria: não comprar nada. Candidatas para hoje: não há. Na segunda, só considero comprar ações depois dos primeiros 30 minutos, com o preço a segurar acima do máximo desse período. O stop do BTC continua em 42 000 €. Se quiseres proteger o ganho, o risco é de cerca de 3 € (1,1% da carteira, dentro do limite de 2%):\n/stop BTC 44000\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3492,7 +3492,7 @@
  "slots_done": {
   "21:15": "2026-12-26",
   "07:00": "2026-12-27",
-  "14:40": "2026-12-26"
+  "14:40": "2026-12-27"
  },
  "day_start": {
   "date": "2026-12-27",
