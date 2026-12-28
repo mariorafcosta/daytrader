@@ -3605,10 +3605,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1798233336,
-   "kind": "agendado"
-  },
-  {
    "ts": 1798268426,
    "kind": "agendado"
   },
@@ -3651,16 +3647,13 @@
   {
    "ts": 1798489844,
    "kind": "evento"
+  },
+  {
+   "ts": 1798492568,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-28T07:00+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "📊 Bom dia. Hoje é segunda: Wall Street abre às 14:30. O BTC está nos 45 280 € (−2% em 24h) e o medo cripto continua extremo (13). Os futuros do Nasdaq estão em −0,7%, por isso a abertura pode ser fraca. A carteira vale 251,59 €.\n\n🔎 A minha leitura: a MSTR (+7,4%) e a COIN (+3,6%) subiram na sexta, mas o BTC já recuou 2%. Isso sugere que a subida delas pode devolver parte hoje. Pesquisei e não encontrei notícia de sexta que explique o salto. Só vi que a Strategy continua a comprar BTC. A HSAI e a SNDK (20 € cada) vendem hoje às 14:30 se tocarem no stop. A SNDK está a 1% do stop (86,55 $). A HSAI está a 2,5% do stop (17,34 $). Não encontrei notícias recentes sobre nenhuma delas. Com o futuro do Nasdaq a −0,7%, o risco de ativar o stop é real. Nos destaques do radar (AGLT, MAAS, GLXY, IREN) não há razão confirmada para o salto, por isso não sugiro nenhum.\n\n🌏 China e Ásia: a noite foi fraca e sem notícias relevantes. O Hang Seng caiu 1,19%, Xangai 0,24% e o Nikkei 0,49%. Não encontrei nada concreto de Pequim. O recuo de Hong Kong pode pesar um pouco nas cripto esta manhã e na COIN e MSTR à abertura. Em resultados, hoje só apresenta a DRVN, que não é relevante para ti.\n\n🛠 O que faria: não fazer nada. Não comprar ações antes dos primeiros 30 minutos. Com o mercado a abrir em baixa e o medo cripto extremo, não vale a pena forçar entradas. Para proteger o ganho do BTC, o risco é de cerca de 3 € (1,2% da carteira, dentro do limite de 2%):\n/stop BTC 44000\n\nConfiança: média.\n\nFontes: [Cripto, 21/12](https://investingnews.com/cryptocurrency-market-recap-21122026-sec-cftc/), [Sandisk, dezembro](https://financefeeds.com/sandisk-sndk-stock-86-sunday-week-ahead-of-micron-results-bull-102-bear-74/)"
-  },
   {
    "quando": "2026-12-28T11:03+00:00",
    "motivos": [
@@ -3688,6 +3681,13 @@
     "UNG mexeu −11,7% em 24h"
    ],
    "texto": "📊 O UNG (gás natural) cai 11,7% em 24h, para 8,95 $, e perde 18% em 7 dias. Já caía 10% na pré-abertura. Os futuros do Nasdaq estão em −0,4% e o BTC em 45 603 € (−2,9%, medo cripto em 13).\n\n🔎 A minha leitura: pesquisei e encontrei uma causa provável, mas não a confirmei para hoje. Os futuros do gás vinham a cair desde dia 23, cerca de −10% em 7 dias. Os motivos apontados foram tempo ameno, produção perto de recordes e petróleo a descer. Não vi nenhuma notícia específica de hoje. O UNG é um ETF de futuros e perde valor com o tempo, por isso apanhar uma faca a cair é má ideia. Também não corras atrás do radar (NLST, USAR). Não vi razão clara para as subidas.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Está a 154,13 $ (−1,9%), com o RSI em 73. O stop em 144,66 $ mantém o risco dentro dos 2%.\n\nA KSS (automática) está a 22,86 $, a só 1,6% do stop (22,50 $). O stop trata dela sozinho. Hoje o modo automático perdeu nas compras PLBL, MAAS e IREN. Isso lembra que perseguir saltos sem notícia dá pouco.\n\n🛠 O que faria: não fazer nada. Tens 126 € livres, e é melhor guardá-los do que comprar um ativo em queda sem causa clara. Sugiro só apertar o stop do BTC para proteger o ganho:\n/stop BTC 43500\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-28T21:16+00:00",
+   "motivos": [
+    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
+   ],
+   "texto": "📊 Fecho do dia 7 de 7. A carteira vale 246,83 €, ou seja −1,3% face aos 250 € iniciais. Wall Street fechou em baixa: IONQ −4,6%, COIN −3,1%, ANT −1,9%, TSLA −1,9%. O BTC está a 45 712 € (−1,8%), com medo extremo (13). Os futuros do Nasdaq estão em −0,25%.\n\n🔎 Trades de hoje (todos automáticos): 2 ganhos (USAR +0,39 €, NLST +0,36 €) e 4 perdas (PLBL −1,14 €, IREN −1,09 €, MAAS −1,06 €, KSS −0,40 €). Saldo ≈ −2,9 €. Os que não tinham notícia (MAAS, NLST, PLBL) deram no total −1,8 €. Perseguir saltos sem causa clara, com comissões, perde mais vezes do que ganha. No total da semana são 50 ganhos e 40 perdas, mas 7,24 € em comissões. Isso pesa muito numa carteira de 250 €.\n\nAs posições manuais (BTC e ANT, 50 € cada) seguram bem. Os stops estão dentro dos 2% de risco. O BTC tem stop a 42 000 €. O apertar para 43 500 € ainda não foi aplicado.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Tem RSI 73 e só 26 dias de bolsa. Não mexia no stop (144,66 $).\n\n🛠 O que faria: não comprar nada. As ações estão fechadas, e no último dia um novo risco só serve para adivinhar. Só apertava o stop do BTC:\n/stop BTC 43500\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3732,7 +3732,7 @@
   "UNG:vol": 1798468903
  },
  "slots_done": {
-  "21:15": "2026-12-27",
+  "21:15": "2026-12-28",
   "07:00": "2026-12-28",
   "14:40": "2026-12-28"
  },
