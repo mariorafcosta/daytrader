@@ -101,7 +101,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 127.58506514461942,
+  "cash": 107.58506514461942,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -126,6 +126,18 @@
     "opened": 1798469156,
     "trail_after_half": false,
     "noticia": true
+   },
+   "PLBL": {
+    "qty": 2.664247625,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 7.6,
+    "auto": "acel",
+    "entry": 8.0,
+    "peak": 8.0,
+    "opened": 1798486903,
+    "trail_after_half": false,
+    "noticia": false
    }
   },
   "trades": [
@@ -2027,12 +2039,30 @@
     "pnl": -1.0561048419969268,
     "auto": "acel",
     "noticia": false
+   },
+   {
+    "t": "2026-12-28T19:41+00:00",
+    "side": "compra",
+    "sym": "PLBL",
+    "qty": 2.664247625,
+    "price": 8.0,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": false
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 246.57780986421386,
-   "positions": {},
+   "cash": 226.57780986421386,
+   "positions": {
+    "PLBL": {
+     "amount": 20.0,
+     "entry": 8.0,
+     "kind": "stock",
+     "opened": 1798486903
+    }
+   },
    "trades": [
     {
      "t": "2026-12-11T15:29+00:00",
@@ -2487,7 +2517,7 @@
    ]
   },
   "cfd": {
-   "cash": 238.5924031231032,
+   "cash": 218.5924031231032,
    "positions": {
     "KSS": {
      "margin": 20.0,
@@ -2495,6 +2525,13 @@
      "entry": 23.2450008392334,
      "kind": "stock",
      "opened": 1798469157
+    },
+    "PLBL": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 8.0,
+     "kind": "stock",
+     "opened": 1798486903
     }
    },
    "trades": [
@@ -4929,8 +4966,8 @@
   },
   "PLBL": {
    "d": "2026-12-28",
-   "lvl": 0,
-   "acc": 0
+   "lvl": 10,
+   "acc": 1798486903.0456452
   },
   "KTB": {
    "d": "2026-12-28",
@@ -5116,6 +5153,16 @@
    "d": "2026-12-28",
    "lvl": 0,
    "acc": 0
+  },
+  "GRND": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LRCX": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -5126,13 +5173,14 @@
  "auto": {
   "on": true,
   "day": "2026-12-28",
-  "n": 5,
+  "n": 6,
   "syms": [
    "KSS",
    "USAR",
    "IREN",
    "MAAS",
-   "NLST"
+   "NLST",
+   "PLBL"
   ],
   "score_done": false,
   "gap_done": true,
@@ -5192,11 +5240,11 @@
   ]
  },
  "undo": {
-  "ts": 1798477093,
-  "n": 176,
+  "ts": 1798486903,
+  "n": 177,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 108.64116998661635,
+   "cash": 127.58506514461942,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -5221,18 +5269,6 @@
      "opened": 1798469156,
      "trail_after_half": false,
      "noticia": true
-    },
-    "MAAS": {
-     "qty": 0.9895112183265498,
-     "cost": 20.0,
-     "kind": "stock",
-     "stop": 20.4725,
-     "auto": "acel",
-     "entry": 21.549999237060547,
-     "peak": 21.55,
-     "opened": 1798473685,
-     "trail_after_half": false,
-     "noticia": false
     }
    },
    "trades": [
@@ -7122,19 +7158,24 @@
      "pnl": 0.3609377520182804,
      "auto": "acel",
      "noticia": false
+    },
+    {
+     "t": "2026-12-28T16:58+00:00",
+     "side": "venda",
+     "sym": "MAAS",
+     "qty": 0.9895112183265498,
+     "price": 20.459999084472656,
+     "eur": 18.972353688535875,
+     "fee": 0.028458530532803814,
+     "pnl": -1.0561048419969268,
+     "auto": "acel",
+     "noticia": false
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 226.6950932920223,
-    "positions": {
-     "USAR": {
-      "amount": 20.0,
-      "entry": 6.588900089263916,
-      "kind": "stock",
-      "opened": 1798470408
-     }
-    },
+    "cash": 246.57780986421386,
+    "positions": {},
     "trades": [
      {
       "t": "2026-12-11T15:29+00:00",
@@ -7579,11 +7620,17 @@
       "sym": "KSS",
       "pnl": -0.24900480106998907,
       "why": "2 h"
+     },
+     {
+      "t": "2026-12-28T17:07+00:00",
+      "sym": "USAR",
+      "pnl": -0.11728342780844261,
+      "why": "2 h"
      }
     ]
    },
    "cfd": {
-    "cash": 223.85040865060859,
+    "cash": 238.5924031231032,
     "positions": {
      "KSS": {
       "margin": 20.0,
@@ -7591,13 +7638,6 @@
       "entry": 23.2450008392334,
       "kind": "stock",
       "opened": 1798469157
-     },
-     "MAAS": {
-      "margin": 20.0,
-      "lev": 5,
-      "entry": 21.549999237060547,
-      "kind": "stock",
-      "opened": 1798473686
      }
     },
     "trades": [
@@ -8116,6 +8156,13 @@
       "t": "2026-12-28T16:37+00:00",
       "sym": "NLST",
       "pnl": 1.872536897231303,
+      "margin": 20.0,
+      "forced": false
+     },
+     {
+      "t": "2026-12-28T16:58+00:00",
+      "sym": "MAAS",
+      "pnl": -5.258005527505383,
       "margin": 20.0,
       "forced": false
      }
