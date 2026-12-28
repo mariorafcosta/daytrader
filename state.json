@@ -101,7 +101,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 108.9862078342604,
+  "cash": 88.9862078342604,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -136,6 +136,18 @@
     "entry": 6.588900089263916,
     "peak": 6.595,
     "opened": 1798470407,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "IREN": {
+    "qty": 1.5153915133937848,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 13.3617496,
+    "auto": "acel",
+    "entry": 14.0649995803833,
+    "peak": 14.0649995803833,
+    "opened": 1798470973,
     "trail_after_half": false,
     "noticia": true
    }
@@ -1958,11 +1970,22 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-28T15:16+00:00",
+    "side": "compra",
+    "sym": "IREN",
+    "qty": 1.5153915133937848,
+    "price": 14.0649995803833,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 207.3216676262702,
+   "cash": 187.3216676262702,
    "positions": {
     "KSS": {
      "amount": 20.0,
@@ -1975,6 +1998,12 @@
      "entry": 6.588900089263916,
      "kind": "stock",
      "opened": 1798470408
+    },
+    "IREN": {
+     "amount": 20.0,
+     "entry": 14.0649995803833,
+     "kind": "stock",
+     "opened": 1798470973
     }
    },
    "trades": [
@@ -2401,7 +2430,7 @@
    ]
   },
   "cfd": {
-   "cash": 225.2335722817529,
+   "cash": 205.2335722817529,
    "positions": {
     "KSS": {
      "margin": 20.0,
@@ -2416,6 +2445,13 @@
      "entry": 6.588900089263916,
      "kind": "stock",
      "opened": 1798470408
+    },
+    "IREN": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 14.0649995803833,
+     "kind": "stock",
+     "opened": 1798470973
     }
    },
    "trades": [
@@ -4814,6 +4850,21 @@
    "d": "2026-12-28",
    "lvl": 0,
    "acc": 0
+  },
+  "MDA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PLBL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KTB": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4824,10 +4875,11 @@
  "auto": {
   "on": true,
   "day": "2026-12-28",
-  "n": 2,
+  "n": 3,
   "syms": [
    "KSS",
-   "USAR"
+   "USAR",
+   "IREN"
   ],
   "score_done": false,
   "gap_done": true,
@@ -4887,11 +4939,11 @@
   ]
  },
  "undo": {
-  "ts": 1798470407,
-  "n": 169,
+  "ts": 1798470973,
+  "n": 170,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 128.9862078342604,
+   "cash": 108.9862078342604,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -4914,6 +4966,18 @@
      "entry": 23.2450008392334,
      "peak": 23.685,
      "opened": 1798469156,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "USAR": {
+     "qty": 3.234528329656442,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 6.26525,
+     "auto": "acel",
+     "entry": 6.588900089263916,
+     "peak": 6.595,
+     "opened": 1798470407,
      "trail_after_half": false,
      "noticia": true
     }
@@ -6725,17 +6789,34 @@
      "fee": 0.03,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-28T15:06+00:00",
+     "side": "compra",
+     "sym": "USAR",
+     "qty": 3.234528329656442,
+     "price": 6.588900089263916,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 227.3216676262702,
+    "cash": 207.3216676262702,
     "positions": {
      "KSS": {
       "amount": 20.0,
       "entry": 23.2450008392334,
       "kind": "stock",
       "opened": 1798469157
+     },
+     "USAR": {
+      "amount": 20.0,
+      "entry": 6.588900089263916,
+      "kind": "stock",
+      "opened": 1798470408
      }
     },
     "trades": [
@@ -7162,7 +7243,7 @@
     ]
    },
    "cfd": {
-    "cash": 245.2335722817529,
+    "cash": 225.2335722817529,
     "positions": {
      "KSS": {
       "margin": 20.0,
@@ -7170,6 +7251,13 @@
       "entry": 23.2450008392334,
       "kind": "stock",
       "opened": 1798469157
+     },
+     "USAR": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 6.588900089263916,
+      "kind": "stock",
+      "opened": 1798470408
      }
     },
     "trades": [
