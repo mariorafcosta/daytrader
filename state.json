@@ -143,10 +143,10 @@
     "qty": 3.6825508014642776,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 5.567,
+    "stop": 5.586,
     "auto": "acel",
     "entry": 5.789999961853027,
-    "peak": 5.86,
+    "peak": 5.88,
     "opened": 1798474002,
     "trail_after_half": false,
     "noticia": false
@@ -5029,6 +5029,16 @@
    "acc": 0
   },
   "HOG": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BRVE": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PAXG": {
    "d": "2026-12-28",
    "lvl": 0,
    "acc": 0
