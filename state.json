@@ -3803,7 +3803,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-25",
-  "pre": "2026-12-25"
+  "pre": "2026-12-28"
  },
  "auto": {
   "on": true,
@@ -3815,12 +3815,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-25",
+  "dia": "2026-12-28",
   "saltos": [
    {
+    "sym": "AGLT",
+    "chg": 21.05,
+    "price": 17.6,
+    "resultados": false
+   },
+   {
+    "sym": "MAAS",
+    "chg": 15.03,
+    "price": 23.5,
+    "resultados": false
+   },
+   {
     "sym": "USAR",
-    "chg": 5.66,
-    "price": 6.44,
+    "chg": 14.95,
+    "price": 6.6901,
+    "resultados": false
+   },
+   {
+    "sym": "ONDS",
+    "chg": 10.43,
+    "price": 5.19,
+    "resultados": false
+   },
+   {
+    "sym": "UNG",
+    "chg": -10.14,
+    "price": 9.3,
+    "resultados": false
+   },
+   {
+    "sym": "SOXL",
+    "chg": -9.09,
+    "price": 36.4094,
+    "resultados": false
+   },
+   {
+    "sym": "MXL",
+    "chg": -8.5,
+    "price": 45.22,
+    "resultados": false
+   },
+   {
+    "sym": "VSAT",
+    "chg": -6.6,
+    "price": 59.7,
     "resultados": false
    }
   ]
