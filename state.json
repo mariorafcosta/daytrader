@@ -3606,10 +3606,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1798209666,
-   "kind": "agendado"
-  },
-  {
    "ts": 1798233336,
    "kind": "agendado"
   },
@@ -3652,16 +3648,13 @@
   {
    "ts": 1798468851,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798489844,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-27T21:15+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho do dia (domingo): Wall Street fechada e nenhum trade hoje. O último trade foi a 24/12. O BTC está nos 46 560 € (+1,1% em 24h) e o medo cripto continua extremo (16). Os futuros do Nasdaq estão planos (−0,09%). A carteira vale 253,03 € (+1,2% em 7 dias).\n\n🔎 Balanço da semana (dia 7 de 7):\n- Foram 82 trades fechados: 48 ganhos e 34 perdas (58%). A disciplina foi boa, porque as vendas automáticas renderam cerca de 0,35 € cada.\n- As comissões custaram 6,75 €. Sem elas, o resultado seria uns 9,8 € em vez de 3 €. Muitos trades pequenos fazem as comissões comerem quase todo o lucro.\n- Erro a evitar: abrir posições em saltos sem razão confirmada. Quase não há ganho a compensar o risco.\n- Ficaram 3 posições abertas: BTC, HSAI e SNDK. A HSAI e a SNDK só vendem na segunda. A SNDK está a 1% do stop (86,55 $) e a HSAI a 2,5% (17,34 $).\n\n🛠 O que faria: não comprar nada. Com a bolsa fechada e as cripto em medo extremo, não há vantagem em forçar. Só falta subir o stop do BTC, que continua em 42 000 €. O risco é de cerca de 3 € (1,1% da carteira):\n/stop BTC 44000\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-28T07:00+00:00",
    "motivos": [
@@ -3689,6 +3682,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Wall Street abriu em baixa, com tudo no vermelho. Variações face ao fecho anterior:\n- NVDA −2,1%, AMD −2,4%, TSLA −1,9%, PLTR −2,0%\n- COIN −3,4%, MSTR −3,1%\n- ANT −1,9%, a 154,17 $\n- Futuros do Nasdaq −0,8%, cripto em medo extremo (13)\n\n🔎 A minha leitura: o peso vem dos chips. O Congresso aprovou restrições mais duras à exportação de chips de IA para a China, e a Ásia fechou em baixa por isso (Hang Seng −1,4%). Isso pesa na NVDA e na AMD. COIN e MSTR caem por arrasto do BTC (−2,7%). Não é um dia de euforia. Os saltos da pré-abertura (AGLT +21%, MAAS +15%, USAR +15%) não têm causa clara nas notícias que vi. Não corras atrás deles. Os primeiros 30 minutos são os mais voláteis.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Entrou em bolsa há 26 dias, o RSI está em 73 e subiu 17% em 7 dias. A compra de 50 € das 14:31 tem stop em 144,66 $, a cerca de 6% do preço atual, com um risco de uns 3 € (1,2% da carteira). Está dentro da regra e não mexia nele.\n\n🛠 O que faria: não fazer nada. Hoje não há boas candidatas, porque com o futuro do Nasdaq negativo e as notícias sobre chips, comprar agora é adivinhar. Mantém os 149 € livres. Se quiseres reavaliar, espera até depois das 15:10 por um preço que segure acima do mínimo dos primeiros 30 minutos.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-28T20:31+00:00",
+   "motivos": [
+    "UNG mexeu −11,7% em 24h"
+   ],
+   "texto": "📊 O UNG (gás natural) cai 11,7% em 24h, para 8,95 $, e perde 18% em 7 dias. Já caía 10% na pré-abertura. Os futuros do Nasdaq estão em −0,4% e o BTC em 45 603 € (−2,9%, medo cripto em 13).\n\n🔎 A minha leitura: pesquisei e encontrei uma causa provável, mas não a confirmei para hoje. Os futuros do gás vinham a cair desde dia 23, cerca de −10% em 7 dias. Os motivos apontados foram tempo ameno, produção perto de recordes e petróleo a descer. Não vi nenhuma notícia específica de hoje. O UNG é um ETF de futuros e perde valor com o tempo, por isso apanhar uma faca a cair é má ideia. Também não corras atrás do radar (NLST, USAR). Não vi razão clara para as subidas.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Está a 154,13 $ (−1,9%), com o RSI em 73. O stop em 144,66 $ mantém o risco dentro dos 2%.\n\nA KSS (automática) está a 22,86 $, a só 1,6% do stop (22,50 $). O stop trata dela sozinho. Hoje o modo automático perdeu nas compras PLBL, MAAS e IREN. Isso lembra que perseguir saltos sem notícia dá pouco.\n\n🛠 O que faria: não fazer nada. Tens 126 € livres, e é melhor guardá-los do que comprar um ativo em queda sem causa clara. Sugiro só apertar o stop do BTC para proteger o ganho:\n/stop BTC 43500\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3729,7 +3729,7 @@
   "SOL:24h": 1797669617,
   "VKTX:vol": 1797885347,
   "DOGE:1h": 1797974536,
-  "UNG:24h": 1798468210,
+  "UNG:24h": 1798489830,
   "UNG:vol": 1798468903
  },
  "slots_done": {
