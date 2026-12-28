@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427415,
+ "tg_offset": 147427418,
  "last_summary": "2026-12-28",
  "alerts": {
   "BTC": {
@@ -99,7 +99,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 161.78778355157576,
+  "cash": 148.9862078342604,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -107,29 +107,11 @@
     "kind": "crypto",
     "stop": 42000.37142857
    },
-   "HSAI": {
-    "qty": 1.1833910548501543,
-    "cost": 20.0,
+   "ANT": {
+    "qty": 0.3419932854125668,
+    "cost": 50.0,
     "kind": "stock",
-    "stop": 17.3375,
-    "auto": "acel",
-    "entry": 18.06999969482422,
-    "peak": 18.25,
-    "opened": 1798123548,
-    "trail_after_half": false,
-    "noticia": true
-   },
-   "SNDK": {
-    "qty": 0.23557944345463605,
-    "cost": 20.0,
-    "kind": "stock",
-    "stop": 86.5545,
-    "auto": "acel",
-    "entry": 90.77140045166016,
-    "peak": 91.11,
-    "opened": 1798123550,
-    "trail_after_half": false,
-    "noticia": true
+    "stop": 144.65679169
    }
   },
   "trades": [
@@ -1895,6 +1877,39 @@
     "pnl": 0.4418876093588153,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-28T14:30+00:00",
+    "side": "venda",
+    "sym": "SNDK",
+    "qty": 0.23557944345463605,
+    "price": 83.56,
+    "eur": 18.44375367288428,
+    "fee": 0.02766563050932642,
+    "pnl": -1.5839119576250447,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-28T14:30+00:00",
+    "side": "venda",
+    "sym": "HSAI",
+    "qty": 1.1833910548501543,
+    "price": 16.969999313354492,
+    "eur": 18.810552068412296,
+    "fee": 0.028215828102618443,
+    "pnl": -1.2176637596903213,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-28T14:31+00:00",
+    "side": "compra",
+    "sym": "ANT",
+    "qty": 0.3419932854125668,
+    "price": 155.8800048828125,
+    "eur": 50.0,
+    "fee": 0.075
    }
   ],
   "final_sent": true,
@@ -2325,23 +2340,8 @@
    ]
   },
   "cfd": {
-   "cash": 239.8455855458293,
-   "positions": {
-    "HSAI": {
-     "margin": 20.0,
-     "lev": 5,
-     "entry": 18.06999969482422,
-     "kind": "stock",
-     "opened": 1798123549
-    },
-    "SNDK": {
-     "margin": 20.0,
-     "lev": 5,
-     "entry": 90.77140045166016,
-     "kind": "stock",
-     "opened": 1798123550
-    }
-   },
+   "cash": 265.2335722817529,
+   "positions": {},
    "trades": [
     {
      "t": "2026-12-11T16:30+00:00",
@@ -2823,6 +2823,20 @@
      "t": "2026-12-24T17:42+00:00",
      "sym": "MP",
      "pnl": 2.2785015668815634,
+     "margin": 20.0,
+     "forced": false
+    },
+    {
+     "t": "2026-12-28T14:30+00:00",
+     "sym": "SNDK",
+     "pnl": -8.234573308087876,
+     "margin": 20.0,
+     "forced": false
+    },
+    {
+     "t": "2026-12-28T14:30+00:00",
+     "sym": "HSAI",
+     "pnl": -6.377439955988483,
      "margin": 20.0,
      "forced": false
     }
@@ -3411,16 +3425,13 @@
   {
    "ts": 1798455777,
    "kind": "pedido"
+  },
+  {
+   "ts": 1798468226,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-27T07:01+00:00",
-   "motivos": [
-    "Análise da manhã: como está o mercado e o que farias hoje"
-   ],
-   "texto": "📊 Domingo, Wall Street fechada até segunda (28/12, 14:30). Só as cripto mexem. O BTC está nos 46 108 € (+0,8% em 24h). O medo cripto continua extremo (16). Os futuros do Nasdaq estão planos (−0,09%). A carteira vale 252,49 €.\n\n🔎 A minha leitura: pesquisei a CRWV (+38% em 7 dias) e a HSAI (+20%). Não encontrei uma causa clara e datada. A HSAI parece ter apoio nas entregas de lidar (+51% no 3.º trimestre). Mesmo assim, o RSI da HSAI está em 77 e a CRWV subiu demasiado depressa. Perseguir estes saltos costuma sair caro. No radar (AGLT, MAAS, GLXY, IREN) continuo sem razão confirmada, por isso não sugiro nenhuma. Não há resultados hoje.\n\n⚠️ A HSAI e a SNDK (20 € cada) só vendem na segunda. A SNDK está a só 1% acima do stop (86,55 $).\n\n🛠 O que faria: não comprar nada. Falta subir o stop do BTC, que continua em 42 000 €. O risco é de cerca de 2 € (menos de 1% da carteira):\n/stop BTC 44000\n\nConfiança: média.\n\n🌏 China e Ásia: noite calma. O Hang Seng subiu 0,46%, o Xangai caiu 0,73% e o Nikkei 0,61%. As notícias falam de dúvidas de Trump sobre as restrições amplas a chips e de uma trégua EUA–China, mas pouco concreto. Para ti: o risco é a NVDA e a AMD abrirem voláteis na segunda, e a SNDK pode ser arrastada. Nas cripto, não vi notícia chinesa relevante."
-  },
   {
    "quando": "2026-12-27T14:41+00:00",
    "motivos": [
@@ -3448,6 +3459,13 @@
     "Pedido do utilizador"
    ],
    "texto": "📊 Resposta à tua pergunta (estimativa, não fiz pesquisa):\n\nO S&P 500 estava perto de 4 180 pontos no fim de maio de 2023. Os futuros estão agora nos 7 457, o que dá cerca de +78% só em preço. Com os dividendos reinvestidos (uns 1,5% ao ano), o total fica à volta de +84%.\n\nCálculo para 9 000 €:\n- Valor bruto: cerca de 16 500 €, ou seja, um ganho de uns 7 500 €.\n- Comissões e custos: um ETF barato (TER de 0,07% ao ano) e a corretora custam cerca de 40 €.\n- Imposto em Portugal: 28% sobre a mais-valia, só quando vendes. São uns 2 100 €.\n- Valor líquido: cerca de 14 400 €, um retorno de uns +60% (cerca de 13% ao ano).\n\nRessalvas: não verifiquei a cotação exata de maio de 2023 nem o câmbio EUR/USD, que pode mexer vários pontos percentuais em euros. Se não vendeste, o imposto ainda não foi pago. Isto é só história e não garante nada para o futuro.\n\n🛠 No paper trading: não fazer nada. Os futuros do Nasdaq estão em −1% e o medo cripto continua extremo. O stop do BTC já deve estar em 44000, e se ainda não estiver:\n/stop BTC 44000\n\nConfiança: média (valores aproximados)."
+  },
+  {
+   "quando": "2026-12-28T14:30+00:00",
+   "motivos": [
+    "UNG mexeu −10,2% em 24h"
+   ],
+   "texto": "📊 UNG (gás natural) cai 10,2% para 9,10 $. Já caía 10% na pré-abertura, e em 7 dias perde 16,8%. Os futuros do Nasdaq estão em −0,6%, o BTC em 45 490 € (−2,3%) e o medo cripto continua extremo (13).\n\n🔎 A minha leitura: pesquisei e não encontrei a causa deste movimento. Vi só que o gás já estava em mínimos de vários meses. Sem motivo claro, não é um sinal de compra. O UNG é um ETF de futuros e perde valor com o tempo, por isso é mau para segurar. Também não há razão para correr atrás da HSAI ou das subidas do radar (AGLT, USAR, GLXY).\n\nA HSAI (20 €, automática) está a 17,77 $, só 2,5% acima do stop (17,34 $). Subiu 20% em 7 dias e o RSI está em 77. Há risco de devolver o ganho, mas o stop protege. O stop do BTC continua em 42 000 €, e o risco é de cerca de 3,8 € (1,5% da carteira). Podes apertá-lo para proteger o ganho:\n/stop BTC 44000\n\n🛠 O que faria: não fazer nada nas compras. Os primeiros 30 minutos da sessão são os mais voláteis, e hoje o mercado abre em baixa.\n\nConfiança: média.\n\nFontes: [Stocktwits UNG](https://stocktwits.com/symbol/UNG/news), [Barchart](https://www.barchart.com/stocks/quotes/UNG/news)"
   }
  ],
  "marks": {
@@ -3487,7 +3505,8 @@
   "PEPE:1h": 1797640437,
   "SOL:24h": 1797669617,
   "VKTX:vol": 1797885347,
-  "DOGE:1h": 1797974536
+  "DOGE:1h": 1797974536,
+  "UNG:24h": 1798468210
  },
  "slots_done": {
   "21:15": "2026-12-27",
@@ -3798,6 +3817,676 @@
    "d": "2026-12-28",
    "lvl": 0,
    "acc": 0
+  },
+  "AGLT": {
+   "d": "2026-12-28",
+   "lvl": 20,
+   "acc": 1798468278.1776974
+  },
+  "USAR": {
+   "d": "2026-12-28",
+   "lvl": 15,
+   "acc": 1798468278.1776974
+  },
+  "LYCA": {
+   "d": "2026-12-28",
+   "lvl": 10,
+   "acc": 0
+  },
+  "GLXY": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 1798468339.657611
+  },
+  "XE": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 1798468278.1776974
+  },
+  "GNRC": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TPR": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HSAI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 1798468278.1776974
+  },
+  "MGNI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ATEX": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IREN": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WIX": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "IOND": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AXTI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GLNG": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CIFR": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SNDK": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MXL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "APLD": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MU": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MFP": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LVS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LYFT": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AXON": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GME": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VSNT": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BMNR": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TSEM": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MP": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ZLAB": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 1798468278.1776974
+  },
+  "CWEN": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HOOD": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CRBG": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SKYD": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SPHR": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TRMB": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TSCO": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GRAL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PATH": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CHDN": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CSTM": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "EQH": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CRDO": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NESR": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KVYO": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FORM": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VERA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "POWI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GDS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TER": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ACLS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LUMN": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RMBS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SMTC": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ATHM": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CIEN": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SNAP": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SOFI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INTC": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WULF": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RIVN": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AAL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BEP": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AGNC": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BOOT": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GOOGL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NOK": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "F": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KSS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CXW": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ONDS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "T": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CAVA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NU": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "U": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NFLX": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GEO": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RKT": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AMZN": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FIVE": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BAC": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VSAT": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AAPL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SPCX": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "WMT": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PFE": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BURL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PCG": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ABVX": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AVGO": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CMCSA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BB": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "YOU": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MAAS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "GPK": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CBRS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BILI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SLS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "XPEV": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CDLR": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MRNA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AAOI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SKHY": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MNSO": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BIDU": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "COHR": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ALAB": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HMY": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TTMI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "COCO": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LITE": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CRCL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HIMS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BABA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FUTU": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NBIS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CAMT": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CLS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DELL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TGB": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CCL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CORZ": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VRNS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "EQX": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AYA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TGT": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MTSI": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OUST": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QBTS": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FLY": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "INFQ": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -3811,7 +4500,7 @@
   "n": 0,
   "syms": [],
   "score_done": false,
-  "gap_done": false,
+  "gap_done": true,
   "cash_told": false
  },
  "premarket": {
@@ -3868,53 +4557,17 @@
   ]
  },
  "undo": {
-  "ts": 1798134179,
-  "n": 164,
+  "ts": 1798468311,
+  "n": 167,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 141.34589594221694,
+   "cash": 198.9862078342604,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
      "cost": 50.0,
      "kind": "crypto",
      "stop": 42000.37142857
-    },
-    "HSAI": {
-     "qty": 1.1833910548501543,
-     "cost": 20.0,
-     "kind": "stock",
-     "stop": 17.3375,
-     "auto": "acel",
-     "entry": 18.06999969482422,
-     "peak": 18.25,
-     "opened": 1798123548,
-     "trail_after_half": false,
-     "noticia": true
-    },
-    "SNDK": {
-     "qty": 0.23557944345463605,
-     "cost": 20.0,
-     "kind": "stock",
-     "stop": 86.5545,
-     "auto": "acel",
-     "entry": 90.77140045166016,
-     "peak": 91.11,
-     "opened": 1798123550,
-     "trail_after_half": false,
-     "noticia": true
-    },
-    "MP": {
-     "qty": 0.5413718387546606,
-     "cost": 20.0,
-     "kind": "stock",
-     "stop": 38.532,
-     "auto": "acel",
-     "entry": 39.540000915527344,
-     "peak": 40.56,
-     "opened": 1798125386,
-     "trail_after_half": false,
-     "noticia": true
     }
    },
    "trades": [
@@ -5668,6 +6321,42 @@
      "pnl": 0.37057979143443376,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-24T17:42+00:00",
+     "side": "venda",
+     "sym": "MP",
+     "qty": 0.5413718387546606,
+     "price": 40.52000045776367,
+     "eur": 20.47259650411499,
+     "fee": 0.030708894756172483,
+     "pnl": 0.4418876093588153,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-28T14:30+00:00",
+     "side": "venda",
+     "sym": "SNDK",
+     "qty": 0.23557944345463605,
+     "price": 83.56,
+     "eur": 18.44375367288428,
+     "fee": 0.02766563050932642,
+     "pnl": -1.5839119576250447,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-28T14:30+00:00",
+     "side": "venda",
+     "sym": "HSAI",
+     "qty": 1.1833910548501543,
+     "price": 16.969999313354492,
+     "eur": 18.810552068412296,
+     "fee": 0.028215828102618443,
+     "pnl": -1.2176637596903213,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
@@ -6098,30 +6787,8 @@
     ]
    },
    "cfd": {
-    "cash": 217.56708397894772,
-    "positions": {
-     "HSAI": {
-      "margin": 20.0,
-      "lev": 5,
-      "entry": 18.06999969482422,
-      "kind": "stock",
-      "opened": 1798123549
-     },
-     "SNDK": {
-      "margin": 20.0,
-      "lev": 5,
-      "entry": 90.77140045166016,
-      "kind": "stock",
-      "opened": 1798123550
-     },
-     "MP": {
-      "margin": 20.0,
-      "lev": 5,
-      "entry": 39.540000915527344,
-      "kind": "stock",
-      "opened": 1798125387
-     }
-    },
+    "cash": 265.2335722817529,
+    "positions": {},
     "trades": [
      {
       "t": "2026-12-11T16:30+00:00",
@@ -6598,6 +7265,27 @@
       "pnl": 1.9591465387085896,
       "margin": 20.0,
       "forced": false
+     },
+     {
+      "t": "2026-12-24T17:42+00:00",
+      "sym": "MP",
+      "pnl": 2.2785015668815634,
+      "margin": 20.0,
+      "forced": false
+     },
+     {
+      "t": "2026-12-28T14:30+00:00",
+      "sym": "SNDK",
+      "pnl": -8.234573308087876,
+      "margin": 20.0,
+      "forced": false
+     },
+     {
+      "t": "2026-12-28T14:30+00:00",
+      "sym": "HSAI",
+      "pnl": -6.377439955988483,
+      "margin": 20.0,
+      "forced": false
      }
     ]
    },
@@ -6773,7 +7461,7 @@
      ]
     },
     "tendencia": {
-     "cash": 225.0,
+     "cash": 100.0,
      "positions": {
       "LTC": {
        "qty": 0.6048780487804878,
@@ -6781,6 +7469,41 @@
        "kind": "crypto",
        "entry": 41.0,
        "opened": "2026-12-20T00:10+00:00"
+      },
+      "XRP": {
+       "qty": 32.75743646642363,
+       "cost": 25.0,
+       "kind": "crypto",
+       "entry": 0.75708,
+       "opened": "2026-12-25T00:10+00:00"
+      },
+      "LINK": {
+       "qty": 3.3523887797710374,
+       "cost": 25.0,
+       "kind": "crypto",
+       "entry": 7.39771,
+       "opened": "2026-12-25T00:10+00:00"
+      },
+      "BTC": {
+       "qty": 0.0005322390955369177,
+       "cost": 25.0,
+       "kind": "crypto",
+       "entry": 46595.6,
+       "opened": "2026-12-26T00:10+00:00"
+      },
+      "ETH": {
+       "qty": 0.016717560853943794,
+       "cost": 25.0,
+       "kind": "crypto",
+       "entry": 1483.47,
+       "opened": "2026-12-26T00:10+00:00"
+      },
+      "SOL": {
+       "qty": 0.43333915778437887,
+       "cost": 25.0,
+       "kind": "crypto",
+       "entry": 57.23,
+       "opened": "2026-12-26T00:10+00:00"
       }
      },
      "trades": [
@@ -6791,11 +7514,51 @@
        "price": 41.0,
        "eur": 25.0,
        "fee": 0.2
+      },
+      {
+       "t": "2026-12-25T00:10+00:00",
+       "side": "compra",
+       "sym": "XRP",
+       "price": 0.75708,
+       "eur": 25.0,
+       "fee": 0.2
+      },
+      {
+       "t": "2026-12-25T00:10+00:00",
+       "side": "compra",
+       "sym": "LINK",
+       "price": 7.39771,
+       "eur": 25.0,
+       "fee": 0.2
+      },
+      {
+       "t": "2026-12-26T00:10+00:00",
+       "side": "compra",
+       "sym": "BTC",
+       "price": 46595.6,
+       "eur": 25.0,
+       "fee": 0.2
+      },
+      {
+       "t": "2026-12-26T00:10+00:00",
+       "side": "compra",
+       "sym": "ETH",
+       "price": 1483.47,
+       "eur": 25.0,
+       "fee": 0.2
+      },
+      {
+       "t": "2026-12-26T00:10+00:00",
+       "side": "compra",
+       "sym": "SOL",
+       "price": 57.23,
+       "eur": 25.0,
+       "fee": 0.2
       }
      ],
      "start": "2026-12-18"
     },
-    "trend_day": "2026-12-24",
+    "trend_day": "2026-12-28",
     "mom_try": 1797613869.5676432,
     "spy": {
      "cash": 0.0,
