@@ -1,5 +1,5 @@
 {
- "tg_offset": 147427418,
+ "tg_offset": 147427420,
  "last_summary": "2026-12-28",
  "alerts": {
   "BTC": {
@@ -92,7 +92,9 @@
    "move": 1798040293,
    "vol": 1797885347
   },
-  "UNG": {},
+  "UNG": {
+   "vol": 1798468902
+  },
   "SOXL": {
    "move": 1798134948
   }
@@ -3429,16 +3431,13 @@
   {
    "ts": 1798468226,
    "kind": "evento"
+  },
+  {
+   "ts": 1798468851,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-27T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Hoje é domingo: Wall Street está fechada e não houve abertura. Abre amanhã (28/12) às 14:30. As cotações das ações são do último fecho. Os futuros do Nasdaq estão em −0,09% e não dizem nada sobre segunda.\n\nO que mudou desde a manhã: o BTC subiu para 46 730 € (+1,3% em 24h) e o medo cripto continua extremo (16). A carteira vale 253,19 €. No último fecho, a MSTR fechou a +7,4% e a COIN a +3,6%. Foi um movimento de ações ligadas a cripto, e o BTC acompanha-o hoje.\n\n🔎 A minha leitura: não pesquisei notícias de propósito. Com o mercado fechado, não há abertura para explicar. No radar, a GLXY (+8,9%) e a IREN (+8,6%) são saltos de sexta que já passaram, e continuo sem razão confirmada. A HSAI e a SNDK (20 € cada) só vendem na segunda. A SNDK está a 1% do stop (86,55 $). A HSAI está a 2,5% do stop (17,34 $).\n\n🛠 O que faria: não comprar nada. Candidatas para hoje: não há. Na segunda, só considero comprar ações depois dos primeiros 30 minutos, com o preço a segurar acima do máximo desse período. O stop do BTC continua em 42 000 €. Se quiseres proteger o ganho, o risco é de cerca de 3 € (1,1% da carteira, dentro do limite de 2%):\n/stop BTC 44000\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-27T21:15+00:00",
    "motivos": [
@@ -3466,6 +3465,13 @@
     "UNG mexeu −10,2% em 24h"
    ],
    "texto": "📊 UNG (gás natural) cai 10,2% para 9,10 $. Já caía 10% na pré-abertura, e em 7 dias perde 16,8%. Os futuros do Nasdaq estão em −0,6%, o BTC em 45 490 € (−2,3%) e o medo cripto continua extremo (13).\n\n🔎 A minha leitura: pesquisei e não encontrei a causa deste movimento. Vi só que o gás já estava em mínimos de vários meses. Sem motivo claro, não é um sinal de compra. O UNG é um ETF de futuros e perde valor com o tempo, por isso é mau para segurar. Também não há razão para correr atrás da HSAI ou das subidas do radar (AGLT, USAR, GLXY).\n\nA HSAI (20 €, automática) está a 17,77 $, só 2,5% acima do stop (17,34 $). Subiu 20% em 7 dias e o RSI está em 77. Há risco de devolver o ganho, mas o stop protege. O stop do BTC continua em 42 000 €, e o risco é de cerca de 3,8 € (1,5% da carteira). Podes apertá-lo para proteger o ganho:\n/stop BTC 44000\n\n🛠 O que faria: não fazer nada nas compras. Os primeiros 30 minutos da sessão são os mais voláteis, e hoje o mercado abre em baixa.\n\nConfiança: média.\n\nFontes: [Stocktwits UNG](https://stocktwits.com/symbol/UNG/news), [Barchart](https://www.barchart.com/stocks/quotes/UNG/news)"
+  },
+  {
+   "quando": "2026-12-28T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Wall Street abriu em baixa, com tudo no vermelho. Variações face ao fecho anterior:\n- NVDA −2,1%, AMD −2,4%, TSLA −1,9%, PLTR −2,0%\n- COIN −3,4%, MSTR −3,1%\n- ANT −1,9%, a 154,17 $\n- Futuros do Nasdaq −0,8%, cripto em medo extremo (13)\n\n🔎 A minha leitura: o peso vem dos chips. O Congresso aprovou restrições mais duras à exportação de chips de IA para a China, e a Ásia fechou em baixa por isso (Hang Seng −1,4%). Isso pesa na NVDA e na AMD. COIN e MSTR caem por arrasto do BTC (−2,7%). Não é um dia de euforia. Os saltos da pré-abertura (AGLT +21%, MAAS +15%, USAR +15%) não têm causa clara nas notícias que vi. Não corras atrás deles. Os primeiros 30 minutos são os mais voláteis.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Entrou em bolsa há 26 dias, o RSI está em 73 e subiu 17% em 7 dias. A compra de 50 € das 14:31 tem stop em 144,66 $, a cerca de 6% do preço atual, com um risco de uns 3 € (1,2% da carteira). Está dentro da regra e não mexia nele.\n\n🛠 O que faria: não fazer nada. Hoje não há boas candidatas, porque com o futuro do Nasdaq negativo e as notícias sobre chips, comprar agora é adivinhar. Mantém os 149 € livres. Se quiseres reavaliar, espera até depois das 15:10 por um preço que segure acima do mínimo dos primeiros 30 minutos.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3506,12 +3512,13 @@
   "SOL:24h": 1797669617,
   "VKTX:vol": 1797885347,
   "DOGE:1h": 1797974536,
-  "UNG:24h": 1798468210
+  "UNG:24h": 1798468210,
+  "UNG:vol": 1798468903
  },
  "slots_done": {
   "21:15": "2026-12-27",
   "07:00": "2026-12-28",
-  "14:40": "2026-12-27"
+  "14:40": "2026-12-28"
  },
  "day_start": {
   "date": "2026-12-28",
@@ -3805,6 +3812,12 @@
    "sym": "BTC",
    "v": "esperar",
    "price": 45977.5
+  },
+  {
+   "ts": 1798468931,
+   "sym": "UNG",
+   "v": "esperar",
+   "price": 9.079000473022461
   }
  ],
  "radar_marks": {
@@ -4599,6 +4612,21 @@
    "acc": 0
   },
   "ORA": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "EGO": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FRHC": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ZG": {
    "d": "2026-12-28",
    "lvl": 0,
    "acc": 0
