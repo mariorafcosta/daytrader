@@ -101,7 +101,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 128.9862078342604,
+  "cash": 108.9862078342604,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -124,6 +124,18 @@
     "entry": 23.2450008392334,
     "peak": 23.685,
     "opened": 1798469156,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "USAR": {
+    "qty": 3.234528329656442,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 6.26525,
+    "auto": "acel",
+    "entry": 6.588900089263916,
+    "peak": 6.595,
+    "opened": 1798470407,
     "trail_after_half": false,
     "noticia": true
    }
@@ -1935,17 +1947,34 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-28T15:06+00:00",
+    "side": "compra",
+    "sym": "USAR",
+    "qty": 3.234528329656442,
+    "price": 6.588900089263916,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 227.3216676262702,
+   "cash": 207.3216676262702,
    "positions": {
     "KSS": {
      "amount": 20.0,
      "entry": 23.2450008392334,
      "kind": "stock",
      "opened": 1798469157
+    },
+    "USAR": {
+     "amount": 20.0,
+     "entry": 6.588900089263916,
+     "kind": "stock",
+     "opened": 1798470408
     }
    },
    "trades": [
@@ -2372,7 +2401,7 @@
    ]
   },
   "cfd": {
-   "cash": 245.2335722817529,
+   "cash": 225.2335722817529,
    "positions": {
     "KSS": {
      "margin": 20.0,
@@ -2380,6 +2409,13 @@
      "entry": 23.2450008392334,
      "kind": "stock",
      "opened": 1798469157
+    },
+    "USAR": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 6.588900089263916,
+     "kind": "stock",
+     "opened": 1798470408
     }
    },
    "trades": [
@@ -4738,6 +4774,21 @@
    "d": "2026-12-28",
    "lvl": 0,
    "acc": 0
+  },
+  "NWL": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "JOYY": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BLSH": {
+   "d": "2026-12-28",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4748,9 +4799,10 @@
  "auto": {
   "on": true,
   "day": "2026-12-28",
-  "n": 1,
+  "n": 2,
   "syms": [
-   "KSS"
+   "KSS",
+   "USAR"
   ],
   "score_done": false,
   "gap_done": true,
@@ -4810,11 +4862,11 @@
   ]
  },
  "undo": {
-  "ts": 1798469156,
-  "n": 168,
+  "ts": 1798470407,
+  "n": 169,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 148.9862078342604,
+   "cash": 128.9862078342604,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -4827,6 +4879,18 @@
      "cost": 50.0,
      "kind": "stock",
      "stop": 144.65679169
+    },
+    "KSS": {
+     "qty": 0.9171852540446335,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 22.50075,
+     "auto": "acel",
+     "entry": 23.2450008392334,
+     "peak": 23.685,
+     "opened": 1798469156,
+     "trail_after_half": false,
+     "noticia": true
     }
    },
    "trades": [
@@ -6625,12 +6689,30 @@
      "price": 155.8800048828125,
      "eur": 50.0,
      "fee": 0.075
+    },
+    {
+     "t": "2026-12-28T14:45+00:00",
+     "side": "compra",
+     "sym": "KSS",
+     "qty": 0.9171852540446335,
+     "price": 23.2450008392334,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 247.3216676262702,
-    "positions": {},
+    "cash": 227.3216676262702,
+    "positions": {
+     "KSS": {
+      "amount": 20.0,
+      "entry": 23.2450008392334,
+      "kind": "stock",
+      "opened": 1798469157
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T15:29+00:00",
@@ -7055,8 +7137,16 @@
     ]
    },
    "cfd": {
-    "cash": 265.2335722817529,
-    "positions": {},
+    "cash": 245.2335722817529,
+    "positions": {
+     "KSS": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 23.2450008392334,
+      "kind": "stock",
+      "opened": 1798469157
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T16:30+00:00",
@@ -8011,7 +8101,7 @@
      "start": "2026-12-18"
     },
     "mom_month": "2026-12",
-    "pead_try": 1798124466.3862305,
+    "pead_try": 1798470033.3604355,
     "resultados": {
      "cash": 150.0,
      "positions": {
@@ -8096,7 +8186,7 @@
      "DRI:2026-12-18",
      "PAYX:2026-12-22"
     ],
-    "pead_day": "2026-12-24"
+    "pead_day": "2026-12-28"
    }
   }
  }
