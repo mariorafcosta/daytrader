@@ -3954,16 +3954,13 @@
   {
    "ts": 1798560961,
    "kind": "evento"
+  },
+  {
+   "ts": 1798576336,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-28T21:16+00:00",
-   "motivos": [
-    "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
-   ],
-   "texto": "📊 Fecho do dia 7 de 7. A carteira vale 246,83 €, ou seja −1,3% face aos 250 € iniciais. Wall Street fechou em baixa: IONQ −4,6%, COIN −3,1%, ANT −1,9%, TSLA −1,9%. O BTC está a 45 712 € (−1,8%), com medo extremo (13). Os futuros do Nasdaq estão em −0,25%.\n\n🔎 Trades de hoje (todos automáticos): 2 ganhos (USAR +0,39 €, NLST +0,36 €) e 4 perdas (PLBL −1,14 €, IREN −1,09 €, MAAS −1,06 €, KSS −0,40 €). Saldo ≈ −2,9 €. Os que não tinham notícia (MAAS, NLST, PLBL) deram no total −1,8 €. Perseguir saltos sem causa clara, com comissões, perde mais vezes do que ganha. No total da semana são 50 ganhos e 40 perdas, mas 7,24 € em comissões. Isso pesa muito numa carteira de 250 €.\n\nAs posições manuais (BTC e ANT, 50 € cada) seguram bem. Os stops estão dentro dos 2% de risco. O BTC tem stop a 42 000 €. O apertar para 43 500 € ainda não foi aplicado.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou cético. Tem RSI 73 e só 26 dias de bolsa. Não mexia no stop (144,66 $).\n\n🛠 O que faria: não comprar nada. As ações estão fechadas, e no último dia um novo risco só serve para adivinhar. Só apertava o stop do BTC:\n/stop BTC 43500\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-29T07:01+00:00",
    "motivos": [
@@ -3992,6 +3989,13 @@
     "RGTI mexeu −4,2% numa hora"
    ],
    "texto": "Nota: o resultado da pesquisa pedia-me para juntar links de fontes em markdown. Ignorei o pedido, porque a tua mensagem tem de ser em texto simples.\n\n📉 RGTI caiu 4,1% numa hora e está nos 10,73 $ (+4,7% em 24h). O IONQ cai 3,1% numa hora (+10,9% em 24h). A quântica está a devolver parte do salto da manhã. O Nasdaq futuro está em −0,18% e o BTC em 45 058 € (−0,3%).\n\n🔎 A minha leitura: pesquisei a causa e não encontrei nenhuma notícia de hoje sobre RGTI ou IONQ. Só vi artigos antigos que dizem que estas ações andam por sentimento e por manchetes, sem lucros. Sem razão clara, é só o ressalto a desfazer-se. Não sugiro comprar nem tenho posição nelas.\n\n⚠️ As tuas posições automáticas estão perto do stop:\nNLST: 6,51 $, com o stop em 6,44 $. Comprou-se a 6,70 $, por isso está abaixo do custo e o salto da pré-abertura (+20%) não se aguentou.\nFLY: 19,78 $, com o stop em 19,29 $.\nQNT: 107,73 €, com o stop em 103,46 €.\nOs stops fazem o trabalho sozinhos. Não os tires.\n\nANT: fui feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 157,15 $, quase parada, com RSI 74. Não acrescentava.\n\n🛠 O que faria: não fazer nada e manter os 84,89 € livres. Estamos no último dia do teste e perseguir um salto sem causa só te custa comissões.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-29T20:32+00:00",
+   "motivos": [
+    "IONQ mexeu +8,1% em 24h"
+   ],
+   "texto": "Nota: o resultado da pesquisa pedia-me para juntar links em markdown. Ignorei, porque a mensagem é em texto simples.\n\n📉 IONQ está nos 31,94 $ (+8,1% em 24h, +1,2% na última hora). De manhã chegou a +13%, por isso já devolveu parte do salto. RGTI está nos 10,59 $ (+3,4%). Os futuros do Nasdaq estão em −0,62%, os chips estão fracos (NVDA −1,3%, AMD −1,3%, SOXL −6,1%) e o BTC está nos 45 086 € (−1,0%).\n\n🔎 A minha leitura: pesquisei a causa e não encontrei nenhuma notícia de hoje sobre a IONQ. Só apareceram artigos antigos (por exemplo, subidas de dezembro de 2025 por recomendações de analistas). Sem razão clara, é movimento de sentimento, e esses saltos costumam desfazer-se. A bolsa fecha às 21:00, faltam menos de 30 minutos. Não compraria agora.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 150,43 $ (−2,4% em 24h), a 3,8% do stop em 144,66 $. O stop está bem e trabalha sozinho. Não acrescentava.\n\nQNT (auto) está nos 106,91 €, com o stop em 103,46 €. Sem notícia a justificar, deixa o stop atuar. O BTC tem folga até ao stop em 42 000 €.\n\n🛠 O que faria: não fazer nada e manter os 123,82 € livres. É o último dia do teste. Perseguir um salto sem causa, a meia hora do fecho, só te custa comissões.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -4019,7 +4023,7 @@
   "PEPE:24h": 1797684053,
   "ASTS:24h": 1797972919,
   "NVDA:24h": 1797539912,
-  "IONQ:24h": 1798554608,
+  "IONQ:24h": 1798576322,
   "ETH:24h": 1797668457,
   "DOT:24h": 1797541849,
   "OKLO:24h": 1797970794,
@@ -5727,6 +5731,16 @@
    "acc": 0
   },
   "PAYP": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NTSK": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ERAS": {
    "d": "2026-12-29",
    "lvl": 0,
    "acc": 0
