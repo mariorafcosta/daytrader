@@ -101,7 +101,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 146.05405866069844,
+  "cash": 66.05405866069844,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -114,6 +114,54 @@
     "cost": 50.0,
     "kind": "stock",
     "stop": 144.65679169
+   },
+   "QNT": {
+    "qty": 0.18218549127640035,
+    "cost": 20.0,
+    "kind": "crypto",
+    "stop": 103.455,
+    "auto": "acel",
+    "entry": 108.9,
+    "peak": 108.9,
+    "opened": 1798555540,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "APLD": {
+    "qty": 1.6954117337541452,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 11.94634495,
+    "auto": "acel",
+    "entry": 12.57509994506836,
+    "peak": 12.57509994506836,
+    "opened": 1798555541,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "FLY": {
+    "qty": 1.0606951042476085,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 19.09500036,
+    "auto": "acel",
+    "entry": 20.100000381469727,
+    "peak": 20.100000381469727,
+    "opened": 1798555542,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "MRNA": {
+    "qty": 0.08800450954934042,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 230.14699478,
+    "auto": "acel",
+    "entry": 242.25999450683594,
+    "peak": 242.25999450683594,
+    "opened": 1798555543,
+    "trail_after_half": false,
+    "noticia": true
    }
   },
   "trades": [
@@ -2050,12 +2098,81 @@
     "pnl": -0.39573945453503256,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-29T14:45+00:00",
+    "side": "compra",
+    "sym": "QNT",
+    "qty": 0.18218549127640035,
+    "price": 108.9,
+    "eur": 20.0,
+    "fee": 0.16,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-29T14:45+00:00",
+    "side": "compra",
+    "sym": "APLD",
+    "qty": 1.6954117337541452,
+    "price": 12.57509994506836,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-29T14:45+00:00",
+    "side": "compra",
+    "sym": "FLY",
+    "qty": 1.0606951042476085,
+    "price": 20.100000381469727,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
+   },
+   {
+    "t": "2026-12-29T14:45+00:00",
+    "side": "compra",
+    "sym": "MRNA",
+    "qty": 0.08800450954934042,
+    "price": 242.25999450683594,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 245.89374736421385,
-   "positions": {},
+   "cash": 165.89374736421385,
+   "positions": {
+    "QNT": {
+     "amount": 20.0,
+     "entry": 108.9,
+     "kind": "stock",
+     "opened": 1798555541
+    },
+    "APLD": {
+     "amount": 20.0,
+     "entry": 12.57509994506836,
+     "kind": "stock",
+     "opened": 1798555542
+    },
+    "FLY": {
+     "amount": 20.0,
+     "entry": 20.100000381469727,
+     "kind": "stock",
+     "opened": 1798555543
+    },
+    "MRNA": {
+     "amount": 20.0,
+     "entry": 242.25999450683594,
+     "kind": "stock",
+     "opened": 1798555544
+    }
+   },
    "trades": [
     {
      "t": "2026-12-11T15:29+00:00",
@@ -2516,8 +2633,37 @@
    ]
   },
   "cfd": {
-   "cash": 251.0965985945864,
-   "positions": {},
+   "cash": 171.0965985945864,
+   "positions": {
+    "QNT": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 108.9,
+     "kind": "stock",
+     "opened": 1798555541
+    },
+    "APLD": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 12.57509994506836,
+     "kind": "stock",
+     "opened": 1798555542
+    },
+    "FLY": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 20.100000381469727,
+     "kind": "stock",
+     "opened": 1798555543
+    },
+    "MRNA": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 242.25999450683594,
+     "kind": "stock",
+     "opened": 1798555544
+    }
+   },
    "trades": [
     {
      "t": "2026-12-11T16:30+00:00",
@@ -3667,13 +3813,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-28T14:41+00:00",
-   "motivos": [
-    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
-   ],
-   "texto": "📊 Wall Street abriu em baixa, com tudo no vermelho. Variações face ao fecho anterior:\n- NVDA −2,1%, AMD −2,4%, TSLA −1,9%, PLTR −2,0%\n- COIN −3,4%, MSTR −3,1%\n- ANT −1,9%, a 154,17 $\n- Futuros do Nasdaq −0,8%, cripto em medo extremo (13)\n\n🔎 A minha leitura: o peso vem dos chips. O Congresso aprovou restrições mais duras à exportação de chips de IA para a China, e a Ásia fechou em baixa por isso (Hang Seng −1,4%). Isso pesa na NVDA e na AMD. COIN e MSTR caem por arrasto do BTC (−2,7%). Não é um dia de euforia. Os saltos da pré-abertura (AGLT +21%, MAAS +15%, USAR +15%) não têm causa clara nas notícias que vi. Não corras atrás deles. Os primeiros 30 minutos são os mais voláteis.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Entrou em bolsa há 26 dias, o RSI está em 73 e subiu 17% em 7 dias. A compra de 50 € das 14:31 tem stop em 144,66 $, a cerca de 6% do preço atual, com um risco de uns 3 € (1,2% da carteira). Está dentro da regra e não mexia nele.\n\n🛠 O que faria: não fazer nada. Hoje não há boas candidatas, porque com o futuro do Nasdaq negativo e as notícias sobre chips, comprar agora é adivinhar. Mantém os 149 € livres. Se quiseres reavaliar, espera até depois das 15:10 por um preço que segure acima do mínimo dos primeiros 30 minutos.\n\nConfiança: média."
-  },
-  {
    "quando": "2026-12-28T20:31+00:00",
    "motivos": [
     "UNG mexeu −11,7% em 24h"
@@ -3701,6 +3840,13 @@
     "UNG mexeu −11,5% em 24h"
    ],
    "texto": "📊 A bolsa abriu agora. O IONQ está a +9,6% (32,38 $) e o UNG a +0,9% (9,05 $). O UNG tinha caído 11,5% na pré-abertura, mas isso já ficou para trás: em 7 dias perdeu 12%. O Nasdaq futuro está em −0,18%, o BTC em 45 268 € (−0,4%) e o medo cripto é extremo (12).\n\n🔎 A minha leitura: pesquisei as duas causas e não encontrei nenhuma notícia de hoje. O IONQ sobe sem catalisador claro. Os saltos recentes da quântica vieram de notícias soltas, como as de analistas ou as de ligação ao governo. Depois de um dia de −4,6% ontem, pode ser só um ressalto. O UNG caiu sem causa que eu consiga confirmar. O gás natural é muito volátil e apanhar uma descida não é um sinal de compra. Os primeiros 30 minutos são os mais voláteis, e comprar um salto sem razão é o que mais te custou esta semana (comissões já em 7,24 €). SUI e DOGE não têm nada de novo: continuam em tendência negativa.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Está a 154,92 $ (+0,5%), com RSI 73 e pouco histórico. Não mexia no stop (144,66 $).\n\n🛠 O que faria: não comprar nada. Só apertava o stop do BTC, que já estava sugerido (o risco continua abaixo de 2%):\n/stop BTC 43500\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-29T14:41+00:00",
+   "motivos": [
+    "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
+   ],
+   "texto": "📊 Wall Street abriu calma. TSLA +1,0% (389,45 $), NVDA +0,2%, AMD −0,2%, COIN −0,3%, MSTR +0,6%, PLTR +0,5%, ANT +1,9% (157,02 $). Os futuros do Nasdaq estão em −0,14%. O dia começa neutro. Quem mexe é a quântica: IONQ +13,2% e RGTI +7,6%.\n\n🔎 A minha leitura: pesquisei a causa do salto da quântica e não encontrei nenhuma notícia de hoje, só subidas antigas do setor. Sem razão clara, não sugiro. Depois de +13% num dia, o risco de devolver parte é alto. Na pré-abertura, NLST, USAR e YOU saltaram sem resultados nem causa confirmada. USAR ainda subia 8% no radar às 14:40, mas sem razão não entro. Hoje não há resultados de empresas. O medo cripto é extremo (12) e o BTC está parado nos 45 199 €. Os primeiros 30 minutos são os mais voláteis. Esperar costuma ser melhor do que comprar logo.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Sobe 1,9% com RSI 74 (sobrecomprado), +14% em 7 dias e só 27 dias de bolsa. Não acrescentava. O stop em 144,66 $ está bem.\n\n🛠 O que faria: hoje não há boas candidatas. Não fazer nada e manter os 146 € livres. Se quiseres ver a quântica, espera que o preço segure acima do máximo dos primeiros 30 minutos, com stop abaixo do mínimo.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -4067,7 +4213,7 @@
   },
   "MAAS": {
    "d": "2026-12-29",
-   "lvl": 20,
+   "lvl": 30,
    "acc": 1798555103.321366
   },
   "USAR": {
@@ -4108,7 +4254,7 @@
   "MRNA": {
    "d": "2026-12-29",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798555294.577816
   },
   "CIFR": {
    "d": "2026-12-29",
@@ -4283,7 +4429,7 @@
   "LUMN": {
    "d": "2026-12-29",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798555356.0714123
   },
   "NICE": {
    "d": "2026-12-29",
@@ -4714,6 +4860,36 @@
    "d": "2026-12-29",
    "lvl": 0,
    "acc": 0
+  },
+  "AKAM": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "OUST": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LBTYA": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TSEM": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LBTYK": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VIAV": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4724,8 +4900,13 @@
  "auto": {
   "on": true,
   "day": "2026-12-29",
-  "n": 0,
-  "syms": [],
+  "n": 4,
+  "syms": [
+   "QNT",
+   "APLD",
+   "FLY",
+   "MRNA"
+  ],
   "score_done": false,
   "gap_done": true,
   "cash_told": false
@@ -4784,11 +4965,11 @@
   ]
  },
  "undo": {
-  "ts": 1798491011,
-  "n": 179,
+  "ts": 1798555543,
+  "n": 183,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 126.44979811523349,
+   "cash": 86.05405866069844,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -4802,15 +4983,39 @@
      "kind": "stock",
      "stop": 144.65679169
     },
-    "KSS": {
-     "qty": 0.9171852540446335,
+    "QNT": {
+     "qty": 0.18218549127640035,
+     "cost": 20.0,
+     "kind": "crypto",
+     "stop": 103.455,
+     "auto": "acel",
+     "entry": 108.9,
+     "peak": 108.9,
+     "opened": 1798555540,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "APLD": {
+     "qty": 1.6954117337541452,
      "cost": 20.0,
      "kind": "stock",
-     "stop": 22.50075,
+     "stop": 11.94634495,
      "auto": "acel",
-     "entry": 23.2450008392334,
-     "peak": 23.685,
-     "opened": 1798469156,
+     "entry": 12.57509994506836,
+     "peak": 12.57509994506836,
+     "opened": 1798555541,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "FLY": {
+     "qty": 1.0606951042476085,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 19.09500036,
+     "auto": "acel",
+     "entry": 20.100000381469727,
+     "peak": 20.100000381469727,
+     "opened": 1798555542,
      "trail_after_half": false,
      "noticia": true
     }
@@ -6737,12 +6942,76 @@
      "pnl": -1.1352670293859326,
      "auto": "acel",
      "noticia": false
+    },
+    {
+     "t": "2026-12-28T20:50+00:00",
+     "side": "venda",
+     "sym": "KSS",
+     "qty": 0.9171852540446335,
+     "price": 22.844999313354492,
+     "eur": 19.633711112133167,
+     "fee": 0.02945056666819975,
+     "pnl": -0.39573945453503256,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-29T14:45+00:00",
+     "side": "compra",
+     "sym": "QNT",
+     "qty": 0.18218549127640035,
+     "price": 108.9,
+     "eur": 20.0,
+     "fee": 0.16,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-29T14:45+00:00",
+     "side": "compra",
+     "sym": "APLD",
+     "qty": 1.6954117337541452,
+     "price": 12.57509994506836,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
+    },
+    {
+     "t": "2026-12-29T14:45+00:00",
+     "side": "compra",
+     "sym": "FLY",
+     "qty": 1.0606951042476085,
+     "price": 20.100000381469727,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 245.89374736421385,
-    "positions": {},
+    "cash": 185.89374736421385,
+    "positions": {
+     "QNT": {
+      "amount": 20.0,
+      "entry": 108.9,
+      "kind": "stock",
+      "opened": 1798555541
+     },
+     "APLD": {
+      "amount": 20.0,
+      "entry": 12.57509994506836,
+      "kind": "stock",
+      "opened": 1798555542
+     },
+     "FLY": {
+      "amount": 20.0,
+      "entry": 20.100000381469727,
+      "kind": "stock",
+      "opened": 1798555543
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T15:29+00:00",
@@ -7203,14 +7472,28 @@
     ]
    },
    "cfd": {
-    "cash": 233.01740526887042,
+    "cash": 191.0965985945864,
     "positions": {
-     "KSS": {
+     "QNT": {
       "margin": 20.0,
       "lev": 5,
-      "entry": 23.2450008392334,
+      "entry": 108.9,
       "kind": "stock",
-      "opened": 1798469157
+      "opened": 1798555541
+     },
+     "APLD": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 12.57509994506836,
+      "kind": "stock",
+      "opened": 1798555542
+     },
+     "FLY": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 20.100000381469727,
+      "kind": "stock",
+      "opened": 1798555543
      }
     },
     "trades": [
@@ -7745,6 +8028,13 @@
       "pnl": -5.574997854232788,
       "margin": 20.0,
       "forced": false
+     },
+     {
+      "t": "2026-12-28T20:50+00:00",
+      "sym": "KSS",
+      "pnl": -1.9208066742840255,
+      "margin": 20.0,
+      "forced": false
      }
     ]
    },
@@ -7920,27 +8210,13 @@
      ]
     },
     "tendencia": {
-     "cash": 100.0,
+     "cash": 145.93066393621257,
      "positions": {
-      "LTC": {
-       "qty": 0.6048780487804878,
-       "cost": 25.0,
-       "kind": "crypto",
-       "entry": 41.0,
-       "opened": "2026-12-20T00:10+00:00"
-      },
       "XRP": {
        "qty": 32.75743646642363,
        "cost": 25.0,
        "kind": "crypto",
        "entry": 0.75708,
-       "opened": "2026-12-25T00:10+00:00"
-      },
-      "LINK": {
-       "qty": 3.3523887797710374,
-       "cost": 25.0,
-       "kind": "crypto",
-       "entry": 7.39771,
        "opened": "2026-12-25T00:10+00:00"
       },
       "BTC": {
@@ -8013,11 +8289,29 @@
        "price": 57.23,
        "eur": 25.0,
        "fee": 0.2
+      },
+      {
+       "t": "2026-12-29T00:10+00:00",
+       "side": "venda",
+       "sym": "LTC",
+       "price": 37.22,
+       "eur": 22.513560975609753,
+       "fee": 0.18010848780487804,
+       "pnl": -2.6665475121951268
+      },
+      {
+       "t": "2026-12-29T00:10+00:00",
+       "side": "venda",
+       "sym": "LINK",
+       "price": 7.09569,
+       "eur": 23.787511540733554,
+       "fee": 0.19030009232586845,
+       "pnl": -1.402788551592316
       }
      ],
      "start": "2026-12-18"
     },
-    "trend_day": "2026-12-28",
+    "trend_day": "2026-12-29",
     "mom_try": 1797613869.5676432,
     "spy": {
      "cash": 0.0,
