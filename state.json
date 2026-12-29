@@ -4055,7 +4055,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-28",
-  "pre": "2026-12-28"
+  "pre": "2026-12-29"
  },
  "auto": {
   "on": true,
@@ -4067,54 +4067,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-28",
+  "dia": "2026-12-29",
   "saltos": [
    {
-    "sym": "AGLT",
-    "chg": 21.05,
-    "price": 17.6,
-    "resultados": false
-   },
-   {
-    "sym": "MAAS",
-    "chg": 15.03,
-    "price": 23.5,
+    "sym": "NLST",
+    "chg": 20.73,
+    "price": 6.4469,
     "resultados": false
    },
    {
     "sym": "USAR",
-    "chg": 14.95,
-    "price": 6.6901,
+    "chg": 16.32,
+    "price": 7.09,
     "resultados": false
    },
    {
-    "sym": "ONDS",
-    "chg": 10.43,
-    "price": 5.19,
+    "sym": "YOU",
+    "chg": 12.01,
+    "price": 61.1,
     "resultados": false
    },
    {
     "sym": "UNG",
-    "chg": -10.14,
-    "price": 9.3,
+    "chg": -11.45,
+    "price": 8.9701,
     "resultados": false
    },
    {
-    "sym": "SOXL",
-    "chg": -9.09,
-    "price": 36.4094,
+    "sym": "AGLT",
+    "chg": -9.38,
+    "price": 16.1843,
     "resultados": false
    },
    {
-    "sym": "MXL",
-    "chg": -8.5,
-    "price": 45.22,
+    "sym": "BILI",
+    "chg": -8.89,
+    "price": 12.2,
     "resultados": false
    },
    {
-    "sym": "VSAT",
-    "chg": -6.6,
-    "price": 59.7,
+    "sym": "MRNA",
+    "chg": -6.52,
+    "price": 234.51,
+    "resultados": false
+   },
+   {
+    "sym": "SLS",
+    "chg": -5.89,
+    "price": 9.675,
     "resultados": false
    }
   ]
