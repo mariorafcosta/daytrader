@@ -101,7 +101,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 66.05405866069844,
+  "cash": 46.054058660698445,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -143,10 +143,10 @@
     "qty": 1.0606951042476085,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 19.09500036,
+    "stop": 19.2394,
     "auto": "acel",
     "entry": 20.100000381469727,
-    "peak": 20.100000381469727,
+    "peak": 20.252,
     "opened": 1798555542,
     "trail_after_half": false,
     "noticia": true
@@ -155,13 +155,25 @@
     "qty": 0.08800450954934042,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 230.14699478,
+    "stop": 232.81175,
     "auto": "acel",
     "entry": 242.25999450683594,
-    "peak": 242.25999450683594,
+    "peak": 245.065,
     "opened": 1798555543,
     "trail_after_half": false,
     "noticia": true
+   },
+   "QBTS": {
+    "qty": 2.289364128823263,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 8.854,
+    "auto": "acel",
+    "entry": 9.3100004196167,
+    "peak": 9.32,
+    "opened": 1798555739,
+    "trail_after_half": false,
+    "noticia": false
    }
   },
   "trades": [
@@ -2142,11 +2154,22 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-29T14:48+00:00",
+    "side": "compra",
+    "sym": "QBTS",
+    "qty": 2.289364128823263,
+    "price": 9.3100004196167,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": false
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 165.89374736421385,
+   "cash": 145.89374736421385,
    "positions": {
     "QNT": {
      "amount": 20.0,
@@ -2171,6 +2194,12 @@
      "entry": 242.25999450683594,
      "kind": "stock",
      "opened": 1798555544
+    },
+    "QBTS": {
+     "amount": 20.0,
+     "entry": 9.3100004196167,
+     "kind": "stock",
+     "opened": 1798555740
     }
    },
    "trades": [
@@ -2633,7 +2662,7 @@
    ]
   },
   "cfd": {
-   "cash": 171.0965985945864,
+   "cash": 151.0965985945864,
    "positions": {
     "QNT": {
      "margin": 20.0,
@@ -2662,6 +2691,13 @@
      "entry": 242.25999450683594,
      "kind": "stock",
      "opened": 1798555544
+    },
+    "QBTS": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 9.3100004196167,
+     "kind": "stock",
+     "opened": 1798555740
     }
    },
    "trades": [
@@ -4229,7 +4265,7 @@
   "BILI": {
    "d": "2026-12-29",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798555802.4086192
   },
   "XPEV": {
    "d": "2026-12-29",
@@ -4890,6 +4926,41 @@
    "d": "2026-12-29",
    "lvl": 0,
    "acc": 0
+  },
+  "VSXY": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "KRMN": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CRDO": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NGL": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FORM": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LYNX": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "RDDT": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4900,12 +4971,13 @@
  "auto": {
   "on": true,
   "day": "2026-12-29",
-  "n": 4,
+  "n": 5,
   "syms": [
    "QNT",
    "APLD",
    "FLY",
-   "MRNA"
+   "MRNA",
+   "QBTS"
   ],
   "score_done": false,
   "gap_done": true,
@@ -4965,11 +5037,11 @@
   ]
  },
  "undo": {
-  "ts": 1798555543,
-  "n": 183,
+  "ts": 1798555739,
+  "n": 184,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 86.05405866069844,
+   "cash": 66.05405866069844,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -5016,6 +5088,18 @@
      "entry": 20.100000381469727,
      "peak": 20.100000381469727,
      "opened": 1798555542,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "MRNA": {
+     "qty": 0.08800450954934042,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 232.3795,
+     "auto": "acel",
+     "entry": 242.25999450683594,
+     "peak": 244.61,
+     "opened": 1798555543,
      "trail_after_half": false,
      "noticia": true
     }
@@ -6987,11 +7071,22 @@
      "fee": 0.03,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-29T14:45+00:00",
+     "side": "compra",
+     "sym": "MRNA",
+     "qty": 0.08800450954934042,
+     "price": 242.25999450683594,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 185.89374736421385,
+    "cash": 165.89374736421385,
     "positions": {
      "QNT": {
       "amount": 20.0,
@@ -7010,6 +7105,12 @@
       "entry": 20.100000381469727,
       "kind": "stock",
       "opened": 1798555543
+     },
+     "MRNA": {
+      "amount": 20.0,
+      "entry": 242.25999450683594,
+      "kind": "stock",
+      "opened": 1798555544
      }
     },
     "trades": [
@@ -7472,7 +7573,7 @@
     ]
    },
    "cfd": {
-    "cash": 191.0965985945864,
+    "cash": 171.0965985945864,
     "positions": {
      "QNT": {
       "margin": 20.0,
@@ -7494,6 +7595,13 @@
       "entry": 20.100000381469727,
       "kind": "stock",
       "opened": 1798555543
+     },
+     "MRNA": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 242.25999450683594,
+      "kind": "stock",
+      "opened": 1798555544
      }
     },
     "trades": [
