@@ -101,7 +101,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 65.59893049213665,
+  "cash": 45.598930492136645,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -155,11 +155,23 @@
     "qty": 0.08800450954934042,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 232.81175,
+    "stop": 232.9115,
     "auto": "acel",
     "entry": 242.25999450683594,
-    "peak": 245.065,
+    "peak": 245.17,
     "opened": 1798555543,
+    "trail_after_half": false,
+    "noticia": true
+   },
+   "NLST": {
+    "qty": 3.1811409305653426,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 6.43625,
+    "auto": "acel",
+    "entry": 6.704500198364258,
+    "peak": 6.775,
+    "opened": 1798558415,
     "trail_after_half": false,
     "noticia": true
    }
@@ -2188,11 +2200,22 @@
     "pnl": -0.8130355989443316,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-29T15:33+00:00",
+    "side": "compra",
+    "sym": "NLST",
+    "qty": 3.1811409305653426,
+    "price": 6.704500198364258,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": true
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 164.41363462299165,
+   "cash": 144.41363462299165,
    "positions": {
     "QNT": {
      "amount": 20.0,
@@ -2217,6 +2240,12 @@
      "entry": 9.3100004196167,
      "kind": "stock",
      "opened": 1798555740
+    },
+    "NLST": {
+     "amount": 20.0,
+     "entry": 6.704500198364258,
+     "kind": "stock",
+     "opened": 1798558415
     }
    },
    "trades": [
@@ -2691,7 +2720,7 @@
    ]
   },
   "cfd": {
-   "cash": 169.0425148801522,
+   "cash": 149.0425148801522,
    "positions": {
     "QNT": {
      "margin": 20.0,
@@ -2720,6 +2749,13 @@
      "entry": 242.25999450683594,
      "kind": "stock",
      "opened": 1798555544
+    },
+    "NLST": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 6.704500198364258,
+     "kind": "stock",
+     "opened": 1798558415
     }
    },
    "trades": [
@@ -4281,7 +4317,7 @@
   "NLST": {
    "d": "2026-12-29",
    "lvl": 15,
-   "acc": 1798554669.060293
+   "acc": 1798558540.3348343
   },
   "MAAS": {
    "d": "2026-12-29",
@@ -5157,14 +5193,15 @@
  "auto": {
   "on": true,
   "day": "2026-12-29",
-  "n": 6,
+  "n": 7,
   "syms": [
    "QNT",
    "APLD",
    "FLY",
    "MRNA",
    "QBTS",
-   "USAR"
+   "USAR",
+   "NLST"
   ],
   "score_done": false,
   "gap_done": true,
@@ -5224,11 +5261,11 @@
   ]
  },
  "undo": {
-  "ts": 1798557272,
-  "n": 187,
+  "ts": 1798558415,
+  "n": 188,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 46.411966091080984,
+   "cash": 65.59893049213665,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -5287,18 +5324,6 @@
      "entry": 242.25999450683594,
      "peak": 245.065,
      "opened": 1798555543,
-     "trail_after_half": false,
-     "noticia": true
-    },
-    "USAR": {
-     "qty": 2.7644592599927686,
-     "cost": 20.0,
-     "kind": "stock",
-     "stop": 7.45275,
-     "auto": "acel",
-     "entry": 7.710000038146973,
-     "peak": 7.845,
-     "opened": 1798556511,
      "trail_after_half": false,
      "noticia": true
     }
@@ -7315,23 +7340,29 @@
      "fee": 0.03,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-29T15:14+00:00",
+     "side": "venda",
+     "sym": "USAR",
+     "qty": 2.7644592599927686,
+     "price": 7.420899868011475,
+     "eur": 19.21578808318044,
+     "fee": 0.02882368212477066,
+     "pnl": -0.8130355989443316,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 125.89374736421385,
+    "cash": 164.41363462299165,
     "positions": {
      "QNT": {
       "amount": 20.0,
       "entry": 108.9,
       "kind": "stock",
       "opened": 1798555541
-     },
-     "APLD": {
-      "amount": 20.0,
-      "entry": 12.57509994506836,
-      "kind": "stock",
-      "opened": 1798555542
      },
      "FLY": {
       "amount": 20.0,
@@ -7350,12 +7381,6 @@
       "entry": 9.3100004196167,
       "kind": "stock",
       "opened": 1798555740
-     },
-     "USAR": {
-      "amount": 20.0,
-      "entry": 7.710000038146973,
-      "kind": "stock",
-      "opened": 1798556511
      }
     },
     "trades": [
@@ -7814,11 +7839,23 @@
       "sym": "PLBL",
       "pnl": -0.6840625,
       "why": "stop −3%"
+     },
+     {
+      "t": "2026-12-29T15:14+00:00",
+      "sym": "USAR",
+      "pnl": -0.8085513272684915,
+      "why": "stop −3%"
+     },
+     {
+      "t": "2026-12-29T15:23+00:00",
+      "sym": "APLD",
+      "pnl": -0.6715614139537034,
+      "why": "stop −3%"
      }
     ]
    },
    "cfd": {
-    "cash": 152.9921928140706,
+    "cash": 169.0425148801522,
     "positions": {
      "QNT": {
       "margin": 20.0,
@@ -7847,13 +7884,6 @@
       "entry": 242.25999450683594,
       "kind": "stock",
       "opened": 1798555544
-     },
-     "USAR": {
-      "margin": 20.0,
-      "lev": 5,
-      "entry": 7.710000038146973,
-      "kind": "stock",
-      "opened": 1798556511
      }
     },
     "trades": [
@@ -8400,6 +8430,13 @@
       "t": "2026-12-29T15:01+00:00",
       "sym": "QBTS",
       "pnl": 1.8955942194841982,
+      "margin": 20.0,
+      "forced": false
+     },
+     {
+      "t": "2026-12-29T15:14+00:00",
+      "sym": "USAR",
+      "pnl": -3.949677933918405,
       "margin": 20.0,
       "forced": false
      }
