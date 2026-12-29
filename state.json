@@ -2216,7 +2216,7 @@
   ],
   "final_sent": true,
   "fast": {
-   "cash": 163.75344686219242,
+   "cash": 183.07139443268414,
    "positions": {
     "QNT": {
      "amount": 20.0,
@@ -2235,12 +2235,6 @@
      "entry": 242.25999450683594,
      "kind": "stock",
      "opened": 1798555544
-    },
-    "QBTS": {
-     "amount": 20.0,
-     "entry": 9.3100004196167,
-     "kind": "stock",
-     "opened": 1798555740
     }
    },
    "trades": [
@@ -2716,6 +2710,12 @@
      "t": "2026-12-29T15:45+00:00",
      "sym": "NLST",
      "pnl": -0.6601877607992293,
+     "why": "stop −3%"
+    },
+    {
+     "t": "2026-12-29T16:17+00:00",
+     "sym": "QBTS",
+     "pnl": -0.6820524295082606,
      "why": "stop −3%"
     }
    ]
@@ -3864,10 +3864,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1798296069,
-   "kind": "agendado"
-  },
-  {
    "ts": 1798319737,
    "kind": "agendado"
   },
@@ -3918,16 +3914,13 @@
   {
    "ts": 1798555239,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798560961,
+   "kind": "evento"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-28T20:31+00:00",
-   "motivos": [
-    "UNG mexeu −11,7% em 24h"
-   ],
-   "texto": "📊 O UNG (gás natural) cai 11,7% em 24h, para 8,95 $, e perde 18% em 7 dias. Já caía 10% na pré-abertura. Os futuros do Nasdaq estão em −0,4% e o BTC em 45 603 € (−2,9%, medo cripto em 13).\n\n🔎 A minha leitura: pesquisei e encontrei uma causa provável, mas não a confirmei para hoje. Os futuros do gás vinham a cair desde dia 23, cerca de −10% em 7 dias. Os motivos apontados foram tempo ameno, produção perto de recordes e petróleo a descer. Não vi nenhuma notícia específica de hoje. O UNG é um ETF de futuros e perde valor com o tempo, por isso apanhar uma faca a cair é má ideia. Também não corras atrás do radar (NLST, USAR). Não vi razão clara para as subidas.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Está a 154,13 $ (−1,9%), com o RSI em 73. O stop em 144,66 $ mantém o risco dentro dos 2%.\n\nA KSS (automática) está a 22,86 $, a só 1,6% do stop (22,50 $). O stop trata dela sozinho. Hoje o modo automático perdeu nas compras PLBL, MAAS e IREN. Isso lembra que perseguir saltos sem notícia dá pouco.\n\n🛠 O que faria: não fazer nada. Tens 126 € livres, e é melhor guardá-los do que comprar um ativo em queda sem causa clara. Sugiro só apertar o stop do BTC para proteger o ganho:\n/stop BTC 43500\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-28T21:16+00:00",
    "motivos": [
@@ -3956,6 +3949,13 @@
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
    ],
    "texto": "📊 Wall Street abriu calma. TSLA +1,0% (389,45 $), NVDA +0,2%, AMD −0,2%, COIN −0,3%, MSTR +0,6%, PLTR +0,5%, ANT +1,9% (157,02 $). Os futuros do Nasdaq estão em −0,14%. O dia começa neutro. Quem mexe é a quântica: IONQ +13,2% e RGTI +7,6%.\n\n🔎 A minha leitura: pesquisei a causa do salto da quântica e não encontrei nenhuma notícia de hoje, só subidas antigas do setor. Sem razão clara, não sugiro. Depois de +13% num dia, o risco de devolver parte é alto. Na pré-abertura, NLST, USAR e YOU saltaram sem resultados nem causa confirmada. USAR ainda subia 8% no radar às 14:40, mas sem razão não entro. Hoje não há resultados de empresas. O medo cripto é extremo (12) e o BTC está parado nos 45 199 €. Os primeiros 30 minutos são os mais voláteis. Esperar costuma ser melhor do que comprar logo.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Sobe 1,9% com RSI 74 (sobrecomprado), +14% em 7 dias e só 27 dias de bolsa. Não acrescentava. O stop em 144,66 $ está bem.\n\n🛠 O que faria: hoje não há boas candidatas. Não fazer nada e manter os 146 € livres. Se quiseres ver a quântica, espera que o preço segure acima do máximo dos primeiros 30 minutos, com stop abaixo do mínimo.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-29T16:16+00:00",
+   "motivos": [
+    "RGTI mexeu −4,2% numa hora"
+   ],
+   "texto": "Nota: o resultado da pesquisa pedia-me para juntar links de fontes em markdown. Ignorei o pedido, porque a tua mensagem tem de ser em texto simples.\n\n📉 RGTI caiu 4,1% numa hora e está nos 10,73 $ (+4,7% em 24h). O IONQ cai 3,1% numa hora (+10,9% em 24h). A quântica está a devolver parte do salto da manhã. O Nasdaq futuro está em −0,18% e o BTC em 45 058 € (−0,3%).\n\n🔎 A minha leitura: pesquisei a causa e não encontrei nenhuma notícia de hoje sobre RGTI ou IONQ. Só vi artigos antigos que dizem que estas ações andam por sentimento e por manchetes, sem lucros. Sem razão clara, é só o ressalto a desfazer-se. Não sugiro comprar nem tenho posição nelas.\n\n⚠️ As tuas posições automáticas estão perto do stop:\nNLST: 6,51 $, com o stop em 6,44 $. Comprou-se a 6,70 $, por isso está abaixo do custo e o salto da pré-abertura (+20%) não se aguentou.\nFLY: 19,78 $, com o stop em 19,29 $.\nQNT: 107,73 €, com o stop em 103,46 €.\nOs stops fazem o trabalho sozinhos. Não os tires.\n\nANT: fui feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 157,15 $, quase parada, com RSI 74. Não acrescentava.\n\n🛠 O que faria: não fazer nada e manter os 84,89 € livres. Estamos no último dia do teste e perseguir um salto sem causa só te custa comissões.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3966,7 +3966,7 @@
   "COIN:1h": 1797867930,
   "AMD:1h": 1796916921,
   "SOXL:1h": 1798491387,
-  "RGTI:1h": 1798040418,
+  "RGTI:1h": 1798560947,
   "IONQ:1h": 1798040418,
   "ASTS:1h": 1798040418,
   "SOXL:24h": 1797971419,
@@ -5291,6 +5291,21 @@
    "acc": 0
   },
   "AMKR": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ENTG": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DK": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ESAB": {
    "d": "2026-12-29",
    "lvl": 0,
    "acc": 0
