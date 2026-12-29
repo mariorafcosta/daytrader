@@ -3663,13 +3663,6 @@
  ],
  "claude_log": [
   {
-   "quando": "2026-12-28T14:30+00:00",
-   "motivos": [
-    "UNG mexeu −10,2% em 24h"
-   ],
-   "texto": "📊 UNG (gás natural) cai 10,2% para 9,10 $. Já caía 10% na pré-abertura, e em 7 dias perde 16,8%. Os futuros do Nasdaq estão em −0,6%, o BTC em 45 490 € (−2,3%) e o medo cripto continua extremo (13).\n\n🔎 A minha leitura: pesquisei e não encontrei a causa deste movimento. Vi só que o gás já estava em mínimos de vários meses. Sem motivo claro, não é um sinal de compra. O UNG é um ETF de futuros e perde valor com o tempo, por isso é mau para segurar. Também não há razão para correr atrás da HSAI ou das subidas do radar (AGLT, USAR, GLXY).\n\nA HSAI (20 €, automática) está a 17,77 $, só 2,5% acima do stop (17,34 $). Subiu 20% em 7 dias e o RSI está em 77. Há risco de devolver o ganho, mas o stop protege. O stop do BTC continua em 42 000 €, e o risco é de cerca de 3,8 € (1,5% da carteira). Podes apertá-lo para proteger o ganho:\n/stop BTC 44000\n\n🛠 O que faria: não fazer nada nas compras. Os primeiros 30 minutos da sessão são os mais voláteis, e hoje o mercado abre em baixa.\n\nConfiança: média.\n\nFontes: [Stocktwits UNG](https://stocktwits.com/symbol/UNG/news), [Barchart](https://www.barchart.com/stocks/quotes/UNG/news)"
-  },
-  {
    "quando": "2026-12-28T14:41+00:00",
    "motivos": [
     "Abertura de Wall Street: como abriu a sessão e possíveis compras para hoje"
@@ -3696,6 +3689,14 @@
     "Análise da manhã: como está o mercado e o que farias hoje"
    ],
    "texto": "📊 Manhã calma. Carteira a 246,97 € (−1,2%), 146 € livres. BTC 45 835 € (+1,2% em 24h, medo extremo 12). Os futuros do Nasdaq estão em +0,14% e os do S&P 500 em +0,04%. Ontem as ações fecharam em baixa, com IONQ −4,6%, COIN −3,1% e MSTR −2,5%.\n\n🔎 A minha leitura: não há nenhum catalisador novo. O BTC está parado depois de um ano mau e com pouco volume de fim de ano. Os dados dizem \"esperar\": a tendência de fundo é negativa. Das 3 pesquisas, só fiz 2. Não encontrei a causa do −11,5% do UNG. As notícias de 29/12 não apareceram na pesquisa. O radar (NLST +17%, USAR +13%) não tem razão clara que eu tenha encontrado, por isso não sugiro. Hoje não há resultados de empresas relevantes.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Está a 154,16 $ (−1,9%), +17% em 7 dias e com o RSI em 73. Tem só 26 dias de bolsa. O stop em 144,66 $ está dentro dos 2% de risco.\n\n🌏 China e Ásia: Hang Seng +0,9%, Nikkei +1,35%, Xangai +0,25%. As notícias de ontem falavam em medo de restrições dos EUA a chips para a China. O Congresso aprovou medidas a 22/12, mas não vi confirmação de que Trump as tenha sancionado. Isto é um risco para NVDA, AMD e SOXL (×3, muito volátil). Os mercados asiáticos aguentaram bem, por isso o impacto hoje parece pequeno.\n\n🛠 O que faria: não fazer nada. As ações abrem às 14:30. Só apertava o stop do BTC para proteger o ganho:\n/stop BTC 43500\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-29T14:30+00:00",
+   "motivos": [
+    "IONQ mexeu +8,1% em 24h",
+    "UNG mexeu −11,5% em 24h"
+   ],
+   "texto": "📊 A bolsa abriu agora. O IONQ está a +9,6% (32,38 $) e o UNG a +0,9% (9,05 $). O UNG tinha caído 11,5% na pré-abertura, mas isso já ficou para trás: em 7 dias perdeu 12%. O Nasdaq futuro está em −0,18%, o BTC em 45 268 € (−0,4%) e o medo cripto é extremo (12).\n\n🔎 A minha leitura: pesquisei as duas causas e não encontrei nenhuma notícia de hoje. O IONQ sobe sem catalisador claro. Os saltos recentes da quântica vieram de notícias soltas, como as de analistas ou as de ligação ao governo. Depois de um dia de −4,6% ontem, pode ser só um ressalto. O UNG caiu sem causa que eu consiga confirmar. O gás natural é muito volátil e apanhar uma descida não é um sinal de compra. Os primeiros 30 minutos são os mais voláteis, e comprar um salto sem razão é o que mais te custou esta semana (comissões já em 7,24 €). SUI e DOGE não têm nada de novo: continuam em tendência negativa.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Está a 154,92 $ (+0,5%), com RSI 73 e pouco histórico. Não mexia no stop (144,66 $).\n\n🛠 O que faria: não comprar nada. Só apertava o stop do BTC, que já estava sugerido (o risco continua abaixo de 2%):\n/stop BTC 43500\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -3716,7 +3717,7 @@
   "VKTX:24h": 1797885031,
   "RKLB:1h": 1797867036,
   "OKLO:1h": 1797867036,
-  "RGTI:24h": 1797954742,
+  "RGTI:24h": 1798554915,
   "RKLB:24h": 1797959039,
   "AMD:24h": 1797951944,
   "SMCI:24h": 1797528926,
@@ -4058,7 +4059,7 @@
   "NLST": {
    "d": "2026-12-29",
    "lvl": 15,
-   "acc": 0
+   "acc": 1798554669.060293
   },
   "MAAS": {
    "d": "2026-12-29",
@@ -4068,7 +4069,7 @@
   "USAR": {
    "d": "2026-12-29",
    "lvl": 10,
-   "acc": 0
+   "acc": 1798554669.060293
   },
   "PLBL": {
    "d": "2026-12-29",
@@ -4088,7 +4089,7 @@
   "QNT": {
    "d": "2026-12-29",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798554669.060293
   },
   "DAVE": {
    "d": "2026-12-29",
@@ -4198,7 +4199,7 @@
   "FLY": {
    "d": "2026-12-29",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798554669.060293
   },
   "LRCX": {
    "d": "2026-12-29",
@@ -4303,7 +4304,7 @@
   "TER": {
    "d": "2026-12-29",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798554669.060293
   },
   "TXRH": {
    "d": "2026-12-29",
@@ -4358,7 +4359,7 @@
   "AGLT": {
    "d": "2026-12-29",
    "lvl": 0,
-   "acc": 0
+   "acc": 1798554730.639146
   },
   "QBTS": {
    "d": "2026-12-29",
@@ -4569,6 +4570,121 @@
    "d": "2026-12-29",
    "lvl": 0,
    "acc": 0
+  },
+  "FSLY": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BCO": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NOW": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SMMT": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "U": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MCHP": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "NBIS": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "COMP": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MRVL": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PATH": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "QXO": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DELL": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AR": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "AVAH": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "TWST": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SITM": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "VRNS": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BEP": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "FROG": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "SMTC": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "XE": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "MTSI": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
+  },
+  "HUT": {
+   "d": "2026-12-29",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -4582,7 +4698,7 @@
   "n": 0,
   "syms": [],
   "score_done": false,
-  "gap_done": false,
+  "gap_done": true,
   "cash_told": false
  },
  "premarket": {
