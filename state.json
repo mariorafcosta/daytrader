@@ -102,7 +102,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 64.69576535805001,
+  "cash": 83.33064329218033,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -151,18 +151,6 @@
     "opened": 1798641981,
     "trail_after_half": false,
     "noticia": true
-   },
-   "RGC": {
-    "qty": 3.849489818181818,
-    "cost": 20.0,
-    "kind": "stock",
-    "stop": 5.225,
-    "auto": "acel",
-    "entry": 5.5,
-    "peak": 5.5,
-    "opened": 1798651941,
-    "trail_after_half": false,
-    "noticia": false
    }
   },
   "trades": [
@@ -2419,19 +2407,24 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": false
+   },
+   {
+    "t": "2026-12-30T17:32+00:00",
+    "side": "venda",
+    "sym": "RGC",
+    "qty": 3.849489818181818,
+    "price": 5.139999866485596,
+    "eur": 18.66287224249406,
+    "fee": 0.027994308363741092,
+    "pnl": -1.3651220658696808,
+    "auto": "acel",
+    "noticia": false
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 222.45967637366675,
-   "positions": {
-    "RGC": {
-     "amount": 20.0,
-     "entry": 5.5,
-     "kind": "stock",
-     "opened": 1798651941
-    }
-   },
+   "cash": 241.09254910093946,
+   "positions": {},
    "trades": [
     {
      "t": "2026-12-11T15:29+00:00",
@@ -2978,11 +2971,17 @@
      "sym": "AVPT",
      "pnl": 0.4924009903670486,
      "why": "2 h"
+    },
+    {
+     "t": "2026-12-30T17:32+00:00",
+     "sym": "RGC",
+     "pnl": -1.3671272727272759,
+     "why": "stop −3%"
     }
    ]
   },
   "cfd": {
-   "cash": 165.56388706215466,
+   "cash": 178.8184300891655,
    "positions": {
     "S": {
      "margin": 20.0,
@@ -3004,13 +3003,6 @@
      "entry": 6.804999828338623,
      "kind": "stock",
      "opened": 1798641981
-    },
-    "RGC": {
-     "margin": 20.0,
-     "lev": 5,
-     "entry": 5.5,
-     "kind": "stock",
-     "opened": 1798651941
     }
    },
    "trades": [
@@ -3634,6 +3626,13 @@
      "t": "2026-12-30T16:52+00:00",
      "sym": "AVPT",
      "pnl": 1.892044866585363,
+     "margin": 20.0,
+     "forced": false
+    },
+    {
+     "t": "2026-12-30T17:32+00:00",
+     "sym": "RGC",
+     "pnl": -6.745456972989172,
      "margin": 20.0,
      "forced": false
     }
@@ -5820,6 +5819,11 @@
    "d": "2026-12-30",
    "lvl": 0,
    "acc": 0
+  },
+  "VCTR": {
+   "d": "2026-12-30",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -5899,11 +5903,11 @@
   ]
  },
  "undo": {
-  "ts": 1798651941,
-  "n": 207,
+  "ts": 1798651976,
+  "n": 208,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 84.69576535805001,
+   "cash": 64.69576535805001,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -5952,6 +5956,18 @@
      "opened": 1798641981,
      "trail_after_half": false,
      "noticia": true
+    },
+    "RGC": {
+     "qty": 3.849489818181818,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 5.225,
+     "auto": "acel",
+     "entry": 5.5,
+     "peak": 5.5,
+     "opened": 1798651941,
+     "trail_after_half": false,
+     "noticia": false
     }
    },
    "trades": [
@@ -8197,12 +8213,30 @@
      "pnl": 0.3821613550443992,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-30T17:32+00:00",
+     "side": "compra",
+     "sym": "RGC",
+     "qty": 3.849489818181818,
+     "price": 5.5,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": false
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 242.45967637366675,
-    "positions": {},
+    "cash": 222.45967637366675,
+    "positions": {
+     "RGC": {
+      "amount": 20.0,
+      "entry": 5.5,
+      "kind": "stock",
+      "opened": 1798651941
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T15:29+00:00",
@@ -8753,7 +8787,7 @@
     ]
    },
    "cfd": {
-    "cash": 185.56388706215466,
+    "cash": 165.56388706215466,
     "positions": {
      "S": {
       "margin": 20.0,
@@ -8775,6 +8809,13 @@
       "entry": 6.804999828338623,
       "kind": "stock",
       "opened": 1798641981
+     },
+     "RGC": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 5.5,
+      "kind": "stock",
+      "opened": 1798651941
      }
     },
     "trades": [
