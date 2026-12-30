@@ -1,6 +1,6 @@
 {
  "tg_offset": 147427425,
- "last_summary": "2026-12-29",
+ "last_summary": "2026-12-30",
  "alerts": {
   "BTC": {
    "brk_dn": 1798557717,
@@ -3899,10 +3899,6 @@
  "pending_wake": [],
  "wakes": [
   {
-   "ts": 1798354853,
-   "kind": "agendado"
-  },
-  {
    "ts": 1798382476,
    "kind": "agendado"
   },
@@ -3957,17 +3953,13 @@
   {
    "ts": 1798578952,
    "kind": "agendado"
+  },
+  {
+   "ts": 1798614060,
+   "kind": "agendado"
   }
  ],
  "claude_log": [
-  {
-   "quando": "2026-12-29T14:30+00:00",
-   "motivos": [
-    "IONQ mexeu +8,1% em 24h",
-    "UNG mexeu −11,5% em 24h"
-   ],
-   "texto": "📊 A bolsa abriu agora. O IONQ está a +9,6% (32,38 $) e o UNG a +0,9% (9,05 $). O UNG tinha caído 11,5% na pré-abertura, mas isso já ficou para trás: em 7 dias perdeu 12%. O Nasdaq futuro está em −0,18%, o BTC em 45 268 € (−0,4%) e o medo cripto é extremo (12).\n\n🔎 A minha leitura: pesquisei as duas causas e não encontrei nenhuma notícia de hoje. O IONQ sobe sem catalisador claro. Os saltos recentes da quântica vieram de notícias soltas, como as de analistas ou as de ligação ao governo. Depois de um dia de −4,6% ontem, pode ser só um ressalto. O UNG caiu sem causa que eu consiga confirmar. O gás natural é muito volátil e apanhar uma descida não é um sinal de compra. Os primeiros 30 minutos são os mais voláteis, e comprar um salto sem razão é o que mais te custou esta semana (comissões já em 7,24 €). SUI e DOGE não têm nada de novo: continuam em tendência negativa.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho um conflito de interesses e sou mais cético. Está a 154,92 $ (+0,5%), com RSI 73 e pouco histórico. Não mexia no stop (144,66 $).\n\n🛠 O que faria: não comprar nada. Só apertava o stop do BTC, que já estava sugerido (o risco continua abaixo de 2%):\n/stop BTC 43500\n\nConfiança: média."
-  },
   {
    "quando": "2026-12-29T14:41+00:00",
    "motivos": [
@@ -3995,6 +3987,13 @@
     "Fecho do dia: balanço do mercado e dos trades simulados de hoje"
    ],
    "texto": "📊 Fecho do dia 29/12 (dia 7 de 7). A carteira vale 242,38 €, ou seja −3,1% desde os 250 € iniciais. O BTC está nos 45 176 € (−1,1% em 24h) e o Nasdaq futuro em −0,6%. Os chips caíram (NVDA −1,2%, AMD −1,5%). A IONQ fechou a +8,5%.\n\n🧾 Trades automáticos de hoje: 7 fechados, 3 ganhos e 4 perdas, num total de cerca de −2,2 €. Ganhos: QBTS, MRNA e MAAS (cerca de +0,4 € cada). Perdas: USAR, NLST, APLD e FLY (cerca de −0,8 a −1,1 € cada). O padrão repete-se: o bot compra saltos já feitos e eles devolvem parte. NLST e USAR subiram +20% e +16% na pré-abertura e não aguentaram. Os stops limitaram cada perda a menos de 1 €, e foi disciplina a funcionar. A MAAS vendida a 12,34 $ está agora −40% no dia, por isso o ganho foi sorte. Hoje o melhor foi não correr atrás de mais.\n\n🔎 A minha leitura: o medo cripto está em 12 e as ações em ganância (VIX 15,5), com futuros negativos. Isso sugere uma abertura fraca amanhã. Pesquisei as notícias da quântica ao longo do dia e não encontrei causa para a IONQ nem para a RGTI. Não perseguiria nenhuma.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 150,34 $, a 3,9% do stop em 144,66 $. Mantém-se assim e não acrescentava.\n\n🛠 O que faria: não fazer nada. Os stops de BTC (42 000 €), ANT e QNT (103,46 €) ficam como estão. Manter os 123,82 € livres.\n\nConfiança: média."
+  },
+  {
+   "quando": "2026-12-30T07:01+00:00",
+   "motivos": [
+    "Análise da manhã: como está o mercado e o que farias hoje"
+   ],
+   "texto": "📊 Dia 7 de 7. A carteira vale 243,32 € (−2,7%). O BTC está nos 45 750 € (−0,1% em 24h) e o medo cripto está em 10. Os futuros do Nasdaq sobem 0,38%. As ações estão em ganância (VIX 15,6). Hoje não há resultados de empresas.\n\n🌏 China e Ásia: o Hang Seng sobe 1,46% e Xangai 0,92%. As notícias falam de subsídios chineses a carros elétricos em 2027 (bom sinal para a TSLA) e de novas restrições dos EUA aos chips chineses, que pesam nas tecnológicas chinesas. Não encontrei data nem detalhes confirmados dessas restrições. Para o teu caso, o risco está nos chips (NVDA e AMD, que caíram 1,2% e 1,5% ontem). Para o BTC não vejo ligação direta.\n\n🔎 A minha leitura: o mercado está calmo e sem catalisador. Pesquisei a IONQ (+8,5% ontem) e a quântica e não encontrei notícia de ontem. Continuo sem causa clara para o salto, por isso não o perseguiria. O SOXL (−6,2%) mostra que os chips estão fracos. No radar, a MAAS (−41%) e a PLBL (−15%) são quedas violentas sem razão que eu tenha confirmado. Fica longe delas.\n\n⚠️ ANT: fui feito pela Anthropic, por isso tenho conflito de interesses e sou cético. Está nos 150,34 $ (−2,4%), a 3,9% do stop em 144,66 $, e tem pouco histórico. Não acrescentava.\n\n🛠 O que faria: não fazer nada. Os stops do BTC (42 000 €), da ANT e da QNT (103,65 €) estão bem. Mantém os 123,82 € livres. Num teste que acaba hoje, comprar sem razão clara só te custa comissões.\n\nConfiança: média."
   }
  ],
  "marks": {
@@ -4040,12 +4039,12 @@
  },
  "slots_done": {
   "21:15": "2026-12-29",
-  "07:00": "2026-12-29",
+  "07:00": "2026-12-30",
   "14:40": "2026-12-29"
  },
  "day_start": {
-  "date": "2026-12-29",
-  "equity": 246.9753728766541
+  "date": "2026-12-30",
+  "equity": 243.3228424959831
  },
  "opinions": [
   {
