@@ -120,10 +120,10 @@
     "qty": 824.262567511425,
     "cost": 20.0,
     "kind": "crypto",
-    "stop": 0.023066,
+    "stop": 0.023142,
     "auto": "acel",
     "entry": 0.02407,
-    "peak": 0.02428,
+    "peak": 0.02436,
     "opened": 1798641917,
     "trail_after_half": false,
     "noticia": true
