@@ -4362,7 +4362,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-29",
-  "pre": "2026-12-29"
+  "pre": "2026-12-30"
  },
  "auto": {
   "on": true,
@@ -4374,54 +4374,54 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-29",
+  "dia": "2026-12-30",
   "saltos": [
    {
-    "sym": "NLST",
-    "chg": 20.73,
-    "price": 6.4469,
+    "sym": "MAAS",
+    "chg": -40.92,
+    "price": 12.0103,
     "resultados": false
    },
    {
-    "sym": "USAR",
-    "chg": 16.32,
-    "price": 7.09,
+    "sym": "IONQ",
+    "chg": 12.78,
+    "price": 33.35,
     "resultados": false
    },
    {
-    "sym": "YOU",
-    "chg": 12.01,
-    "price": 61.1,
+    "sym": "OKTA",
+    "chg": 8.48,
+    "price": 250.5577,
     "resultados": false
    },
    {
-    "sym": "UNG",
-    "chg": -11.45,
-    "price": 8.9701,
+    "sym": "S",
+    "chg": 8.41,
+    "price": 37.76,
     "resultados": false
    },
    {
-    "sym": "AGLT",
-    "chg": -9.38,
-    "price": 16.1843,
-    "resultados": false
-   },
-   {
-    "sym": "BILI",
-    "chg": -8.89,
-    "price": 12.2,
+    "sym": "BCO",
+    "chg": 7.67,
+    "price": 137.07,
     "resultados": false
    },
    {
     "sym": "MRNA",
-    "chg": -6.52,
-    "price": 234.51,
+    "chg": 7.3,
+    "price": 251.9538,
     "resultados": false
    },
    {
-    "sym": "SLS",
-    "chg": -5.89,
-    "price": 9.675,
+    "sym": "PURR",
+    "chg": -6.5,
+    "price": 7.6295,
+    "resultados": false
+   },
+   {
+    "sym": "BEP",
+    "chg": 5.92,
+    "price": 36.7241,
     "resultados": false
    }
   ]
