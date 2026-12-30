@@ -9,7 +9,7 @@
   },
   "ETH": {
    "brk_dn": 1798572150,
-   "brk_up": 1798501605,
+   "brk_up": 1798611419,
    "move": 1797972107
   },
   "SOL": {
@@ -55,7 +55,7 @@
   },
   "SUI": {
    "brk_dn": 1798491387,
-   "brk_up": 1798514177,
+   "brk_up": 1798611419,
    "move": 1797972107
   },
   "AVAX": {
@@ -120,10 +120,10 @@
     "qty": 0.18218549127640035,
     "cost": 20.0,
     "kind": "crypto",
-    "stop": 103.455,
+    "stop": 103.645,
     "auto": "acel",
     "entry": 108.9,
-    "peak": 108.9,
+    "peak": 109.1,
     "opened": 1798555540,
     "trail_after_half": false,
     "noticia": true
