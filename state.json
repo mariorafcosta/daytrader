@@ -132,10 +132,10 @@
     "qty": 2.927272564564609,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 6.93025,
+    "stop": 6.935,
     "auto": "acel",
     "entry": 7.215000152587891,
-    "peak": 7.295,
+    "peak": 7.3,
     "opened": 1798728505,
     "trail_after_half": false,
     "noticia": true
@@ -144,10 +144,10 @@
     "qty": 3.594260304195502,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 5.624,
+    "stop": 5.6905,
     "auto": "acel",
     "entry": 5.880000114440918,
-    "peak": 5.92,
+    "peak": 5.99,
     "opened": 1798729887,
     "trail_after_half": false,
     "noticia": false
@@ -5970,6 +5970,16 @@
    "acc": 0
   },
   "DAO": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
+  },
+  "BTU": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PRAX": {
    "d": "2026-12-31",
    "lvl": 0,
    "acc": 0
