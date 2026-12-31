@@ -55,7 +55,7 @@
   },
   "SUI": {
    "brk_dn": 1798654387,
-   "brk_up": 1798634360,
+   "brk_up": 1798678469,
    "move": 1798668719
   },
   "AVAX": {
@@ -120,10 +120,10 @@
     "qty": 824.262567511425,
     "cost": 20.0,
     "kind": "crypto",
-    "stop": 0.023199,
+    "stop": 0.0232465,
     "auto": "acel",
     "entry": 0.02407,
-    "peak": 0.02442,
+    "peak": 0.02447,
     "opened": 1798641917,
     "trail_after_half": false,
     "noticia": true
