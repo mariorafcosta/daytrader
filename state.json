@@ -102,7 +102,7 @@
  },
  "paper": {
   "start": "2026-12-07T21:38+00:00",
-  "cash": 102.27029730876683,
+  "cash": 82.27029730876683,
   "positions": {
    "BTC": {
     "qty": 0.0011236845980448795,
@@ -132,13 +132,25 @@
     "qty": 2.927272564564609,
     "cost": 20.0,
     "kind": "stock",
-    "stop": 6.86375,
+    "stop": 6.93025,
     "auto": "acel",
     "entry": 7.215000152587891,
-    "peak": 7.225,
+    "peak": 7.295,
     "opened": 1798728505,
     "trail_after_half": false,
     "noticia": true
+   },
+   "PLBL": {
+    "qty": 3.594260304195502,
+    "cost": 20.0,
+    "kind": "stock",
+    "stop": 5.624,
+    "auto": "acel",
+    "entry": 5.880000114440918,
+    "peak": 5.92,
+    "opened": 1798729887,
+    "trail_after_half": false,
+    "noticia": false
    }
   },
   "trades": [
@@ -2465,17 +2477,34 @@
     "fee": 0.03,
     "auto": "acel",
     "noticia": true
+   },
+   {
+    "t": "2026-12-31T15:11+00:00",
+    "side": "compra",
+    "sym": "PLBL",
+    "qty": 3.594260304195502,
+    "price": 5.880000114440918,
+    "eur": 20.0,
+    "fee": 0.03,
+    "auto": "acel",
+    "noticia": false
    }
   ],
   "final_sent": true,
   "fast": {
-   "cash": 220.31857230164076,
+   "cash": 200.31857230164076,
    "positions": {
     "TGB": {
      "amount": 20.0,
      "entry": 7.215000152587891,
      "kind": "stock",
      "opened": 1798728505
+    },
+    "PLBL": {
+     "amount": 20.0,
+     "entry": 5.880000114440918,
+     "kind": "stock",
+     "opened": 1798729888
     }
    },
    "trades": [
@@ -3040,7 +3069,7 @@
    ]
   },
   "cfd": {
-   "cash": 194.82462748503238,
+   "cash": 174.82462748503238,
    "positions": {
     "ESAB": {
      "margin": 20.0,
@@ -3055,6 +3084,13 @@
      "entry": 7.215000152587891,
      "kind": "stock",
      "opened": 1798728505
+    },
+    "PLBL": {
+     "margin": 20.0,
+     "lev": 5,
+     "entry": 5.880000114440918,
+     "kind": "stock",
+     "opened": 1798729888
     }
    },
    "trades": [
@@ -5281,7 +5317,7 @@
   "TGB": {
    "d": "2026-12-31",
    "lvl": 20,
-   "acc": 0
+   "acc": 1798729639.4131703
   },
   "HBM": {
    "d": "2026-12-31",
@@ -5902,6 +5938,41 @@
    "d": "2026-12-31",
    "lvl": 0,
    "acc": 0
+  },
+  "BG": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LYCA": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
+  },
+  "PARR": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
+  },
+  "ERAS": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
+  },
+  "CCC": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
+  },
+  "LMND": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
+  },
+  "DAO": {
+   "d": "2026-12-31",
+   "lvl": 0,
+   "acc": 0
   }
  },
  "queued": [],
@@ -5912,10 +5983,11 @@
  "auto": {
   "on": true,
   "day": "2026-12-31",
-  "n": 2,
+  "n": 3,
   "syms": [
    "ESAB",
-   "TGB"
+   "TGB",
+   "PLBL"
   ],
   "score_done": false,
   "gap_done": true,
@@ -5975,11 +6047,11 @@
   ]
  },
  "undo": {
-  "ts": 1798728505,
-  "n": 213,
+  "ts": 1798729887,
+  "n": 214,
   "paper": {
    "start": "2026-12-07T21:38+00:00",
-   "cash": 122.27029730876683,
+   "cash": 102.27029730876683,
    "positions": {
     "BTC": {
      "qty": 0.0011236845980448795,
@@ -6002,6 +6074,18 @@
      "entry": 74.81999969482422,
      "peak": 74.82,
      "opened": 1798728377,
+     "trail_after_half": false,
+     "noticia": true
+    },
+    "TGB": {
+     "qty": 2.927272564564609,
+     "cost": 20.0,
+     "kind": "stock",
+     "stop": 6.93025,
+     "auto": "acel",
+     "entry": 7.215000152587891,
+     "peak": 7.295,
+     "opened": 1798728505,
      "trail_after_half": false,
      "noticia": true
     }
@@ -8319,12 +8403,30 @@
      "fee": 0.03,
      "auto": "acel",
      "noticia": true
+    },
+    {
+     "t": "2026-12-31T14:48+00:00",
+     "side": "compra",
+     "sym": "TGB",
+     "qty": 2.927272564564609,
+     "price": 7.215000152587891,
+     "eur": 20.0,
+     "fee": 0.03,
+     "auto": "acel",
+     "noticia": true
     }
    ],
    "final_sent": true,
    "fast": {
-    "cash": 240.31857230164076,
-    "positions": {},
+    "cash": 220.31857230164076,
+    "positions": {
+     "TGB": {
+      "amount": 20.0,
+      "entry": 7.215000152587891,
+      "kind": "stock",
+      "opened": 1798728505
+     }
+    },
     "trades": [
      {
       "t": "2026-12-11T15:29+00:00",
@@ -8887,7 +8989,7 @@
     ]
    },
    "cfd": {
-    "cash": 214.82462748503238,
+    "cash": 194.82462748503238,
     "positions": {
      "ESAB": {
       "margin": 20.0,
@@ -8895,6 +8997,13 @@
       "entry": 74.81999969482422,
       "kind": "stock",
       "opened": 1798728377
+     },
+     "TGB": {
+      "margin": 20.0,
+      "lev": 5,
+      "entry": 7.215000152587891,
+      "kind": "stock",
+      "opened": 1798728505
      }
     },
     "trades": [
@@ -10009,7 +10118,7 @@
      "start": "2026-12-18"
     },
     "mom_month": "2026-12",
-    "pead_try": 1798642810.4422843,
+    "pead_try": 1798729259.707223,
     "resultados": {
      "cash": 150.0,
      "positions": {
@@ -10094,7 +10203,7 @@
      "DRI:2026-12-18",
      "PAYX:2026-12-22"
     ],
-    "pead_day": "2026-12-30"
+    "pead_day": "2026-12-31"
    }
   }
  }
