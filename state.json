@@ -4799,7 +4799,7 @@
  "queued": [],
  "ext_done": {
   "post": "2026-12-31",
-  "pre": "2026-12-31"
+  "pre": "2027-01-01"
  },
  "auto": {
   "on": true,
@@ -4811,54 +4811,12 @@
   "cash_told": false
  },
  "premarket": {
-  "dia": "2026-12-31",
+  "dia": "2027-01-01",
   "saltos": [
    {
-    "sym": "RGC",
-    "chg": 15.29,
-    "price": 5.292,
-    "resultados": false
-   },
-   {
-    "sym": "RBRK",
-    "chg": 14.91,
-    "price": 171.7,
-    "resultados": false
-   },
-   {
-    "sym": "AVPT",
-    "chg": 13.58,
-    "price": 22.0564,
-    "resultados": false
-   },
-   {
-    "sym": "MAAS",
-    "chg": -13.26,
-    "price": 10.47,
-    "resultados": false
-   },
-   {
-    "sym": "BB",
-    "chg": 10.69,
-    "price": 14.335,
-    "resultados": false
-   },
-   {
-    "sym": "FSLY",
-    "chg": 9.9,
-    "price": 22.32,
-    "resultados": false
-   },
-   {
-    "sym": "AGLT",
-    "chg": -8.7,
-    "price": 13.4308,
-    "resultados": false
-   },
-   {
-    "sym": "S",
-    "chg": 8.23,
-    "price": 39.59,
+    "sym": "KC",
+    "chg": -4.6,
+    "price": 6.3725,
     "resultados": false
    }
   ]
