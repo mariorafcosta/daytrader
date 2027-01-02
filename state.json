@@ -4773,13 +4773,8 @@
   }
  ],
  "radar_marks": {
-  "HYPE": {
-   "d": "2027-01-01",
-   "lvl": 0,
-   "acc": 0
-  },
   "ZEC": {
-   "d": "2027-01-01",
+   "d": "2027-01-02",
    "lvl": 0,
    "acc": 0
   }
@@ -4791,10 +4786,10 @@
  },
  "auto": {
   "on": true,
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "n": 0,
   "syms": [],
-  "score_done": true,
+  "score_done": false,
   "gap_done": false,
   "cash_told": false
  },
